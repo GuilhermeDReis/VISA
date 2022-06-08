@@ -1,0 +1,85 @@
+<dataController name="VI_IMOVEL_UNIDADE" conflictDetection="overwriteChanges" label="Imóvel" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+	<commands>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select 
+  imud.id_imovel_unidade,
+  imud.area_construida,
+  imud.tipologia,
+  imud.tipo_uso,
+  logr.descricao logradouro,
+  bair.descricao bairro,
+  logr.cep cep,
+  ende.numero,
+  imud.unidade_avaliacao,
+  imov.inscricao_cadastral,
+  pess.nome pessoa
+from siatublu.vi_imovel_unidade imud
+inner join siatublu.imovel imov on imov.id_imovel=imud.id_imovel
+inner join siatublu.endereco ende on ende.id_endereco=imov.id_endereco_fisico
+inner join siatublu.logradouro logr on logr.id_logradouro=ende.id_logradouro
+inner join siatublu.bairro bair on bair.id_bairro=ende.id_bairro
+inner join siatublu.pessoa pess on pess.id_pessoa=imov.id_pessoa_propriet_direito
+where imov.unidade<>'000'
+order by pess.nome, bair.descricao
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="id_imovel_unidade" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="inscricao_cadastral" label="Inscrição cadastral" type="String" allowNulls="false" />
+		<field name="unidade_avaliacao" label="Unidade avaliação" type="Int32" allowNulls="false" />
+		<field name="pessoa" label="Proprietario" type="String" allowNulls="false" />
+		<field name="area_construida" label="Área contruída" type="Double" allowNulls="false" />
+		<field name="tipo_uso" label="Tipo de uso" type="String" allowNulls="false" />
+		<field name="tipologia" label="Tipologia" type="String" allowNulls="false" />
+		<field name="logradouro" label="Logradouro" type="String" allowNulls="false" />
+		<field name="numero" label="Numero" type="String" allowNulls="false" />
+		<field name="bairro" label="Bairro" type="String" allowNulls="false" />
+		<field name="cep" label="Cep" type="String" allowNulls="false" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Bairro">
+			<headerText><![CDATA[Essa é a lista de registros de Unidades de avaliação]]></headerText>
+			<dataFields>
+				<dataField fieldName="inscricao_cadastral" />
+				<dataField fieldName="unidade_avaliacao" />
+				<dataField fieldName="area_construida" />
+				<dataField fieldName="pessoa" />
+				<dataField fieldName="tipo_uso" />
+				<dataField fieldName="tipologia" />
+				<dataField fieldName="logradouro" />
+				<dataField fieldName="numero" />
+				<dataField fieldName="bairro" />
+				<dataField fieldName="cep" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Bairro">
+			<headerText><![CDATA[Esse é o cadastro de Unidades de avaliação]]></headerText>
+			<categories>
+				<category headerText="Bairro">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="pessoa" />
+						<dataField fieldName="area_construida" />
+						<dataField fieldName="tipo_uso" />
+						<dataField fieldName="tipologia" />
+						<dataField fieldName="logradouro" />
+						<dataField fieldName="bairro" />
+						<dataField fieldName="cep" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+		</actionGroup>
+	</actions>
+</dataController>

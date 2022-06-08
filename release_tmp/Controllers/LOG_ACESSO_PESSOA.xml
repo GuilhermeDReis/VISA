@@ -1,0 +1,49 @@
+<dataController name="LOG_ACESSO_PESSOA" 
+                conflictDetection="overwriteChanges" 
+                label="Log de acessos do Portal Cidadão" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT ID, pessoa
+            FROM feesc.vi_log_acesso_pessoa_portal   
+order by pessoa
+
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Código" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="PESSOA" label="Pessoa" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Acessos">
+      <headerText><![CDATA[Essa é a lista de acessos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" hidden="false"/>
+        <dataField fieldName="PESSOA" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Acessos">
+      <headerText><![CDATA[Log]]></headerText>
+      <categories>
+        <category headerText="LOG">
+          <description><![CDATA[Log]]></description>
+          <dataFields>
+            <dataField fieldName="ID" />
+            <dataField fieldName="PESSOA" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="grid" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

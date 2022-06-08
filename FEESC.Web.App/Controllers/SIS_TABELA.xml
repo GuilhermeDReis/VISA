@@ -1,0 +1,124 @@
+<dataController name="SIS_TABELA" conflictDetection="overwriteChanges" label="Tabelas" xmlns="urn:schemas-codeontime-com:data-aquarium" actionHandlerType="FEESC.Framework.BLL.SisTabelaBLL, FEESC.Framework.BLL" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_SIS_TABELA.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ ST.ID
+, ST.NOME
+, ST.LEGENDA
+, ST.TABELA_SISTEMA
+from SIS_TABELA ST
+where ST.TABELA_SISTEMA = 0
+order by ST.NOME
+]]>
+			</text>
+		</command>
+		<command id="selectFrk" type="Text">
+			<text>
+				<![CDATA[
+select
+ ST.ID
+, ST.NOME
+, ST.LEGENDA
+, ST.TABELA_SISTEMA
+from SIS_TABELA ST
+where ST.TABELA_SISTEMA = 1
+order by ST.NOME
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="NOME" label="Nome" allowQBE="true" type="String" allowNulls="false" />
+		<field name="LEGENDA" label="Legenda" type="String" allowNulls="false" />
+		<field name="TABELA_SISTEMA" label="Tabela do sistema" type="Boolean" allowNulls="false" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Tabelas do Sistema">
+			<headerText><![CDATA[Essa é a lista de registros de Tabelas]]></headerText>
+			<dataFields>
+				<dataField fieldName="NOME" />
+				<dataField fieldName="LEGENDA" />
+				<dataField fieldName="TABELA_SISTEMA" />
+			</dataFields>
+		</view>
+		<view id="gridFrk" type="Grid" commandId="selectFrk" label="Lista de Tabelas do Framework">
+			<headerText><![CDATA[Essa é a lista de registros de Tabelas]]></headerText>
+			<dataFields>
+				<dataField fieldName="NOME" />
+				<dataField fieldName="LEGENDA" />
+				<dataField fieldName="TABELA_SISTEMA" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Tabelas">
+			<headerText><![CDATA[Esse é o cadastro de Tabelas]]></headerText>
+			<categories>
+				<category headerText="Tabelas">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="NOME" />
+						<dataField fieldName="LEGENDA" />
+						<dataField fieldName="TABELA_SISTEMA" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+		<view id="formFrk" type="Form" commandId="selectFrk" label="Formulário de Tabelas">
+			<headerText><![CDATA[Esse é o cadastro de Tabelas]]></headerText>
+			<categories>
+				<category headerText="Tabelas">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="NOME" />
+						<dataField fieldName="LEGENDA" />
+						<dataField fieldName="TABELA_SISTEMA" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="ActionBar" headerText="Exportar">
+			<action commandName="ExportPdf" headerText="PDF" description="Exporta para PDF" />
+			<action commandName="ExportImg" headerText="Imagem" description="Exporta para Imagem .tif" />
+			<action commandName="ExportXls" headerText="Excell" description="Exporta para Excell" />
+			<action commandName="ExportRowset" headerText="Rowset" description="Exporta para XML"/>
+		</actionGroup>
+		<actionGroup scope="ActionBar" headerText="Criar">
+			<action commandName="Custom" headerText="Criar telas para as tabelas" description="Cria o XML da tela para todas as tabelas do grid que não foram ainda criadas" commandArgument="CriarTodasTelas" />
+			<action commandName="Custom" headerText="Criar relatórios para as tabelas" description="Cria relatório para todas as tabelas do grid que não possuem relatório" commandArgument="CriarTodosRelatorios" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+			<action commandName="Custom" headerText="Criar tela" commandArgument="CriarTela" />
+			<action commandName="Custom" headerText="Recriar tela" commandArgument="RecriarTela" confirmation="O XML da tela existente será excluido. Deseja continuar?"/>
+			<action commandName="Custom" headerText="Criar classe CDL e BLL" commandArgument="CriarClasses" />
+			<action commandName="Custom" headerText="Exportar Tabela" commandArgument="ExportarTabela" />
+			<action commandName="Custom" headerText="Criar Relatório" commandArgument="CriarRelatorio" />
+			<action commandName="Navigate" commandArgument="Details.aspx?c={NOME}" headerText="Ver tela"/>
+			<action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_{ID}', 'Campos da tabela - {NOME}', 'View.aspx?ptp=e:6&amp;ID_TABELA={ID}')" headerText="Ver campos da tabela"/>
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar/DDL" whenLastCommandName="New" commandArgument="ddl"/>
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

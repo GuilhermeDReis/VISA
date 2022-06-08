@@ -1,0 +1,68 @@
+<dataController name="SIS_GRUPO_USUARIO" conflictDetection="overwriteChanges" label="Grupos de Usuário" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.LOG_FEESC, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_GRUPO_USUARIO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ SGU.NOME
+, SGU.ID
+
+from SIS_GRUPO_USUARIO SGU
+
+order by SGU.NOME
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME" label="Nome" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Grupos de Usuário">
+      <headerText><![CDATA[Essa é a lista de registros de Grupos de Usuário]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" />
+        <dataField fieldName="NOME" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Grupos de Usuário">
+      <headerText><![CDATA[Esse é o cadastro de Grupos de Usuário]]></headerText>
+      <categories>
+        <category headerText="Grupos de Usuário">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="NOME" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportRss" headerText="RSS" description="Formato XML para agregar conteúdo" />
+      <action commandName="ExportCsv" headerText="Planilha" description="Exporta para um arquivo no formato CVS" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

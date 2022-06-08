@@ -1,0 +1,75 @@
+<dataController name="GRUPO_ATO" conflictDetection="overwriteChanges" label="Grupo de Atos" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSGRAT.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT   ga.ID, ga.DESCRICAO, ga.CODIGO, ga.CODIGO_DEPARTAMENTO,
+         d.NOME_DEPARTAMENTO
+    FROM vs_grupo_ato ga LEFT JOIN erp.pro$_departamento d
+         ON d.codigo_departamento = ga.codigo_departamento
+ORDER BY ga.descricao
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="CODIGO" label="Código" type="Int32" allowNulls="true" />
+    <field name="NOME_DEPARTAMENTO" label="Departamento" type="String" readOnly="true" />
+    <field name="CODIGO_DEPARTAMENTO" label="Cod Depto Erp" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="SW_DEPARTAMENTO_ERP" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Grupo de Atos">
+      <headerText><![CDATA[Essa é a lista de registros de Grupo de Atos]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" aliasFieldName="NOME_DEPARTAMENTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Grupo de Atos">
+      <headerText><![CDATA[Esse é o cadastro de Grupo de Atos]]></headerText>
+      <categories>
+        <category headerText="Grupo de Atos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="CODIGO_DEPARTAMENTO" aliasFieldName="NOME_DEPARTAMENTO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,71 @@
+<dataController name="PENALIDADE_NIVEL" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPENI.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+		  <![CDATA[
+select
+ PN.ID
+, PN.DESCRICAO
+, PN.VALOR_INICIO
+, PN.VALOR_FIM
+from VS_PENALIDADE_NIVEL PN
+
+order by PN.DESCRICAO
+]]>
+	  </text>
+  </command>
+</commands>
+<fields>
+  <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+  <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+  <field name="VALOR_INICIO" label="Valor Início " type="Double" allowNulls="false" />
+  <field name="VALOR_FIM" label="Valor Fim " type="Double" allowNulls="false" />
+</fields>
+<views>
+  <view id="grid" type="Grid" commandId="select" label="Lista de Penalidade Nível">
+	  <headerText><![CDATA[Essa é a lista de registros de Penalidade Nível]]></headerText>
+	  <dataFields>
+		  <dataField fieldName="DESCRICAO" />
+		  <dataField fieldName="VALOR_INICIO" />
+		  <dataField fieldName="VALOR_FIM" />
+	  </dataFields>
+  </view>
+  <view id="form" type="Form" commandId="select" label="Formulário de Penalidade Nível">
+	  <headerText><![CDATA[Esse é o cadastro de Penalidade Nível]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="VALOR_INICIO" />
+            <dataField fieldName="VALOR_FIM" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

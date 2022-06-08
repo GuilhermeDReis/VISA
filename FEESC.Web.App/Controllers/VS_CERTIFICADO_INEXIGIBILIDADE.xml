@@ -1,0 +1,100 @@
+<dataController name="VS_CERTIFICADO_INEXIGIBILIDADE" conflictDetection="overwriteChanges" label="Vs Certificado Inexigibilidade" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.VS_CERTIFICADO_INEXIGIBILIDADE, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_CERTIFICADO_INEXIGIBILIDAD.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SEN.ID
+, SEN.ID_PESSOA
+, p.nome NOME_PESSOA
+, SEN.ID_PROCESSO
+, SEN.DATA_EMISSAO
+, SEN.ID_USUARIO
+, u.nome NOME_USUARIO
+, (pro.numero || '/' || pro.exercicio) NUMERO_PROCESSO
+, SEN.TIPO_CERTIFICADO
+from VS_CERTIFICADO_INEXIGIBILIDADE SEN
+
+inner join sis_usuario u
+  on u.id = sen.id_usuario
+  
+inner join siatublu.pessoa p
+  on p.id_pessoa = sen.id_pessoa
+  
+inner join siatublu.processo pro
+  on pro.id_processo = sen.id_processo
+
+order by SEN.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Requerente" type="Int32" allowNulls="false" />
+    <field name="NOME_PESSOA" label="Requerente" type="String" />
+    <field name="ID_PROCESSO" label="Processo ERP" type="Int32" allowNulls="false" />
+    <field name="NUMERO_PROCESSO" label="Processo ERP" type="String" />
+    <field name="DATA_EMISSAO" label="Data de Emissão" type="DateTime" allowNulls="true" />
+    <field name="ID_USUARIO" label="Usuário" type="Int32" allowNulls="false" />
+    <field name="NOME_USUARIO" label="Usuário" type="String" />
+    <field name="TIPO_CERTIFICADO" label="Tipo de Certificado" type="Int16">
+      <items style="DropDownList">
+        <item text="Empresa não possui CNAE relacionado a VISA" value="0" />
+        <item text="Empresa trabalha em local já licenciado" value="1" />
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Certificado Inexigibilidade">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Certificado Inexigibilidade]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA" />
+        <dataField fieldName="ID_PROCESSO" aliasFieldName="NUMERO_PROCESSO" />
+        <dataField fieldName="TIPO_CERTIFICADO" />
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="ID_USUARIO" aliasFieldName="NOME_USUARIO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Certificado Inexigibilidade">
+      <headerText><![CDATA[Esse é o cadastro de Vs Certificado Inexigibilidade]]></headerText>
+      <categories>
+        <category headerText="Vs Certificado Inexigibilidade">
+          <description><![CDATA[Informe os dados para Vs Certificado Inexigibilidade]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA" readOnly="true" />
+            <dataField fieldName="ID_PROCESSO" aliasFieldName="NUMERO_PROCESSO" readOnly="true" />
+            <dataField fieldName="TIPO_CERTIFICADO" />
+            <dataField fieldName="DATA_EMISSAO" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="NOME_USUARIO" readOnly="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Custom" headerText="Imprimir autorização" commandArgument="imprimir" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

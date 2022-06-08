@@ -1,0 +1,86 @@
+<dataController name="SIS_PARAMETRO" conflictDetection="overwriteChanges" label="Sis Parametro" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.ControllersCode.SIS_PARAMETRO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_PARAMETRO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ IA.ID
+, IA.ID_USUARIO
+, IA.ID_APLICACAO
+, IA.DESCRICAO
+, IA.TIPO
+, IA.VALOR
+, IA.SOMENTE_LEITURA
+, IA.CODIGO
+from SIS_PARAMETRO IA
+
+order by IA.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />    
+    <field name="ID_APLICACAO" label="Aplicação" type="Int32" allowNulls="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="TIPO" label="Tipo" type="Int32" allowNulls="false">
+      <items style="DropDownList">
+        <item text="Numérico" value="1"/>
+        <item text="Caracteres" value="2"/>
+        <item text="Data" value="3"/>
+        <item text="Lógico" value="4"/>        
+      </items>      
+    </field>
+    <field name="VALOR" label="Valor" type="String" allowNulls="false"  />    
+    <field name="CODIGO" label="Código" type="Int32" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sis Parametro">
+      <headerText><![CDATA[Essa é a lista de registros de Sis Parametro]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_APLICACAO" hidden="true"/>
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="TIPO" />
+        <dataField fieldName="VALOR" />        
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sis Parametro">
+      <headerText><![CDATA[Esse é o cadastro de Sis Parametro]]></headerText>
+      <categories>
+        <category headerText="Sis Parametro">
+          <description><![CDATA[Informe os dados para Sis Parametro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_APLICACAO" hidden="true"/>
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="TIPO" columns="10" />
+            <dataField fieldName="VALOR" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

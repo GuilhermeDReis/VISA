@@ -1,0 +1,80 @@
+<dataController name="PALESTRA" conflictDetection="overwriteChanges" label="PALESTRAS" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPALS.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ P.ID
+, P.TEMA
+, P.ID_PALESTRANTE
+, P_IP.ID P_IP_ID
+, P.NUM_VAGAS
+, V.NOME
+from feesc.VS_PALESTRA P
+INNER join feesc.VS_PALESTRANTE P_IP on P_IP.ID = P.ID_PALESTRANTE
+INNER join siatublu.usuario V ON v.ID_usuario = p_ip.id_pessoa_pf_siatu
+order by P.TEMA
+
+
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="ID" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="TEMA" label="Tema" type="String" allowNulls="false" />
+    <field name="P_IP_ID" label="Palestrante" type="String" readOnly="true" />
+    <field name="ID_PALESTRANTE" label="Palestrante" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="PALESTRANTE"/>
+    </field>
+    <field name="NUM_VAGAS" label="Número de vagas" type="Int32" allowNulls="false" />
+    <field name="NOME" label="Palestrante" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de PALESTRAS">
+      <headerText><![CDATA[Lista de Palestras.]]></headerText>
+      <dataFields>
+        <dataField fieldName="TEMA" />
+        <dataField fieldName="ID_PALESTRANTE"  aliasFieldName="NOME"/>
+        <dataField fieldName="NUM_VAGAS" />    
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de PALESTRAS">
+      <headerText><![CDATA[Esse é o cadastro de Palestras]]></headerText>
+      <categories>
+        <category headerText="PALESTRAS">
+          <description><![CDATA[Para cadastrar uma palestra Digite o TEMA selecione o 
+                                palestrante e digite o número de vagas da palestra. ]]></description>
+          <dataFields>
+            <dataField fieldName="TEMA" />
+            <dataField fieldName="ID_PALESTRANTE" aliasFieldName="NOME" />
+            <dataField fieldName="NUM_VAGAS" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

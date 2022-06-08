@@ -1,0 +1,66 @@
+<dataController name="SIS_LOG_USUARIO"
+                conflictDetection="overwriteChanges"
+                label="Usuários"
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_LOG_USUARIO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SU.ID
+, SU.ID_USUARIO
+, SU.DATA_HORA
+, SU.DADOS_CONEXAO
+, SA.DESCRICAO APLICACAO
+from SIS_LOG_USUARIO SU  
+LEFT JOIN SIS_APLICACAO SA 
+  ON SA.ID = SU.ID_APLICACAO 
+order by SU.ID DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_USUARIO" label="ID_USUARIO" type="Int32" allowNulls="false" />
+    <field name="DATA_HORA" label="Data" type="Date" allowNulls="false" dataFormatString="dd/MM/yyyy HH:mm:ss" />
+    <field name="DADOS_CONEXAO" label="Dados da conexão" type="String" allowNulls="true" />
+    <field name="APLICACAO" label="Aplicação" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Usuários">
+      <headerText><![CDATA[Essa é a lista de registros de Usuários]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" hidden="true" />
+        <dataField fieldName="ID_USUARIO" />
+        <dataField fieldName="DATA_HORA" />
+        <dataField fieldName="DADOS_CONEXAO"/>
+        <dataField fieldName="APLICACAO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Log do usuário" >
+      <headerText><![CDATA[lista de logs do Usuários]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" hidden="true" />
+        <dataField fieldName="ID_USUARIO" />
+        <dataField fieldName="DATA_HORA" />
+        <dataField fieldName="DADOS_CONEXAO"/>
+        <dataField fieldName="APLICACAO"/>
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />      
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">      
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />      
+    </actionGroup>
+  </actions>
+</dataController>

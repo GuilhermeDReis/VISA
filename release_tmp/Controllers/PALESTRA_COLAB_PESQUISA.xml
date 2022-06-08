@@ -1,0 +1,115 @@
+<dataController name="PALESTRA_COLAB_PESQUISA" conflictDetection="overwriteChanges" label="Lista de Presença" xmlns="urn:schemas-codeontime-com:data-aquarium" 
+				actionHandlerType="FEESC.Web.App.PALESTRA_COLABORADOR, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPACO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ PC.ID
+, PC.ID_PALESTRA_AGENDA
+, PC.ID_PESSOA_PF
+, formatacpf_cnpj(PS.CPF_CNPJ) CPF
+, formatacpf_cnpj(PS.CPF_CNPJ) CPF1
+, PS.NOME RAZAO_SOCIAL
+, PF.TELEFONE
+, PC.COMPARECEU
+, P1.NOME PALESTRANTE
+, PF.RG
+, p.tema
+, PA.DATA_PALESTRA
+
+from VS_PALESTRA_COLABORADOR PC 
+
+INNER join VS_PALESTRA_AGENDA PA on PA.ID = PC.ID_PALESTRA_AGENDA
+INNER join SIATUBLU.PESSOA PS on PS.ID_PESSOA = PC.ID_PESSOA_PF
+INNER JOIN SIATUBLU.PESSOA_PF PF ON PF.ID_PESSOA_PF = PS.ID_PESSOA
+INNER JOIN VS_PALESTRA P ON P.ID = PA.ID_PALESTRA
+INNER JOIN VS_PALESTRANTE PAL ON PAL.ID = P.ID_PALESTRANTE  
+INNER join SIATUBLU.PESSOA P1 on P1.ID_PESSOA = PAL.ID_PESSOA_PF_SIATU
+INNER JOIN SIATUBLU.PESSOA_PF PF1 ON PF1.ID_PESSOA_PF = PS.ID_PESSOA
+  
+ORDER BY PS.NOME
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true"  />
+    <field name="ID_PALESTRA_AGENDA" label="Palestra" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="PALESTRA_AGENDA" />
+    </field>
+    <field name="CPF" label="Digite o CPF (Somente números)" type="String" mask="999\.999\.999-99" readOnly="false"/>
+    <field name="CPF1" label="CPF" type="String" readOnly="false"/>
+    <field name="ID_PESSOA_PF" label="Pessoa" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="VI_PESSOA_FISICA_SIATU" />
+    </field>
+    <field name="RAZAO_SOCIAL" label="Nome" type="String" allowNulls="true" readOnly="true" />
+    <field name="DATA_PALESTRA" label="Data" type="DateTime" allowNulls="true" readOnly="true" />
+    <field name="TEMA" label="Tema" type="String" allowNulls="true" readOnly="true" />
+    <field name="TELEFONE" label="Telefone" type="String" allowNulls="true" readOnly="true" />
+    <field name="PALESTRANTE" label="PALESTRANTE" type="String" allowNulls="true" readOnly="true" />
+    <field name="RG" label="RG" type="String" allowNulls="true" readOnly="true" />
+    <field name="COMPARECEU" label="Compareceu" type="Boolean" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="0" text="Não" />
+        <item value="1" text="Sim" />
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Lista de Presença">
+      <headerText><![CDATA[Essa é a lista de registros de pessoas agendadas para a palestra.]]></headerText>
+      <dataFields>
+        <dataField fieldName="RAZAO_SOCIAL" />
+        <dataField fieldName="COMPARECEU" columns="2" />
+        <dataField fieldName="ID_PALESTRA_AGENDA" aliasFieldName="TEMA" />
+        <dataField fieldName="ID_PESSOA_PF" aliasFieldName="CPF1" hidden="true"/>
+        <dataField fieldName="DATA_PALESTRA" dataFormatString="{0:d}" />
+        <dataField fieldName="TELEFONE" />        
+        <dataField fieldName="PALESTRANTE" hidden="true" />
+        <dataField fieldName="RG" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Lista de Presença">
+      <headerText><![CDATA[Esse é o agendamento de pessoas para a palestra.]]></headerText>
+      <categories>
+        <category headerText="Lista de Presença">
+          <description><![CDATA[Digite o CPF da pessoa e salve, se o CPF for inválido ou a pessoa não estiver cadastrada o sistema emitirá um aviso.]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PALESTRA_AGENDA" aliasFieldName="TEMA" />
+            <dataField fieldName="CPF" columns="20" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf" />
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Edit" headerText="Editar" commandArgument="grid" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Update" whenLastCommandName="Edit" headerText="Salvar" />
+      <action commandName="Cancel" whenLastCommandName="Edit" headerText="Cancelar" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

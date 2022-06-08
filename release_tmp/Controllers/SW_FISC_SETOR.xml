@@ -1,0 +1,91 @@
+<dataController name="SW_FISC_SETOR" 
+                conflictDetection="overwriteChanges" 
+                label="Sw Fisc Setor" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="FEESC.Web.App.SW_FISC_SETOR, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SW_FISC_SETOR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ WIE.ID
+, WIE.DESCRICAO
+, WIE.OBS
+, WIE.ID_APLICACAO
+, WIE.ID_RESPONSAVEL
+, WIE.DATA_CRIACAO
+, SA.DESCRICAO DESC_APLICACAO
+, SU.NOME
+from SW_FISC_SETOR WIE
+  LEFT JOIN SIS_APLICACAO SA ON SA.ID = WIE.ID_APLICACAO
+  LEFT JOIN SIS_USUARIO SU ON SU.ID = WIE.ID_RESPONSAVEL
+
+order by WIE.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="OBS" label="Obs" type="String" allowNulls="true" />
+    <field name="ID_APLICACAO" label="Aplicação" type="Int32" allowNulls="false" >
+      <items dataController="SIS_APLICACAO" style="Lookup" newDataView="form" />
+    </field>
+    <field name="ID_RESPONSAVEL" label="Responsavel" type="Int32" allowNulls="false" >
+      <items dataController="SIS_USUARIO" style="Lookup" newDataView="form" />
+    </field>
+    <field name="DATA_CRIACAO" label="Data Criação" type="DateTime" allowNulls="true" />
+    <field name="DESC_APLICACAO" label="Aplicacao" type="String" allowNulls="true" />
+    <field name="NOME" label="Responsável" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sw Fisc Setor">
+      <headerText><![CDATA[Setores de Fiscalização]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />        
+        <dataField fieldName="ID_RESPONSAVEL" aliasFieldName="NOME" />
+        <dataField fieldName="OBS" />
+        <dataField fieldName="DATA_CRIACAO" />
+        <dataField fieldName="ID_APLICACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sw Fisc Setor">
+      <headerText><![CDATA[Setores de Fiscalização]]></headerText>
+      <categories>
+        <category headerText="Sw Fisc Setor">
+          <description><![CDATA[Setores de Fiscalização]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="OBS" />            
+            <dataField fieldName="ID_RESPONSAVEL" aliasFieldName="NOME" />
+            <dataField fieldName="ID_APLICACAO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

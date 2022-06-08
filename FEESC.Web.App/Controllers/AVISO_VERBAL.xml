@@ -1,0 +1,74 @@
+<dataController name="AVISO_VERBAL" conflictDetection="overwriteChanges" label="Aviso Verbal" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSAVVE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ VE.ID
+, VE.ID_FISCALIZACAO_OCORRENCIA
+, IC_IFO.OBSERVACAO IC_IFO_OBSERVACAO
+, VE.DATA_RETORNO
+, VE.OBSERVACAO
+from VS_AVISO_VERBAL VE
+
+left join VS_FISCALIZACAO_OCORRENCIA IC_IFO on IC_IFO.ID = VE.ID_FISCALIZACAO_OCORRENCIA
+order by VE.OBSERVACAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="IC_IFO_OBSERVACAO" label="Ocorrência de Fiscalização" type="String" readOnly="true" />
+    <field name="ID_FISCALIZACAO_OCORRENCIA" label="Ocorrência de Fiscalização" type="Double" allowNulls="false">
+      <items style="Lookup" dataController="FISCALIZACAO_OCORRENCIA" newDataView="form" />
+    </field>
+    <field name="DATA_RETORNO" label="Data de Retorno" type="DateTime" allowNulls="true" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Aviso Verbal">
+      <headerText><![CDATA[Essa é a lista de registros de Aviso Verbal]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" aliasFieldName="IC_IFO_OBSERVACAO" />
+        <dataField fieldName="DATA_RETORNO" />
+        <dataField fieldName="OBSERVACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Aviso Verbal">
+      <headerText><![CDATA[Esse é o cadastro de Aviso Verbal]]></headerText>
+      <categories>
+        <category headerText="Aviso Verbal">
+          <description><![CDATA[Informe os dados para Aviso Verbal]]></description>
+          <dataFields>
+            <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" aliasFieldName="IC_IFO_OBSERVACAO" />
+            <dataField fieldName="DATA_RETORNO" columns="10" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"  />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

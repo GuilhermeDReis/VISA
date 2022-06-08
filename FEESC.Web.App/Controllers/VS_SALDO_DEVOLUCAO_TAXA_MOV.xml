@@ -1,0 +1,96 @@
+<dataController name="VS_SALDO_DEVOLUCAO_TAXA_MOV" conflictDetection="overwriteChanges" label="Vs Saldo Devolucao Taxa Mov" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.LOG_FEESC, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_SALDO_DEVOLUCAO_TAXA_MOV.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ SAEAO.ID
+, SAEAO.ID_SALDO
+, SAEA_IS.ID SAEA_IS_ID
+, SAEAO.VALOR
+, SAEAO.OPERACAO
+, SAEAO.DATA
+, SAEAO.OBSERVACAO
+, SAEAO.ID_USUARIO
+, u.nome nome_usuario
+from VS_SALDO_DEVOLUCAO_TAXA_MOV SAEAO
+
+left join VS_SALDO_DEVOLUCAO_TAXA SAEA_IS on SAEA_IS.ID = SAEAO.ID_SALDO
+
+left join sis_usuario u
+  on u.id = saeao.id_usuario
+order by SAEAO.OBSERVACAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="SAEA_IS_ID" label="Saldo" type="String" readOnly="true" />
+    <field name="ID_SALDO" label="Saldo" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VS_SALDO_DEVOLUCAO_TAXA" newDataView="form" />
+    </field>
+    <field name="VALOR" label="Valor (R$)" type="Int32" allowNulls="false" />
+    <field name="OPERACAO" label="Operação" type="Boolean" allowNulls="false">
+      <items style="DropDownList">
+        <item text="Crédito" value="C" />
+        <item text="Débito" value="D" />
+      </items>
+    </field>
+    <field name="DATA" label="Data" type="Date" allowNulls="false" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="ID_USUARIO" label="Usuario" type="Int32" allowNulls="false" />
+    <field name="nome_usuario" label="Usuário" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Histórico">
+      <headerText><![CDATA[Histórico]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_SALDO" aliasFieldName="SAEA_IS_ID" />
+        <dataField fieldName="VALOR" />
+        <dataField fieldName="OPERACAO" />
+        <dataField fieldName="DATA" dataFormatString="dd/MM/yyyy" />
+        <dataField fieldName="OBSERVACAO" />
+        <dataField fieldName="ID_USUARIO" aliasFieldName="nome_usuario" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Histórico">
+      <headerText><![CDATA[Histórico]]></headerText>
+      <categories>
+        <category headerText="Histórico">
+          <description><![CDATA[Histórico]]></description>
+          <dataFields>
+            <dataField fieldName="ID_SALDO" aliasFieldName="SAEA_IS_ID" />
+            <dataField fieldName="VALOR" columns="10" />
+            <dataField fieldName="OPERACAO" />
+            <dataField fieldName="DATA" columns="10" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="nome_usuario" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

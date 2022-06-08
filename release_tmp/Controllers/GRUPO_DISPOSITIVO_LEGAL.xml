@@ -1,0 +1,74 @@
+<dataController name="GRUPO_DISPOSITIVO_LEGAL" conflictDetection="overwriteChanges" 
+                label="" xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="FEESC.Web.App.GRUPO_DISPOSITIVO_LEGAL, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSGRDL.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ GDL.ID
+, GDL.SIGLA
+, GDL.DESCRICAO
+, GDL.DATA_PUBLICACAO
+, ID_APLICACAO
+from VS_GRUPO_DISPOSITIVO_LEGAL GDL
+order by GDL.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_APLICACAO" label="Aplicação" type="Int32" />
+    <field name="SIGLA" label="Sigla" type="String" allowNulls="false" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="DATA_PUBLICACAO" label="Data de publicação" type="DateTime" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Grupo de Dispositivo Legal">
+      <headerText><![CDATA[Essa é a lista de registros de Grupo de Dispositivo Legal]]></headerText>
+      <dataFields>
+        <dataField fieldName="SIGLA" columns="20" />
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="DATA_PUBLICACAO" />
+        <dataField fieldName="ID_APLICACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Grupo de Dispositivo Legal">
+      <headerText><![CDATA[Esse é o cadastro de Grupo de Dispositivo Legal]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="SIGLA" columns="20"/>
+            <dataField fieldName="DESCRICAO" rows="20"/>
+            <dataField fieldName="DATA_PUBLICACAO" columns="10"/>
+            <dataField fieldName="ID_APLICACAO" hidden="true"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

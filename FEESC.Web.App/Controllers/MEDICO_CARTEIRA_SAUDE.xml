@@ -1,0 +1,96 @@
+<dataController name="MEDICO_CARTEIRA_SAUDE" 
+                conflictDetection="overwriteChanges" 
+                label="Médico da carteira de saúde" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSMECS.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ MCS.ID
+, MCS.ID_PF_SIATU
+, VPFS_IPS.CPF_CNPJ VPFS_IPS_CPF_CNPJ
+, VPFS_IPS.NOME RAZAO_SOCIAL
+, MCS.CRM
+, MCS.DATA_INCLUSAO
+, MCS.ATIVO
+, MCS.FONE
+, MCS.CELULAR
+from VS_MEDICO_CARTEIRA_SAUDE MCS
+inner join SIATUBLU.VI_PESSOA_TODAS VPFS_IPS on VPFS_IPS.ID_PESSOA = MCS.ID_PF_SIATU
+order by VPFS_IPS.NOME, MCS.DATA_INCLUSAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="VPFS_IPS_CPF_CNPJ" label="Pessoa" type="String" readOnly="true" />
+    <field name="RAZAO_SOCIAL" label="Pessoa" type="String" readOnly="true" />
+    <field name="ID_PF_SIATU" label="Pessoa" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VI_PESSOA_TODAS_PF" dataValueField="ID_PESSOA" dataTextField="RAZAO_SOCIAL" />
+    </field>
+    <field name="CRM" label="CRM" type="String" allowNulls="false" />
+    <field name="DATA_INCLUSAO" label="Data inclusão" type="DateTime" allowNulls="false" />
+    <field name="ATIVO" label="Ativo" type="Int32" allowNulls="false">
+      <items style="RadioButtonList" >
+        <item value="0" text="Não" />
+        <item value="1" text="Sim" />
+      </items>
+    </field>
+    <field name="FONE" label="Telefone" type="String" allowNulls="true"/>
+    <field name="CELULAR" label="Celular" type="String" allowNulls="true" />    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Médico da carteira de saúde">
+      <headerText><![CDATA[Essa é a lista de Médicos, Dentistas e Médicos Veterinários cadastrados junto Vigilância Sanitária.]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PF_SIATU" aliasFieldName="RAZAO_SOCIAL" />
+        <dataField fieldName="CRM" />
+        <dataField fieldName="DATA_INCLUSAO" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="FONE"/>
+        <dataField fieldName="CELULAR" />        
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Médico da carteira de saúde">
+      <headerText><![CDATA[Esse é o cadastro de Médico da carteira de saúde]]></headerText>
+      <categories>
+        <category headerText="Médico da carteira de saúde">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PF_SIATU" aliasFieldName="RAZAO_SOCIAL" />
+            <dataField fieldName="CRM" />
+            <dataField fieldName="DATA_INCLUSAO"/>
+            <dataField fieldName="ATIVO" />
+            <dataField fieldName="FONE" />
+            <dataField fieldName="CELULAR" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

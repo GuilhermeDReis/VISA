@@ -1,0 +1,10 @@
+<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+  <class name="VsRiscoEpidemiologicoCDL" table="FEESC.VS_RISCO_EPIDEMIOLOGICO" lazy="false">
+    <id name="Id" column="ID" type="System.Int32">
+      <generator class="native">
+        <param name="sequence">FEESC.SQ_VSRIEP</param>
+      </generator>
+    </id>
+    <property name="Descricao" column="DESCRICAO" type="System.String" />
+  </class>
+</hibernate-mapping>

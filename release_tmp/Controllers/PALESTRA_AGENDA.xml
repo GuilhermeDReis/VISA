@@ -1,0 +1,106 @@
+<dataController name="PALESTRA_AGENDA" 
+				conflictDetection="overwriteChanges"  
+				label="Agenda da palestra" 
+				xmlns="urn:schemas-codeontime-com:data-aquarium" 
+				actionHandlerType="FEESC.Web.App.PALESTRA_AGENDA, FEESC.Web.App" 
+				dataFilterType="FEESC.Web.App.PALESTRA_AGENDA, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPAAG.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ PA.ID
+, PA.ID_PALESTRA
+, P_IP.TEMA P_IP_TEMA
+, PA.DATA_PALESTRA
+, PA.HORA_PALESTRA
+from VS_PALESTRA_AGENDA PA 
+
+left join VS_PALESTRA P_IP on P_IP.ID = PA.ID_PALESTRA
+order by PA.DATA_PALESTRA DESC, PA.HORA_PALESTRA
+]]></text>
+    </command>
+    <command id="PalestraDia" type="Text">
+      <text>
+        <![CDATA[
+select
+ PA.ID
+, PA.ID_PALESTRA
+, P_IP.TEMA P_IP_TEMA
+, PA.DATA_PALESTRA
+, PA.HORA_PALESTRA
+from VS_PALESTRA_AGENDA PA 
+left join VS_PALESTRA P_IP on P_IP.ID = PA.ID_PALESTRA
+where DATA_PALESTRA = trunc(sysdate)
+order by PA.DATA_PALESTRA, PA.HORA_PALESTRA
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="P_IP_TEMA" label="Palestra" type="String" readOnly="true" />
+    <field name="ID_PALESTRA" label="Palestra" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="PALESTRA" newDataView="form" />
+    </field>
+    <field name="DATA_PALESTRA" label="Data Palestra" type="DateTime" allowNulls="false" />
+    <field name="HORA_PALESTRA" label="Hora da palestra" type="Time" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Agenda da palestra">
+      <headerText><![CDATA[Essa é a lista de agenda da Palestra]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PALESTRA" aliasFieldName="P_IP_TEMA" />
+        <dataField fieldName="DATA_PALESTRA" dataFormatString="{0:D}"/>
+        <dataField fieldName="HORA_PALESTRA" dataFormatString="{0:t}" />
+      </dataFields>
+    </view>
+    <view id="grid1" type="Grid" commandId="PalestraDia" label="Lista de Agenda do dia">
+      <headerText><![CDATA[Essa é a lista de agenda da Palestra.]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PALESTRA" aliasFieldName="P_IP_TEMA" />
+        <dataField fieldName="DATA_PALESTRA" dataFormatString="{0:D}" />
+        <dataField fieldName="HORA_PALESTRA" dataFormatString="{0:t}"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Agenda da palestra">
+      <headerText><![CDATA[Agenda da palestra.]]></headerText>
+      <categories>
+        <category headerText="Agenda da palestra">
+          <description><![CDATA[Selecione uma data e hora para a agenda.<br/>
+                                Caso exista no dia selecionado uma palestra já cadastrada dentre 
+                                um intervalo de 02:30 horas o sistema emitirá um aviso. ]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PALESTRA" aliasFieldName="P_IP_TEMA" />
+            <dataField fieldName="DATA_PALESTRA" dataFormatString="{0:d}" columns="20" />
+            <dataField fieldName="HORA_PALESTRA" dataFormatString="{0:t}" columns="20"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

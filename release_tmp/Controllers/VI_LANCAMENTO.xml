@@ -1,0 +1,122 @@
+<dataController name="VI_LANCAMENTO" conflictDetection="overwriteChanges" label="Lancamento" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ A.ID_LANCAMENTO
+, A.DATA_EMISSAO
+, A.EXERCICIO
+, A.VALOR_LANCAMENTO
+, A.VALOR_LANCADO
+, A.VALOR_ATUALIZADO
+, A.VALOR_SALDO
+, A.ID_TRIBUTO
+, A.DATA_ACEITE
+, A.DATA_QUITACAO
+, A.ID_IMOVEL
+, A.ID_PESSOA
+, A.ID_LANCAMENTO_SITUACAO_MOTIVO
+, A.ID_LANCAMENTO_SITUACAO
+, A.ID_ORIGEM_LANCAMENTO
+, A.ID_PROCESSO
+, A.SITUACAO_LANCAMENTO 
+, A.SITUACAO_MOTIVO
+, A.ORIGEM_LANCAMENTO
+, A.TRIBUTO
+, A.LANC_SITUACAO
+from siatublu.VI_LANCAMENTO A
+  
+order by A.ID_LANCAMENTO DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_LANCAMENTO" label="Lancamento" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DATA_EMISSAO" label="Data Emissão" type="DateTime" allowNulls="true" />
+    <field name="EXERCICIO" label="Exercicio" type="Double" allowNulls="true" />
+    <field name="VALOR_LANCAMENTO" label="Valor Lancamento" type="Currency" allowNulls="true" />
+    <field name="VALOR_LANCADO" label="Valor Lancamento R$" type="Currency" allowNulls="true" />
+    <field name="VALOR_ATUALIZADO" label="Valor Atualizado" type="Currency" allowNulls="true" />
+    <field name="VALOR_SALDO" label="Valor Saldo" type="Currency" allowNulls="true" />
+    <field name="ID_TRIBUTO" label="Tributo" type="Int32" allowNulls="true" />
+    <field name="DATA_ACEITE" label="Data Aceite" type="DateTime" allowNulls="true" />
+    <field name="DATA_QUITACAO" label="Data Quitação" type="DateTime" allowNulls="true" />
+    <field name="ID_IMOVEL" label="Imovel" type="Int32" allowNulls="true" />    
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU"/>
+    </field>
+    <field name="ID_LANCAMENTO_SITUACAO_MOTIVO" label="Lancamento Situação Motivo" type="Double" allowNulls="true" />
+    <field name="ID_LANCAMENTO_SITUACAO" label="Lancamento Situação" type="Double" allowNulls="true" />
+    <field name="ID_ORIGEM_LANCAMENTO" label="Origem Lancamento" type="Double" allowNulls="true" />
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+      <items style="Lookup" dataController="PROCESSO"/>
+    </field>
+    <field name="SITUACAO_LANCAMENTO" label="Sitaução do lançamento" type="String" allowNulls="true" />
+    <field name="SITUACAO_MOTIVO" label="Motivo" type="String" allowNulls="true" />
+    <field name="ORIGEM_LANCAMENTO" label="Origem" type="String" allowNulls="true" />
+    <field name="TRIBUTO" label="Tributo" type="String" allowNulls="true" />
+    <field name="LANC_SITUACAO" label="Situacao lancamento" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Lancamento">
+      <headerText><![CDATA[Essa é a lista de registros de Lancamento]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LANCAMENTO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="EXERCICIO" />
+        <dataField fieldName="VALOR_LANCAMENTO" />
+        <dataField fieldName="VALOR_LANCADO" />
+        <dataField fieldName="VALOR_ATUALIZADO" />
+        <dataField fieldName="VALOR_SALDO" />
+        <dataField fieldName="ID_TRIBUTO" />
+        <dataField fieldName="DATA_ACEITE" />
+        <dataField fieldName="DATA_QUITACAO" />
+        <dataField fieldName="ID_IMOVEL" />
+        <dataField fieldName="ID_PESSOA" />
+        <dataField fieldName="ID_PROCESSO" />
+        <dataField fieldName="LANC_SITUACAO" />                
+        <dataField fieldName="ORIGEM_LANCAMENTO"/>
+        <dataField fieldName="TRIBUTO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Lancamento">
+      <headerText><![CDATA[Esse é o cadastro de Lancamento]]></headerText>
+      <categories>
+        <category headerText="Lancamento">
+          <description><![CDATA[Informe os dados para Lancamento]]></description>
+          <dataFields>
+            <dataField fieldName="ID_LANCAMENTO"/>
+            <dataField fieldName="DATA_EMISSAO" />
+            <dataField fieldName="EXERCICIO" />
+            <dataField fieldName="VALOR_LANCAMENTO" />
+            <dataField fieldName="VALOR_LANCADO" />
+            <dataField fieldName="VALOR_ATUALIZADO" />
+            <dataField fieldName="VALOR_SALDO" />            
+            <dataField fieldName="DATA_ACEITE" />
+            <dataField fieldName="DATA_QUITACAO" />
+            <dataField fieldName="ID_IMOVEL" />
+            <dataField fieldName="ID_PESSOA" />
+            <dataField fieldName="ID_PROCESSO" />
+            <dataField fieldName="LANC_SITUACAO" />            
+            <dataField fieldName="ORIGEM_LANCAMENTO"/>
+            <dataField fieldName="TRIBUTO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />      
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

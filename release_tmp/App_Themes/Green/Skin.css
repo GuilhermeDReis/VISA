@@ -1,0 +1,139 @@
+.FontPadrao
+{
+    font-family: Tahoma;
+    font-size: 12px;
+}
+
+.TextoTitulo
+{
+    font-size: 14px;
+    font-family: Tahoma;
+}
+
+/* Classes para construção de uma página */
+
+.divPagina
+{
+}
+
+.fieldsetGerador
+{
+    padding: 5px;
+    margin: 10px;
+    min-width: 800px;
+}
+
+.legend
+{
+    color: #B2C5DD;
+}
+
+.MinWidth500px
+{
+    min-width: 500px;
+}
+
+.divLinhas
+{
+    clear: both;
+    margin-left: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    clear: both;
+    position: static;
+    min-width: 600px;
+}
+
+.divLinhaGrid
+{
+    clear: both;
+    margin-left: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    clear: both;
+    position: static;
+    min-width: 750px;
+}
+
+.divLinhaCentralizada
+{
+    margin-left: 10px;
+    padding-bottom: 10px;
+    text-align: center;
+}
+
+.divLinha600px
+{
+    margin-left: 5px;
+    padding-bottom: 5px;
+}
+
+.divItemLinhaEsquerda
+{
+    float: left;
+    vertical-align: text-bottom;
+    text-align: right;
+    padding-left: 2px;
+    padding-right: 2px;
+    position: static;
+}
+
+.divItemLinhaEsquerda100
+{
+    float: left;
+    width: 100px;
+    vertical-align: text-bottom;
+    text-align: right;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.divItemLinhaEsquerdaGrid
+{
+    float: left;
+    vertical-align: text-bottom;
+    padding-left: 2px;
+    padding-right: 2px;
+    min-width: 500px;
+    position: static;
+}
+
+.ListView
+{
+    border-style: solid;
+    border-color: #B2C5DD;
+}
+
+.divItemLinhaDireita
+{
+    float: right;
+    vertical-align: text-bottom;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.divItemLinhaCentral
+{
+    float: none;
+    text-align: center;
+    vertical-align: text-bottom;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+
+.divTitulo
+{
+    text-align: center;
+    padding-bottom: 20px;
+}
+
+.tdTable
+{
+    padding-bottom: 5px;
+    padding-top: 5px;
+}
+
+
+
+
+

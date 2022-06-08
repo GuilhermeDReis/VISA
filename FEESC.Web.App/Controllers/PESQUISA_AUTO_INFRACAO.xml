@@ -1,0 +1,73 @@
+﻿<dataController name="PESQUISA_AUTO_INFRACAO" conflictDetection="overwriteChanges" label="Pesquisa Auto Infração" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>    
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+
+SELECT    vsauin.ID ID_AUTO_INFRACAO
+         ,vitoda.nome   
+         ,vsauin.numero_infracao nro_infracao
+         ,vsauin.observacao obs_infracao                   
+         ,vsauin.id_fiscalizacao_ocorrencia id_fisc_oco
+         ,vsauin.data_infracao dt_infracao
+         ,vsfioc.observacao fisc_oco_obs
+         ,vsfisc.data_fiscalizacao dt_fiscalizacao                  
+         ,vsalsa.NUMERO_ALVARA ALVARA_NUMERO
+         ,vsalsa.ID ID_ALVARA_SANITARIO         
+         ,siproc.NUMERO NRO_PROCESSO
+         ,siproc.ID_PROCESSO IDPROCESSO                                   
+    FROM vs_auto_infracao vsauin INNER JOIN vs_fiscalizacao_ocorrencia vsfioc
+         ON (vsfioc.ID = vsauin.id_fiscalizacao_ocorrencia)
+         INNER JOIN vs_fiscalizacao vsfisc
+         ON (vsfisc.ID = vsfioc.id_fiscalizacao)
+         INNER JOIN siatublu.processo siproc
+         ON (siproc.id_processo = vsfisc.id_processo)
+         left JOIN vs_alvara_sanitario vsalsa
+         ON (vsalsa.ID = vsfisc.id_alvara_sanitario)
+         left join vs_auto_penalidade vsaupe 
+         on ( vsauin.ID = vsaupe.ID_AUTO_INFRACAO )
+         left join siatublu.vi_pessoa_todas vitoda 
+         on ( vsfisc.ID_PESSOA = vitoda.id_pessoa )
+         
+ORDER BY vsauin.data_infracao desc
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_AUTO_INFRACAO" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="nro_infracao" label="Numero Infração" type="Int32" allowNulls="false" />
+    <field name="obs_infracao" label="Observação" type="String" allowNulls="false" />
+    <field name="id_fisc_oco" label="Ocorrência de Fiscalização" type="Int32" allowNulls="false" />
+    <field name="dt_infracao" label="Data Infração" type="DateTime" allowNulls="false" />
+    <field name="dt_fiscalizacao" label="Data Fiscalização" type="DateTime" allowNulls="false" />
+    <field name="ALVARA_NUMERO" label="Número do alvará" type="Int32" allowNulls="false" />
+    <field name="ID_ALVARA_SANITARIO" label="Id alvará" type="Int32" allowNulls="false" />
+    <field name="NRO_PROCESSO" label="Número do processo" type="Int32" allowNulls="false" />
+    <field name="IDPROCESSO" label="id processo" type="Int32" allowNulls="false" />
+    <field name="NOME" label="Pessoa" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Auto Infração">
+      <headerText><![CDATA[Listagem de todos os autos de infração que não possuem penalidade.]]></headerText>
+      <dataFields>
+        <dataField fieldName="NRO_PROCESSO"/>
+        <dataField fieldName="NOME" />
+        <dataField fieldName="nro_infracao" />
+        <dataField fieldName="obs_infracao" />        
+        <dataField fieldName="dt_infracao" />
+        <dataField fieldName="dt_fiscalizacao"/>
+        <dataField fieldName="ALVARA_NUMERO"/>
+        <dataField fieldName="IDPROCESSO" hidden="true"/>
+        <dataField fieldName="ID_ALVARA_SANITARIO" hidden="true"/>
+        <dataField fieldName="id_fisc_oco" hidden="true"/>
+        <dataField fieldName="ID_AUTO_INFRACAO" hidden="true"/>        
+      </dataFields>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">                 
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('AP', 'Auto de penalidade', 'Pages/AutoPenalidade.aspx?AI={IDPROCESSO}_{ID_AUTO_INFRACAO}_{id_fisc_oco}_{ID_ALVARA_SANITARIO}')" headerText="Gerar auto de penalidade"/>      
+    </actionGroup>    
+  </actions>
+</dataController>

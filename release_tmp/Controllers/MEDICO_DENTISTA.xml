@@ -1,0 +1,119 @@
+<dataController name="MEDICO_DENTISTA"
+                conflictDetection="overwriteChanges"
+                label="MEDICO e DENTISTAS"
+                actionHandlerType="FEESC.Web.App.MEDICO_DENTISTA, FEESC.Web.App"
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSMEDE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT
+  ID, ID_PESSOA, CMC, VPPPS_IPPS_CPF_CNPJ, NOME, 
+ ENDERECO_FISICO, SITUACAO_ALVARA, ID_ATIV_MEDICA_PRINC, ATIV_PRINCIPAL, RESP_TECNICO, 
+ ID_MED_VISA_RESP_TECNICO, ID_ATIV_MED_RESP, ATIV_RESP_TECNICO, TIPO, CRM_CRO, 
+ RG_MEDICO, DATA_EMISSAO_RG, FONE_CONSULTORIO, CELULAR, EMAIL, 
+ HOME_PAGE, STATUS_ALVARA_SANITARIO
+FROM VI_VS_MEDICO_DENTISTA
+order by NOME
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="VPPPS_IPPS_CPF_CNPJ" label="CPF/CNPJ" type="String" readOnly="true" />
+    <field name="NOME" label="Nome do médico" type="String" readOnly="false"  />
+    <field name="ENDERECO_FISICO" label="Endereço Físico" type="String" readOnly="false"  />
+    <field name="SITUACAO_ALVARA" label="Alvará Loc" type="String" readOnly="false"  />
+    <field name="CMC" label="Cmc" type="String" readOnly="false"  />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU"  />
+    </field>
+    <field name="ATIV_PRINCIPAL" label="Especialidade" type="String" />
+    <field name="ID_ATIV_MEDICA_PRINC" label="Especialidade" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ATIVIDADE_MEDICA" />
+    </field>
+    <field name="TIPO" label="Categoria" type="Int32" allowNulls="false">
+      <items style="DropDownList">
+        <item value="0" text="Médico" />
+        <item value="1" text="Dentista" />
+        <item value="2" text="Veterinário" />
+      </items>
+    </field>
+    <field name="CRM_CRO" label="CRM/CRO " type="String" allowNulls="false" />
+    <field name="RG_MEDICO" label="RG" type="String" allowNulls="true" />
+    <field name="DATA_EMISSAO_RG" label="Data emissão " type="DateTime" allowNulls="true" />
+    <field name="FONE_CONSULTORIO" label="Fone consultório:" type="String" allowNulls="true" />
+    <field name="CELULAR" label="Celular" type="String" allowNulls="true" />
+    <field name="EMAIL" label="E-mail" type="String" allowNulls="true" />
+    <field name="HOME_PAGE" label="Home page" type="String" allowNulls="true" />
+    <field name="RESP_TECNICO" label="Resp. Técnico" type="String" allowNulls="true" />
+    <field name="STATUS_ALVARA_SANITARIO" label="Situação Alv. Sanit." type="String" allowNulls="true" />
+    <field name="ID_MED_VISA_RESP_TECNICO" label="Responsável Técnico" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="MEDICO_DENTISTA" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de MEDICO e DENTISTAS">
+      <headerText><![CDATA[Essa é a lista de registros de MEDICO e DENTISTAS]]></headerText>
+      <dataFields>
+        <dataField fieldName="NOME"/>
+        <dataField fieldName="CMC"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="VPPPS_IPPS_CPF_CNPJ" />
+        <dataField fieldName="SITUACAO_ALVARA"/>
+        <dataField fieldName="STATUS_ALVARA_SANITARIO"/>
+        <dataField fieldName="ID_ATIV_MEDICA_PRINC" aliasFieldName="ATIV_PRINCIPAL"/>
+        <dataField fieldName="TIPO" />
+        <dataField fieldName="CRM_CRO" />
+        <dataField fieldName="FONE_CONSULTORIO" />
+        <dataField fieldName="ID_MED_VISA_RESP_TECNICO" aliasFieldName="RESP_TECNICO"/>
+        <dataField fieldName="ENDERECO_FISICO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de MEDICO e DENTISTAS">
+      <headerText><![CDATA[Esse é o cadastro de MEDICO e DENTISTAS]]></headerText>
+      <categories>
+        <category headerText="MEDICO e DENTISTAS">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME"/>
+            <dataField fieldName="ID_ATIV_MEDICA_PRINC" aliasFieldName="ATIV_PRINCIPAL"/>
+            <dataField fieldName="ID_MED_VISA_RESP_TECNICO" aliasFieldName="RESP_TECNICO"/>
+            <dataField fieldName="TIPO" />
+            <dataField fieldName="CRM_CRO" />
+            <dataField fieldName="FONE_CONSULTORIO" />
+            <dataField fieldName="CELULAR" />
+            <dataField fieldName="EMAIL" />
+            <dataField fieldName="RG_MEDICO" hidden="true" />
+            <dataField fieldName="DATA_EMISSAO_RG" hidden="true" />
+            <dataField fieldName="HOME_PAGE" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_cad_med','Cadastro de médicos e dentistas ','Pages/CadastroMedico.aspx')" headerText="Cadastrar novo médico"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

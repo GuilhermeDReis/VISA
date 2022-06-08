@@ -1,0 +1,91 @@
+<dataController name="RECEITA_TIPO" conflictDetection="overwriteChanges" label="Tipo de receitas" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRETI.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ RT.ID
+, RT.DESCRICAO
+, RT.CODIGO
+, RT.FOLHAS_BLOCO
+, RT.PERIODICIDADE
+, RT.NUM_FOLHAS_PJ
+, RT.NUM_FOLHAS_PF
+, RT.ID_RECEITA_PARAMETRO
+, (RP_IRP.CODIGO_REGIAO ||'/'||RP_IRP.CODIGO_MUNICIPIO ||'/'||RP_IRP.UF) RP_IRP_CODIGO_REGIAO
+from VS_RECEITA_TIPO RT
+
+left join VS_RECEITA_PARAMETRO RP_IRP on RP_IRP.ID = RT.ID_RECEITA_PARAMETRO
+order by RT.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="CODIGO" label="Código" type="String" allowNulls="true" />
+    <field name="FOLHAS_BLOCO" label="Quantidade de folhas em cada bloco" type="Int32" allowNulls="true" />
+    <field name="PERIODICIDADE" label="Interstício (Em meses)" type="Int32" allowNulls="true" />
+    <field name="NUM_FOLHAS_PJ" label="Números de folhas para PJ" type="Int32" allowNulls="true" />
+    <field name="NUM_FOLHAS_PF" label="Número de folas PF" type="Int32" allowNulls="true" />
+    <field name="RP_IRP_CODIGO_REGIAO" label="Parâmentros" type="String" readOnly="true" />
+    <field name="ID_RECEITA_PARAMETRO" label="Parâmentros" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="RECEITA_PARAMETRO" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Tipo de receitas">
+      <headerText><![CDATA[Essa é a lista de registros de Tipo de receitas]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="FOLHAS_BLOCO" hidden="true" />
+        <dataField fieldName="PERIODICIDADE" />
+        <dataField fieldName="NUM_FOLHAS_PJ" />
+        <dataField fieldName="NUM_FOLHAS_PF" />
+        <dataField fieldName="ID_RECEITA_PARAMETRO" aliasFieldName="RP_IRP_CODIGO_REGIAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Tipo de receitas">
+      <headerText><![CDATA[Esse é o cadastro de Tipo de receitas]]></headerText>
+      <categories>
+        <category headerText="Tipo de receitas">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="FOLHAS_BLOCO" />
+            <dataField fieldName="PERIODICIDADE" />
+            <dataField fieldName="NUM_FOLHAS_PJ" />
+            <dataField fieldName="NUM_FOLHAS_PF" />
+            <dataField fieldName="ID_RECEITA_PARAMETRO" aliasFieldName="RP_IRP_CODIGO_REGIAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

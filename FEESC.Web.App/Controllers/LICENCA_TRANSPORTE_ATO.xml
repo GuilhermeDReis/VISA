@@ -1,0 +1,94 @@
+<dataController name="LICENCA_TRANSPORTE_ATO" conflictDetection="overwriteChanges" label="Atos da Licença de Transporte"
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+				handler="Visa.LICENCA_TRANSPORTE_ATO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSLITA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ LTA.ID
+, LTA.ID_ATO
+, A_IA.CODIGO A_IA_CODIGO
+, LTA.ID_LICENCA_TRANSPORTE
+, LT_ILT.ID_PROCESSO LT_ILT_PROCESSO
+, A_IA.DESCRICAO
+, LTA.STATUS
+from VS_LICENCA_TRANSPORTE_ATO LTA
+
+left join VS_ATO A_IA on A_IA.ID = LTA.ID_ATO
+left join VS_LICENCA_TRANSPORTE LT_ILT on LT_ILT.ID = LTA.ID_LICENCA_TRANSPORTE
+order by LTA.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="A_IA_CODIGO" label="Ato" type="String" readOnly="true" />
+    <field name="ID_ATO" label="Ato" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ATO" dataValueField="ID" />
+    </field>
+    <field name="LT_ILT_PROCESSO" label="Licença de Transporte" type="Int32" readOnly="true" />
+    <field name="ID_LICENCA_TRANSPORTE" label="Licença de Transporte" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="LICENCA_TRANSPORTE"/>
+    </field>
+    <field name="DESCRICAO" label="Descrição" type="String" readOnly="true" />
+    <field name="STATUS" label="Status" type="Int32" allowNulls="false">
+      <items style="DropDownList" >
+        <item text="Ativo" value="1"/>
+        <item text="Ativo - Adicionado pelo Fiscal" value="2"/>
+        <item text="Inativo - Removido pelo Fiscal" value="3"/>
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Atos da Licença de Transporte">
+      <headerText><![CDATA[Essa é a lista de registros de Atos da Licença de Transporte]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ATO" aliasFieldName="A_IA_CODIGO" readOnly="true"/>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" aliasFieldName="LT_ILT_PROCESSO" />
+        <dataField fieldName="DESCRICAO"/>
+        <dataField fieldName="STATUS"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Atos da Licença de Transporte">
+      <headerText><![CDATA[Esse é o cadastro de Atos da Licença de Transporte]]></headerText>
+      <categories>
+        <category headerText="Atos da Licença de Transporte">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATO" aliasFieldName="DESCRICAO" />
+            <dataField fieldName="ID_LICENCA_TRANSPORTE" aliasFieldName="LT_ILT_PROCESSO" />
+            <dataField fieldName="STATUS"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Custom" headerText="Gera Lançamento" confirmation="Gerar Lançamento?" commandArgument="GeraLancamento" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Edit" headerText="Editar" commandArgument="grid" />
+      <action commandName="Update" whenLastCommandName="Edit" headerText="Salvar" />
+      <action commandName="Cancel" whenLastCommandName="Edit" headerText="Cancelar" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

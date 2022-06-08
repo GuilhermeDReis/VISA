@@ -1,0 +1,91 @@
+<dataController name="LICENCA_LANCAMENTO_COORDENADOR" conflictDetection="overwriteChanges" label="Licença Lancamento" xmlns="urn:schemas-codeontime-com:data-aquarium">
+<commands>
+  <command id="GetSequence" type="Text" event="Inserting">
+    <text><![CDATA[select SQ_VSALSL.NEXTVAL from dual]]></text>
+    <output>
+      <fieldOutput fieldName="ID" />
+    </output>
+  </command>
+  <command id="select" type="Text">
+    <text>
+      <![CDATA[
+select
+  LAA.ID
+, LAA.ID_LANCAMENTO
+, laa.ID_ALVARA_SANITARIO
+, lt.ID ID_LICENCA_TRANSPORTE
+, VL.EXERCICIO 
+, VL.DATA_EMISSAO
+, VL.VALOR_LANCADO 
+, VL.VALOR_ATUALIZADO 
+,(VL.SITUACAO_LANCAMENTO || '/' || VL.SITUACAO_MOTIVO) SITUACAO_LANCAMENTO
+from VS_ALVARA_SANITARIO_LANCAMENTO LAA
+   INNER JOIN siatublu.VI_LANCAMENTO VL ON VL.ID_LANCAMENTO = laa.id_lancamento  
+   INNER JOIN VS_LICENCA_TRANSPORTE LT ON lt.ID = LAA.ID_LICENCA_TRANSPORTE
+order by LAA.ID DESC
+]]>
+    </text>
+  </command>
+</commands>
+<fields>
+  <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+  <field name="ID_ALVARA_SANITARIO" label="Alvará" type="Int32" allowNulls="true"/>
+  <field name="ID_LANCAMENTO" label="Lancamento" type="Int32" allowNulls="false" >
+    <items style="Lookup" dataController="VI_LANCAMENTO"/>
+  </field>
+  <field name="ID_LICENCA_TRANSPORTE" label="Licença transporte Lançamento" type="Int32" allowNulls="false" >
+    <items style="Lookup" dataController="LICENCA_TRANSPORTE_COORD" dataTextField="NUMERO_LICENCA" dataValueField="ID_LICENCA_TRANSPORTE"/>
+  </field>
+  <field name="EXERCICIO" label="Exercício" type="Int32" allowNulls="false" />
+  <field name="VALOR_LANCADO" label="Valor Lançado(R$)" type="Currency" allowNulls="false" />
+  <field name="VALOR_ATUALIZADO" label="Valor Atualizado(R$)" type="Currency" allowNulls="false" />
+  <field name="SITUACAO_LANCAMENTO" label="Situaçao" type="String" allowNulls="false" />
+</fields>
+<views>
+  <view id="grid" type="Grid" commandId="select" label="Lista de Alvara Sanitario Lancamento">
+    <headerText><![CDATA[Essa é a lista de registros de Alvara Sanitario Lancamento]]></headerText>
+    <dataFields>
+      <dataField fieldName="ID_ALVARA_SANITARIO" />
+      <dataField fieldName="ID_LANCAMENTO" />
+      <dataField fieldName="EXERCICIO"/>
+      <dataField fieldName="VALOR_LANCADO"/>
+      <dataField fieldName="VALOR_ATUALIZADO"/>
+      <dataField fieldName="SITUACAO_LANCAMENTO"/>
+    </dataFields>
+  </view>
+  <view id="grid1" type="Grid" commandId="select" label="Lista de Licença de transporte Lancamento">
+    <headerText><![CDATA[Essa é a lista de registros de Alvara Sanitario Lancamento]]></headerText>
+    <dataFields>
+      <dataField fieldName="ID_LICENCA_TRANSPORTE" />
+      <dataField fieldName="ID_LANCAMENTO" />
+      <dataField fieldName="EXERCICIO"/>
+      <dataField fieldName="VALOR_LANCADO"/>
+      <dataField fieldName="VALOR_ATUALIZADO"/>
+      <dataField fieldName="SITUACAO_LANCAMENTO"/>
+    </dataFields>
+  </view>
+  <view id="form" type="Form" commandId="select" label="Formulário de Alvara Sanitario Lancamento">
+    <headerText><![CDATA[Esse é o cadastro de Alvara Sanitario Lancamento]]></headerText>
+    <categories>
+      <category headerText="Alvara Sanitario Lancamento">
+        <description><![CDATA[Informe os dados para Alvara Sanitario Lancamento]]></description>
+        <dataFields>
+          <dataField fieldName="ID_LANCAMENTO" />
+          <dataField fieldName="ID_ALVARA_SANITARIO" />
+          <dataField fieldName="ID_LICENCA_TRANSPORTE"/>
+        </dataFields>
+      </category>
+    </categories>
+  </view>
+</views>
+<actions>
+  <actionGroup scope="Form" headerText="Ações Grid">
+    <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+    <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+    <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+    <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+    <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+  </actionGroup>
+</actions>
+</dataController>

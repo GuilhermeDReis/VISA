@@ -1,0 +1,1 @@
+﻿<%@ WebService Language="C#" CodeBehind="PessoaService.asmx.cs" Class="FEESC.WSPessoa.PessoaService" %>

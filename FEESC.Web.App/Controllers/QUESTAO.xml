@@ -1,0 +1,108 @@
+<dataController name="QUESTAO" 
+                conflictDetection="overwriteChanges" 
+                label="Questão" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+                 handler="Visa.QUESTAO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSQUET.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+		  <![CDATA[
+select
+ U.ID
+, U.TEXTO
+, U.TIPO
+, U.ID_DISPOSITIVO_LEGAL
+, U.ID_QUESTAO_CLASSIFICACAO
+, DL.DESCRICAO DISPOSITIVO_LEGAL
+, QC.DESCRICAO QUESTAO_CLASSIFICACAO
+, U.ATIVO
+, U.ID_APLICACAO
+from VS_QUESTAO U
+left join VS_DISPOSITIVO_LEGAL DL on DL.ID = U.ID_DISPOSITIVO_LEGAL
+left join VS_QUESTAO_CLASSIFICACAO QC on QC.ID = U.ID_QUESTAO_CLASSIFICACAO
+order by U.TEXTO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="TEXTO" label="Texto" type="String" allowNulls="false" />
+	  <field name="TIPO" label="Tipo" type="Int32" allowNulls="false">
+		  <items style="DropDownList">
+			  <item value="1" text="Sim/Não"/>
+			  <item value="2" text="Seleção"/>
+			  <item value="3" text="Valor numérico"/>
+			  <item value="4" text="Valor decimal"/>
+			  <item value="5" text="Texto"/>
+			  <item value="6" text="Data"/>
+		  </items>
+	</field>	  
+	  <field name="DISPOSITIVO_LEGAL" label="Dispositivo Legal" type="String" readOnly="true" />
+	  <field name="ID_DISPOSITIVO_LEGAL" label="Dispositivo Legal" type="Int32" allowNulls="false">
+		  <items style="Lookup" dataController="DISPOSITIVO_LEGAL" newDataView="form" />
+	  </field>
+	  <field name="QUESTAO_CLASSIFICACAO" label="Classificação" type="String" readOnly="true" />
+	  <field name="ID_QUESTAO_CLASSIFICACAO" label="Classificação" type="Int32" allowNulls="false">
+		  <items style="Lookup" dataController="QUESTAO_CLASSIFICACAO" newDataView="form" />
+	  </field>
+	  <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="false" default="1"/>
+    <field name="ID_APLICACAO" label="ID_APLICACAO" type="Int32" allowNulls="false"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Questão">
+      <headerText><![CDATA[Essa é a lista de registros de Questão]]></headerText>
+      <dataFields>
+        <dataField fieldName="TEXTO" />
+        <dataField fieldName="TIPO" />
+        <dataField fieldName="ID_DISPOSITIVO_LEGAL" aliasFieldName="DISPOSITIVO_LEGAL" />
+        <dataField fieldName="ID_QUESTAO_CLASSIFICACAO" aliasFieldName="QUESTAO_CLASSIFICACAO" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="ID_APLICACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Questão">
+      <headerText><![CDATA[Esse é o cadastro de Questão]]></headerText>
+      <categories>
+        <category headerText="Questão">
+          <description><![CDATA[Informe os dados para Questão]]></description>
+          <dataFields>
+            <dataField fieldName="TEXTO" />
+            <dataField fieldName="TIPO" columns="10" />
+            <dataField fieldName="ID_DISPOSITIVO_LEGAL" aliasFieldName="DISPOSITIVO_LEGAL"/>
+            <dataField fieldName="ID_QUESTAO_CLASSIFICACAO" aliasFieldName="QUESTAO_CLASSIFICACAO" />
+            <dataField fieldName="ATIVO" />
+            <dataField fieldName="ID_APLICACAO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

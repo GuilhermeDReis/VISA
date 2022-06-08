@@ -1,0 +1,32 @@
+
+#dhtmlgoodies_leftPanel
+{
+	/* Styling the help panel */
+	background-color: #E2EBED; /* Blue background color */
+	color: #FFF; /* White text color */
+	font-family: Trebuchet MS, Lucida Sans Unicode, Arial, sans-serif; /* Which font to use */ /* You shouldn't change these 5 options unless you need to */
+	height: 100%;
+	left: 0px;
+	z-index: 10;
+	position: absolute;
+	display: none;
+}
+
+#dhtmlgoodies_leftPanel #leftPanelContent
+{
+	padding: 0px;
+}
+#dhtmlgoodies_leftPanel .closeLink
+{
+	/* Layout of close link */
+	padding-left: 2px;
+	padding-right: 2px;
+	background-color: #FFF;
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	border: 1px solid #000;
+	color: #000;
+	font-size: 0.8em;
+}
+

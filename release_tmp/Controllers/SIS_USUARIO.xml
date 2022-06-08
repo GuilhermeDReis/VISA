@@ -1,0 +1,101 @@
+<dataController name="SIS_USUARIO"
+                conflictDetection="overwriteChanges"
+                label="Usuários"
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+				actionHandlerType="FEESC.Model.BLL.Siatu.SisUsuarioSiatuBLL, FEESC.Model">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_USUARIO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SU.ID
+, SU.LOGIN
+, SU.NOME
+, SU.ATIVO
+, SU.EMAIL
+, SU.DATA_ULTIMO_LOGIN
+, SU.DATA_ULTIMO_LOGIN HORA_LOGIN
+, SU.SENHA
+, SU.ID_USUARIO_SIATU
+, U.NOME NOME_SIATU
+from SIS_USUARIO SU
+  LEFT JOIN SIATUBLU.USUARIO U ON U.ID_USUARIO = SU.ID_USUARIO_SIATU
+order by SU.LOGIN
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="LOGIN" label="Login" type="String" allowNulls="false" />
+		<field name="NOME" label="Nome do usuário" type="String" allowNulls="false" />
+		<field name="ATIVO" label="Ativo" type="Boolean" allowNulls="false" />    
+		<field name="EMAIL" label="Email" type="String" allowNulls="true" />
+		<field name="DATA_ULTIMO_LOGIN" readOnly="true" label="Data último login" type="DateTime" dataFormatString="d" allowNulls="true" />
+    <field name="HORA_LOGIN" readOnly="true" label="Hora último login" type="Time" dataFormatString="t" allowNulls="true" />
+		<field name="SENHA" label="Senha" type="String" allowNulls="false" />
+    <field name="ID_USUARIO_SIATU" label="Usuário Siatu" type="Int32" allowNulls="true" >
+      <items dataController="USUARIO" style="Lookup" newDataView="form" />
+    </field>
+    <field name="NOME_SIATU" label="Nome Siatu" type="String" allowNulls="false" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Usuários">
+			<headerText><![CDATA[Essa é a lista de registros de Usuários]]></headerText>
+			<dataFields>        
+				<dataField fieldName="LOGIN" />
+				<dataField fieldName="NOME" />
+				<dataField fieldName="EMAIL" />
+        <dataField fieldName="NOME_SIATU"/>
+				<dataField fieldName="DATA_ULTIMO_LOGIN" />
+        <dataField fieldName="HORA_LOGIN"/>
+				<dataField fieldName="ATIVO" />    
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Usuários">
+      <headerText><![CDATA[Esse é o cadastro de Usuários]]></headerText>
+      <categories>
+        <category headerText="Usuários">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_USUARIO_SIATU"/>
+            <dataField fieldName="LOGIN" />
+            <dataField fieldName="NOME" />
+            <dataField fieldName="EMAIL" />
+            <dataField fieldName="SENHA" textMode="Password"/>
+            <dataField fieldName="DATA_ULTIMO_LOGIN" />
+            <dataField fieldName="ATIVO" />            
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="ActionBar" headerText="Exportar">
+			<action commandName="ExportRss" headerText="RSS" description="Formato XML para agregar conteúdo" />
+			<action commandName="ExportCsv" headerText="Planilha" description="Exporta para um arquivo no formato CVS" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

@@ -1,0 +1,14 @@
+ <hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2"> 
+   <class name="TelefonesUteisCDL" table="FEESC.TELEFONE_UTEIS" lazy="false"> 
+     <id name="Id" column="ID" type="System.Int32"> 
+       <generator class="native"> 
+         <param name="sequence">SQ_TELEFONE_UTEIS</param> 
+       </generator> 
+     </id> 
+      <property name="Nome" column="NOME"  type="System.String"/>  
+      <property name="Setor" column="SETOR"  type="System.String"/>  
+      <property name="Fixo" column="FIXO" type="System.String"/>  
+      <property name="Celular" column="CELULAR" type="System.String"/>  
+      <property name="Email" column="EMAIL"  type="System.String"/>  
+   </class> 
+ </hibernate-mapping> 

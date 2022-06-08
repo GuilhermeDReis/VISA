@@ -1,0 +1,45 @@
+<dataController name="SW_DEPARTAMENTO_ERP" 
+                conflictDetection="overwriteChanges" 
+                label="Sis Aplicação" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+    select T.CODIGO_DEPARTAMENTO, 
+           T.NOME_DEPARTAMENTO 
+    from SW_VIEW_DEPARTAMENTO_ERP T
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="CODIGO_DEPARTAMENTO" label="Código Departamento" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME_DEPARTAMENTO" label="Nome Grupo" type="String" allowNulls="false" />   
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sis Aplicação">
+      <headerText><![CDATA[Essa é a lista de registros de Sis Aplicação]]></headerText>
+      <dataFields>
+        <dataField fieldName="CODIGO_DEPARTAMENTO" />
+        <dataField fieldName="NOME_DEPARTAMENTO" />        
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sis Aplicação">
+      <headerText><![CDATA[Esse é o cadastro de Sis Aplicação]]></headerText>
+      <dataFields>
+        <dataField fieldName="CODIGO_DEPARTAMENTO" />
+        <dataField fieldName="NOME_DEPARTAMENTO" />
+      </dataFields>
+    </view>
+  </views>
+  <actions>    
+    <actionGroup scope="Grid" headerText="Ações Grid">    
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

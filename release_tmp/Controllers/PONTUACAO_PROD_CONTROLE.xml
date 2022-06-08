@@ -1,0 +1,117 @@
+<dataController name="PONTUACAO_PROD_CONTROLE" conflictDetection="overwriteChanges" label="Controle de Produtividade" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select siatublu.SQ_PONTUACAO_PROD_CONTROLE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID_PONTUACAO_PROD_CONTROLE" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+		  <![CDATA[
+SELECT   ppc.id_pontuacao_prod_controle,
+         ppc.id_usuario,
+         ppc.id_palestrante,
+         DECODE (u.login, NULL, u2.login, u.login) login,
+         DECODE (u.nome, NULL, u2.nome, u.nome) nome,
+         ppc.data_hora,
+         ppc.ativo,
+         ppc.descricao,
+         ppc.id_pontuacao_prod_tabela,
+         ppt.descricao_atividade,
+         ppc.id_palestra,
+         ppc.id_processo
+       FROM siatublu.pontuacao_prod_controle ppc 
+       INNER JOIN siatublu.pontuacao_prod_tabela ppt ON ppc.id_pontuacao_prod_tabela = ppt.id_pontuacao_prod_tabela
+       LEFT JOIN siatublu.usuario u ON ppc.id_usuario = u.id_usuario
+       LEFT JOIN siatublu.usuario u2 ON ppc.id_palestrante = u2.id_usuario
+       where ppt.id_fiscais = 4
+   order by ppc.id_pontuacao_prod_controle desc
+
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PONTUACAO_PROD_CONTROLE" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_USUARIO" label="Usuário" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="FISCAL" dataValueField="ID_USUARIO" dataTextField="NOME" />
+    </field>
+    <field name="ID_PALESTRANTE" label="Palestrante" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="PALESTRANTE" dataValueField="ID_PESSOA_PF_SIATU" dataTextField="NOME" />
+    </field>
+    <field name="ID_PALESTRA" label="Palestra" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="PALESTRA" dataValueField="ID" dataTextField="TEMA" />
+    </field>
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="PROCESSO" dataValueField="ID_PROCESSO" dataTextField="NUMERO_EXERCICIO" />
+    </field>
+    <field name="LOGIN" label="Login" type="String" readOnly="true" />
+    <field name="NOME" label="Nome" type="String" readOnly="true" />
+    <field name="DATA_HORA" label="Data" type="DateTime" allowNulls="false" />
+    <field name="ATIVO" label="Ativo" type="String" allowNulls="false" >
+      <items style="RadioButtonList">
+			  <item value="S" text="Sim"/>
+			  <item value="N" text="Não"/>
+		  </items>
+  	</field>
+    <field name="DESCRICAO" label="Texto" type="String" allowNulls="false" />
+	  <field name="ID_PONTUACAO_PROD_TABELA" label="Tipo de Atividade" type="Int32" allowNulls="false">
+		  <items style="Lookup" dataController="PONTUACAO_PROD_TABELA" dataValueField="ID" dataTextField="DESCRICAO_ATIVIDADE"/>
+	  </field>
+	  <field name="DESCRICAO_ATIVIDADE" label="Tipo de Atividade" type="String" readOnly="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Controle de Produtividade">
+      <headerText><![CDATA[Essa é a lista de registros de Controle de Produtividade]]></headerText>
+      <dataFields>
+        <dataField fieldName="DATA_HORA" />
+        <dataField fieldName="LOGIN" />
+        <dataField fieldName="NOME" />
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="DESCRICAO_ATIVIDADE" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Controle de Produtividade">
+      <headerText><![CDATA[Esse é o cadastro de Controle de Produtividade]]></headerText>
+      <categories>
+        <category headerText="Questão">
+          <description><![CDATA[Informe os dados para Controle de Produtividade]]></description>
+          <dataFields>
+            <dataField fieldName="LOGIN" />
+            <dataField fieldName="DATA_HORA" columns="20" />
+            <dataField fieldName="ID_PONTUACAO_PROD_TABELA" aliasFieldName="DESCRICAO_ATIVIDADE" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="NOME"/>
+            <dataField fieldName="ID_PROCESSO" />
+            <dataField fieldName="ID_PALESTRANTE"  />
+            <dataField fieldName="ID_PALESTRA" />
+            <dataField fieldName="DESCRICAO" rows="5"/>
+            <dataField fieldName="ATIVO" columns="2"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,84 @@
+<dataController name="FEESC_LOG_SISTEMAS" 
+                conflictDetection="overwriteChanges"
+                label="Feesc Log Sistemas" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium" 
+                handler="Visa.LOG_FEESC, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_FEESC_LOG_SISTEMAS.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ EOI.ID
+, EOI.ORIGEM
+, EOI.CONTEUDO
+, EOI.DATA_HORA
+, EOI.ID_SIS_USUARIO
+, EOI.COMANDO
+, SU.NOME
+from FEESC_LOG_SISTEMAS EOI
+  INNER JOIN SIS_USUARIO SU ON SU.ID = EOI.ID_SIS_USUARIO
+
+order by EOI.ID DESC
+
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ORIGEM" label="Origem" type="String" allowNulls="true" />
+    <field name="CONTEUDO" label="Conteudo" type="String" allowNulls="true" />
+    <field name="DATA_HORA" label="Data Hora" type="DateTime" allowNulls="true" dataFormatString="dd/MM/yyyy HH:mm:ss" />
+    <field name="ID_SIS_USUARIO" label="Sis Usuario" type="Int32" allowNulls="false" />
+    <field name="COMANDO" label="Comando" type="String" allowNulls="true" />
+    <field name="NOME" label="Usuário" type="String"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Feesc Log Sistemas">
+      <headerText><![CDATA[Essa é a lista de registros de Feesc Log Sistemas]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID"/>
+        <dataField fieldName="ORIGEM" />
+        <dataField fieldName="CONTEUDO" />
+        <dataField fieldName="DATA_HORA" />
+        <dataField fieldName="ID_SIS_USUARIO" aliasFieldName="NOME" />
+        <dataField fieldName="COMANDO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Feesc Log Sistemas">
+      <headerText><![CDATA[Esse é o cadastro de Feesc Log Sistemas]]></headerText>
+      <categories>
+        <category headerText="Feesc Log Sistemas">
+          <description><![CDATA[Informe os dados para Feesc Log Sistemas]]></description>
+          <dataFields>
+            <dataField fieldName="ORIGEM" />
+            <dataField fieldName="CONTEUDO" />
+            <dataField fieldName="DATA_HORA" columns="10" />
+            <dataField fieldName="ID_SIS_USUARIO" />
+            <dataField fieldName="COMANDO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />    
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,86 @@
+<dataController name="COLABORADOR_EMPRESA" conflictDetection="overwriteChanges" label="Colaborador Empresa" xmlns="urn:schemas-codeontime-com:data-aquarium" 
+				actionHandlerType="FEESC.Web.App.CONSULTA_MED_COLABORADOR, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSCOEM.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ CE.ID
+, CE.ID_PJ_SIATU
+, VPS_IPS.CMC VPS_IPS_CMC
+, CE.ID_PF_SIATU
+, formatacpf_cnpj(VPFS_IPS.CPF_CNPJ) VPFS_IPS_CPF_CNPJ
+, CE.DATA_INSCRICAO
+, VPFS_IPS.NOME
+from VS_COLABORADOR_EMPRESA CE
+inner join VI_PESSOA_PF_PJ_SIATU VPS_IPS on VPS_IPS.ID_PESSOA = CE.ID_PJ_SIATU
+inner join siatublu.pessoa VPFS_IPS on VPFS_IPS.ID_PESSOA = CE.ID_PF_SIATU
+order by VPFS_IPS.NOME
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="VPS_IPS_CMC" label="CPF" type="String" readOnly="true" />
+    <field name="ID_PJ_SIATU" label="CPF" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="VI_PESSOA_SIATU" />
+    </field>
+    <field name="VPFS_IPS_CPF_CNPJ" label="CPF" type="String"  mask="999\.999\.999-99" />
+    <field name="ID_PF_SIATU" label="Colaborador" type="Int32" allowNulls="true" >
+      <items style="Lookup" dataController="VI_PESSOA_TODAS_PF" dataValueField="ID_PESSOA" dataTextField="CPF_CNPJ_FORMATADO" />
+    </field>
+    <field name="DATA_INSCRICAO" label="Data da inscrição" type="DateTime" allowNulls="false" />
+    <field name="NOME" label="Nome" type="String" allowNulls="false" />    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Colaborador Empresa">
+      <headerText><![CDATA[Essa é a lista de registros de Colaborador Empresa]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PJ_SIATU" aliasFieldName="RAZAO_SOCIAL" />
+        <dataField fieldName="ID_PF_SIATU" aliasFieldName="VPFS_IPS_CPF_CNPJ" />        
+        <dataField fieldName="NOME" />
+        <dataField fieldName="DATA_INSCRICAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Colaborador Empresa">
+      <headerText><![CDATA[Esse é o cadastro de Colaborador Empresa]]></headerText>
+      <categories>
+        <category headerText="Colaborador Empresa">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro. Informe o CPF ou selecione uma pessoa.]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PJ_SIATU" aliasFieldName="RAZAO_SOCIAL" />
+            <dataField fieldName="ID_PF_SIATU" aliasFieldName="VPFS_IPS_CPF_CNPJ" />
+            <dataField fieldName="VPFS_IPS_CPF_CNPJ"/>
+            <dataField fieldName="DATA_INSCRICAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_pf_{ID}', 'Pessoa Física - {NOME}', 'View.aspx?est=702&amp;ID_PESSOA={ID_PF_SIATU}')" headerText="Ver Cadastro da Pessoa"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

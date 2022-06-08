@@ -1,0 +1,76 @@
+<dataController name="AUTO_INTIMACAO_EXIGENCIA" conflictDetection="overwriteChanges" label="Auto Intimação Exigência" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSAITE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ SUNX.ID
+, SUNX.ID_AUTO_INTIMACAO
+, SUNX.ORDEM
+, SUNX.DESCRICAO
+, SUNX.PRAZO_IMEDIATO
+, SUNX.PRAZO_DIAS
+from VS_AUTO_INTIMACAO_EXIGENCIA SUNX
+order by SUNX.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_AUTO_INTIMACAO" label="Auto Intimação" type="Double" allowNulls="false" />
+    <field name="ORDEM" label="Ordem" type="Int32" allowNulls="false" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="PRAZO_IMEDIATO" label="Prazo Imediato" type="Boolean" allowNulls="false" />
+    <field name="PRAZO_DIAS" label="Prazo Dias" type="Int32" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Auto Intimação Exigência">
+      <headerText><![CDATA[Essa é a lista de registros de Auto Intimação Exigência]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_AUTO_INTIMACAO" />
+        <dataField fieldName="ORDEM" />
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="PRAZO_IMEDIATO" />
+        <dataField fieldName="PRAZO_DIAS" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Auto Intimação Exigência">
+      <headerText><![CDATA[Esse é o cadastro de Auto Intimação Exigência]]></headerText>
+      <categories>
+        <category headerText="Auto Intimação Exigência">
+          <description><![CDATA[Informe os dados para Auto Intimação Exigência]]></description>
+          <dataFields>
+            <dataField fieldName="ID_AUTO_INTIMACAO" />
+            <dataField fieldName="ORDEM" columns="10" />
+            <dataField fieldName="DESCRICAO" rows="5" />
+            <dataField fieldName="PRAZO_IMEDIATO" columns="10" />
+            <dataField fieldName="PRAZO_DIAS" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

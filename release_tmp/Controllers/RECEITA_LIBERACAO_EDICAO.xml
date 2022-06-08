@@ -1,0 +1,105 @@
+<dataController name="RECEITA_LIBERACAO_EDICAO" conflictDetection="overwriteChanges" 
+                label="Receita Liberação" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium" 
+                handler="FEESC.Web.App.RECEITA_LIBERACAO, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRELI.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select EI.ID,
+       EI.ID_USUARIO,
+       EI.ID_MEDICO_DENTISTA,
+       EI.ID_PESSOA,
+       EI.OBSERVACAO,
+       EI.DATA_HORA_LIBERACAO,
+       EI.ID_POSTO_SAUDE,
+       SU_IU.NOME USUARIO,
+       EI.NOME_MEDICO_DENTISTA,
+       PS.NOME POSTO,
+       VPPPS_IPPS.NOME NOME_PESSOA_LIBERACAO,
+       VI.NOME NOME_MEDICO,
+       EI.ID_PESSOA_POSTO_SAUDE, 
+       PESSOA_POSTO.NOME AS NOME_POSTO
+  from VS_RECEITA_LIBERACAO EI
+    INNER join VS_MEDICO_DENTISTA MD_IMD on MD_IMD.ID = EI.ID_MEDICO_DENTISTA
+     INNER JOIN VI_PESSOA_PF_PJ_SIATU VI ON VI.ID_PESSOA = MD_IMD.ID_PESSOA
+ INNER join SIS_USUARIO SU_IU on SU_IU.ID = EI.ID_USUARIO
+  LEFT join VS_POSTOS_SAUDE PS ON PS.ID = EI.ID_POSTO_SAUDE
+  LEFT join VI_PESSOA_PF_PJ_SIATU VPPPS_IPPS on VPPPS_IPPS.ID_PESSOA =
+                                                EI.ID_PESSOA
+  LEFT JOIN VI_PESSOA_PF_PJ_SIATU PESSOA_POSTO
+    ON PESSOA_POSTO.ID_PESSOA = EI.ID_PESSOA_POSTO_SAUDE
+
+ order by EI.ID DESC
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Num. Lib" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_USUARIO" label="Usuario" type="Double" allowNulls="false" />
+    <field name="ID_MEDICO_DENTISTA" label="Medico Dentista" type="Double" allowNulls="false" />
+    <field name="ID_PESSOA" label="Pessoa" type="Double" allowNulls="true" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="DATA_HORA_LIBERACAO" label="Data Hora Liberação" type="Date" allowNulls="true" dataFormatString="dd/MM/yyyy HH:mm:ss"/>
+    <field name="ID_POSTO_SAUDE" label="Posto Saude" type="Double" allowNulls="true" />
+    <field name="USUARIO" label="Usuário do Sistema" type="String" />
+    <field name="POSTO" label="Posto" type="String" />
+    <field name="NOME_PESSOA_LIBERACAO" label="Retirado por" type="String" />
+    <field name="NOME_MEDICO_DENTISTA" label="Médico" type="String" />
+    <field name="ID_PESSOA_POSTO_SAUDE" type="Int32" label="Unidade de Saúde" />
+    <field name="NOME_POSTO" label="Unidade de Saúde" type="String" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Receita Liberação">
+      <headerText><![CDATA[Essa é a lista de registros de Receita Liberação]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID"/>
+        <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="NOME_MEDICO_DENTISTA" />
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA_LIBERACAO"/>
+        <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_POSTO" readOnly="true" />        
+        <dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO" />
+        <dataField fieldName="DATA_HORA_LIBERACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Receita Liberação">
+      <headerText><![CDATA[Esse é o cadastro de Receita Liberação]]></headerText>
+      <categories>
+        <category headerText="Receita Liberação">
+          <description><![CDATA[Informe os dados para Receita Liberação]]></description>
+          <dataFields>            
+            <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="NOME_MEDICO_DENTISTA" readOnly="true"/>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA_LIBERACAO" readOnly="true" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_POSTO" readOnly="true" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO" readOnly="true" />
+            <dataField fieldName="DATA_HORA_LIBERACAO" columns="10" readOnly="true" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />      
+      <action commandName="Custom" headerText="Imprimir 2° via" commandArgument="Imprimir"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

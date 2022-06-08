@@ -1,0 +1,79 @@
+<dataController name="CONFIG_ALVARA" conflictDetection="overwriteChanges" label="Configuração Alvará" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSCOAL.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ CA.ID
+, CA.VALOR_BAIXA_REPONSAVEL
+, CA.VALOR_SEGUNDA_VIA
+, CA.VALOR_EST_ATE100
+, CA.VALOR_EST_ACIMA100
+, CA.NUM_DIAS_IMPRESSAO
+from VS_CONFIG_ALVARA CA
+
+order by CA.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="VALOR_BAIXA_REPONSAVEL" label="Valor baixa de responsabilidade técnica" type="Currency" allowNulls="false" />
+    <field name="VALOR_SEGUNDA_VIA" label="Valor da segunda via de Alvará e Licença de transportes" type="Currency" allowNulls="false" />
+    <field name="VALOR_EST_ATE100" label="Valor para estabelecimentos até 100 m quadrados" type="Currency" allowNulls="false" />
+    <field name="VALOR_EST_ACIMA100" label="Valor para estabelecimentos acima de 100 m" type="Currency" allowNulls="false" />
+    <field name="NUM_DIAS_IMPRESSAO" label="Num de dias para impressão" type="Int32" allowNulls="false"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Configuração Alvará">
+      <headerText><![CDATA[Essa é a lista de registros de Configuração Alvará - Valores apresentados em UFIR]]></headerText>
+      <dataFields>
+        <dataField fieldName="VALOR_BAIXA_REPONSAVEL" />
+        <dataField fieldName="VALOR_SEGUNDA_VIA" />
+        <dataField fieldName="VALOR_EST_ATE100" />
+        <dataField fieldName="VALOR_EST_ACIMA100" />
+        <dataField fieldName="NUM_DIAS_IMPRESSAO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Configuração Alvará">
+      <headerText><![CDATA[Esse é o cadastro de Configuração Alvará]]></headerText>
+      <categories>
+        <category headerText="Configuração Alvará">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="VALOR_BAIXA_REPONSAVEL" />
+            <dataField fieldName="VALOR_SEGUNDA_VIA" />
+            <dataField fieldName="VALOR_EST_ATE100" />
+            <dataField fieldName="VALOR_EST_ACIMA100" />
+            <dataField fieldName="NUM_DIAS_IMPRESSAO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>    
+      <actionGroup scope="Form" headerText="Ações Grid">
+        <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+        <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+        <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+        <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+        <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+        <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />    
+    </actionGroup>
+  </actions>
+</dataController>

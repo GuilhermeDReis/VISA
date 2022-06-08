@@ -1,0 +1,250 @@
+<dataController name="PROCESSO" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+	<commands>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ P.ID_PROCESSO
+, P.ID_CARACT_SUBIT_COBERTURA
+, P.ID_CARACT_SUBIT_MAT_CONSTRUCAO
+, P.ID_IMOVEL
+, P.ID_IMOVEL_TIPO_USO
+, P.ID_PESSOA
+, P.ID_PESSOA_PROPRIET_IMOV
+, P.ID_PESSOA_RESPON_EXEC_OBRA
+, P.ID_PROCESSO_VINCULO_RESPON
+, P.NUMERO
+, P.DATA_ABERTURA
+, P.DATA_ENCERRAMENTO
+, P.NRO_PAVIMENTOS
+, P.NRO_APTOS
+, P.NRO_SALAS
+, P.NRO_UNIDADES
+, P.NRO_APROVACAO
+, P.RESPON_TECNICO
+, P.AREA_EXISTENTE
+, P.AREA_DEMOLICAO
+, P.DATA_APROVACAO
+, P.DATA_HABITESE
+, P.NRO_INCRA
+, P.AREA_CONSTRUCAO
+, P.DATA_HABITESE_EXISTENTE
+, P.NRO_SUBSOLOS
+, P.NRO_BLOCOS
+, P.DIFERENCA_AREA
+, P.AREA_APROV_ANTERIOR
+, P.AREA_CONSTR_RESIDENCIAL
+, P.AREA_CONSTR_COMERCIAL
+, P.AREA_CONSTR_INDUSTRIAL
+, P.MOTIVO_PEDIDO
+, P.MODIFICATIVO_PROJ_NRO
+, P.APROVACAO_ANTERIOR
+, P.NRO_HABITESE
+, P.AREA_CONSTRUCAO_REFORMAR
+, P.FRENTE_TERRENO
+, P.ALINHAMENTO
+, P.AREA_TERRENO
+, P.NRO_PARCELAS
+, P.AREA_PLACAS
+, P.NRO_COPIAS
+, P.NRO_CERTIDAO
+, P.VLR
+, P.AREA_RESIDENCIAL
+, P.AREA_COM_IND_HAB_COLETIVA
+, P.AREA_MODIFICADA_REFORMADA
+, P.AREA_AUMENTO_RESIDENCIAL
+, P.AREA_AUMENTO_COM_IND_HAB
+, P.AREA_COMERCIAL
+, P.AREA_INDUSTRIAL
+, P.AREA_RESIDEN_HAB_COLETIVA 
+, P.AREA_AUMENTO_COMERCIAL
+, P.AREA_AUMENTO_INDUSTRIAL
+, P.AREA_AUMENTO_RES_HAB_COLETIVA
+, P.AREA_MODIF_REF_RESIDENCIAL
+, P.AREA_MODIF_REF_COMERCIAL
+, P.AREA_MODIF_REF_INDUSTRIAL
+, P.VLR2
+, P.NRO_DIAS
+, P.NRO_DIAS_X_NRO_VAGAS
+, P.AREA_ATUAL_MENOS_DIMIN
+, P.AREA_MODIF_REF_RES_HAB_COLETI
+, P.CHAVE_ERP_PROTOCOLO
+, P.NRO_PROCESSO_CONSULTA
+, P.ID_CARACT_SUBIT2_COBERTURA
+, P.ID_CARACT_SUBIT2_CONSTRUCAO
+, P.EXERCICIO
+, P.ORIGEM_GRAVACAO
+, P.POSSUI_HABITESE
+, P.NUMERO_ATENDS
+, P.ID_ITBI_NIVEL
+, P.ID_ITBI_PESSOA
+,  VPPPS_IPPS.NOME,(P.NUMERO ||'/'|| P.EXERCICIO) NUMERO_EXERCICIO
+from siatublu.PROCESSO P
+LEFT join VI_PESSOA_PF_PJ_SIATU VPPPS_IPPS on VPPPS_IPPS.ID_PESSOA = P.ID_PESSOA
+order by P.NRO_APROVACAO
+		]]>
+			</text>
+		</command>
+		<command id="selectDenuncia" type="Text">
+			<text>
+				<![CDATA[
+select 
+ P.ID_PROCESSO
+, P.ID_PESSOA
+, (P.NUMERO ||'/'|| P.EXERCICIO) NUMERO_EXERCICIO
+, P.DATA_ABERTURA
+, P.NOME_GRUPO
+, P.NOME_ASSUNTO
+, P.SINTESE
+from PROCESSOS_DENUNCIA_FISC P
+order by P.EXERCICIO, P.NUMERO
+		]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID_PROCESSO" label="Processo " type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME" label="Nome" type="String" readOnly="false"  />
+		<field name="ID_CARACT_SUBIT_COBERTURA" label="Caract Subit Cobertura " type="Int32" allowNulls="true" />
+		<field name="ID_CARACT_SUBIT_MAT_CONSTRUCAO" label="Caract Subit Mat Construcao " type="Int32" allowNulls="true" />
+		<field name="ID_IMOVEL" label="Imovel " type="Int32" allowNulls="true" />
+		<field name="ID_IMOVEL_TIPO_USO" label="Imovel Tipo Uso " type="Int32" allowNulls="true" />		
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU"  />
+    </field>
+		<field name="ID_PESSOA_PROPRIET_IMOV" label="Pessoa Propriet Imov " type="Int32" allowNulls="true" />
+		<field name="ID_PESSOA_RESPON_EXEC_OBRA" label="Pessoa Respon Exec Obra " type="Int32" allowNulls="true" />
+		<field name="ID_PROCESSO_VINCULO_RESPON" label="Processo Vinculo Respon " type="Int32" allowNulls="true" />
+		<field name="NUMERO" label="Numero " type="Double" allowNulls="true" />
+    <field name="NUMERO_EXERCICIO" label="Numero_Exercicio " type="String" allowNulls="true" />
+		<field name="DATA_ABERTURA" label="Data Abertura " type="DateTime" allowNulls="true" />
+		<field name="DATA_ENCERRAMENTO" label="Data Encerramento " type="DateTime" allowNulls="true" />
+		<field name="NRO_PAVIMENTOS" label="Nro Pavimentos " type="Double" allowNulls="true" />
+		<field name="NRO_APTOS" label="Nro Aptos " type="Double" allowNulls="true" />
+		<field name="NRO_SALAS" label="Nro Salas " type="Double" allowNulls="true" />
+		<field name="NRO_UNIDADES" label="Nro Unidades " type="Double" allowNulls="true" />
+		<field name="NRO_APROVACAO" label="Nro Aprovacao " type="String" allowNulls="true" />
+		<field name="RESPON_TECNICO" label="Respon Tecnico " type="String" allowNulls="true" />
+		<field name="AREA_EXISTENTE" label="Area Existente " type="Double" allowNulls="true" />
+		<field name="AREA_DEMOLICAO" label="Area Demolicao " type="Double" allowNulls="true" />
+		<field name="DATA_APROVACAO" label="Data Aprovacao " type="DateTime" allowNulls="true" />
+		<field name="DATA_HABITESE" label="Data Habitese " type="DateTime" allowNulls="true" />
+		<field name="NRO_INCRA" label="Nro Incra " type="Double" allowNulls="true" />
+		<field name="AREA_CONSTRUCAO" label="Area Construcao " type="Double" allowNulls="true" />
+		<field name="DATA_HABITESE_EXISTENTE" label="Data Habitese Existente " type="DateTime" allowNulls="true" />
+		<field name="NRO_SUBSOLOS" label="Nro Subsolos " type="Double" allowNulls="true" />
+		<field name="NRO_BLOCOS" label="Nro Blocos " type="Double" allowNulls="true" />
+		<field name="DIFERENCA_AREA" label="Diferenca Area " type="Double" allowNulls="true" />
+		<field name="AREA_APROV_ANTERIOR" label="Area Aprov Anterior " type="Double" allowNulls="true" />
+		<field name="AREA_CONSTR_RESIDENCIAL" label="Area Constr Residencial " type="Double" allowNulls="true" />
+		<field name="AREA_CONSTR_COMERCIAL" label="Area Constr Comercial " type="Double" allowNulls="true" />
+		<field name="AREA_CONSTR_INDUSTRIAL" label="Area Constr Industrial " type="Double" allowNulls="true" />
+		<field name="MOTIVO_PEDIDO" label="Motivo Pedido " type="String" allowNulls="true" />
+		<field name="MODIFICATIVO_PROJ_NRO" label="Modificativo Proj Nro " type="String" allowNulls="true" />
+		<field name="APROVACAO_ANTERIOR" label="Aprovacao Anterior " type="String" allowNulls="true" />
+		<field name="NRO_HABITESE" label="Nro Habitese " type="String" allowNulls="true" />
+		<field name="AREA_CONSTRUCAO_REFORMAR" label="Area Construcao Reformar " type="Double" allowNulls="true" />
+		<field name="FRENTE_TERRENO" label="Frente Terreno " type="Double" allowNulls="true" />
+		<field name="ALINHAMENTO" label="Alinhamento " type="Double" allowNulls="true" />
+		<field name="AREA_TERRENO" label="Area Terreno " type="Double" allowNulls="true" />
+		<field name="NRO_PARCELAS" label="Nro Parcelas " type="Double" allowNulls="true" />
+		<field name="AREA_PLACAS" label="Area Placas " type="Double" allowNulls="true" />
+		<field name="NRO_COPIAS" label="Nro Copias " type="Double" allowNulls="true" />
+		<field name="NRO_CERTIDAO" label="Nro Certidao " type="Double" allowNulls="true" />
+		<field name="VLR" label="Vlr " type="Double" allowNulls="true" />
+		<field name="AREA_RESIDENCIAL" label="Area Residencial " type="Double" allowNulls="true" />
+		<field name="AREA_COM_IND_HAB_COLETIVA" label="Area Com Ind Hab Coletiva " type="Double" allowNulls="true" />
+		<field name="AREA_MODIFICADA_REFORMADA" label="Area Modificada Reformada " type="Double" allowNulls="true" />
+		<field name="AREA_AUMENTO_RESIDENCIAL" label="Area Aumento Residencial " type="Double" allowNulls="true" />
+		<field name="AREA_AUMENTO_COM_IND_HAB" label="Area Aumento Com Ind Hab " type="Double" allowNulls="true" />
+		<field name="AREA_COMERCIAL" label="Area Comercial " type="Double" allowNulls="true" />
+		<field name="AREA_INDUSTRIAL" label="Area Industrial " type="Double" allowNulls="true" />
+		<field name="AREA_RESIDEN_HAB_COLETIVA" label="Area Residen Hab Coletiva " type="Double" allowNulls="true" />
+		<field name="AREA_AUMENTO_COMERCIAL" label="Area Aumento Comercial " type="Double" allowNulls="true" />
+		<field name="AREA_AUMENTO_INDUSTRIAL" label="Area Aumento Industrial " type="Double" allowNulls="true" />
+		<field name="AREA_AUMENTO_RES_HAB_COLETIVA" label="Area Aumento Res Hab Coletiva " type="Double" allowNulls="true" />
+		<field name="AREA_MODIF_REF_RESIDENCIAL" label="Area Modif Ref Residencial " type="Double" allowNulls="true" />
+		<field name="AREA_MODIF_REF_COMERCIAL" label="Area Modif Ref Comercial " type="Double" allowNulls="true" />
+		<field name="AREA_MODIF_REF_INDUSTRIAL" label="Area Modif Ref Industrial " type="Double" allowNulls="true" />
+		<field name="VLR2" label="Vlr2 " type="Double" allowNulls="true" />
+		<field name="NRO_DIAS" label="Nro Dias " type="Double" allowNulls="true" />
+		<field name="NRO_DIAS_X_NRO_VAGAS" label="Nro Dias X Nro Vagas " type="Double" allowNulls="true" />
+		<field name="AREA_ATUAL_MENOS_DIMIN" label="Area Atual Menos Dimin " type="Double" allowNulls="true" />
+		<field name="AREA_MODIF_REF_RES_HAB_COLETI" label="Area Modif Ref Res Hab Coleti " type="Double" allowNulls="true" />
+		<field name="CHAVE_ERP_PROTOCOLO" label="Chave Erp Protocolo " type="Double" allowNulls="true" />
+		<field name="NRO_PROCESSO_CONSULTA" label="Nro Processo Consulta " type="String" allowNulls="true" />
+		<field name="ID_CARACT_SUBIT2_COBERTURA" label="Caract Subit2 Cobertura " type="Double" allowNulls="true" />
+		<field name="ID_CARACT_SUBIT2_CONSTRUCAO" label="Caract Subit2 Construcao " type="Double" allowNulls="true" />
+		<field name="EXERCICIO" label="Exercicio " type="Double" allowNulls="true" />
+		<field name="ORIGEM_GRAVACAO" label="Origem Gravacao " type="String" allowNulls="true" />
+		<field name="POSSUI_HABITESE" label="Possui Habitese " type="String" allowNulls="true" />
+		<field name="NUMERO_ATENDS" label="Numero Atends " type="Double" allowNulls="true" />
+		<field name="ID_ITBI_NIVEL" label="Itbi Nivel " type="Double" allowNulls="true" />
+		<field name="ID_ITBI_PESSOA" label="Itbi Pessoa " type="Double" allowNulls="true" />
+		<field name="NUMERO_EXERCICIO" label="Processo" type="String" allowNulls="true" readOnly="true"/>
+		<field name="NOME_GRUPO" label="Grupo" type="String" allowNulls="true" readOnly="true"/>
+		<field name="NOME_ASSUNTO" label="Assunto" type="String" allowNulls="true" readOnly="true"/>
+		<field name="SINTESE" label="Síntese" type="String" allowNulls="true" readOnly="true"/>
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Processos">
+			<headerText><![CDATA[Essa é a lista de registros de Processos]]></headerText>
+			<dataFields>
+				<dataField fieldName="ID_IMOVEL" />
+				<dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+				<dataField fieldName="NUMERO" />
+				<dataField fieldName="DATA_ABERTURA" />
+				<dataField fieldName="DATA_ENCERRAMENTO" />
+				<dataField fieldName="VLR" />
+				<dataField fieldName="NRO_PROCESSO_CONSULTA" />
+				<dataField fieldName="EXERCICIO" />
+				<dataField fieldName="ORIGEM_GRAVACAO" />
+        <dataField fieldName="NUMERO_EXERCICIO" hidden="true"/>
+			</dataFields>
+		</view>
+		<view id="gridDenuncia" type="Grid" commandId="selectDenuncia" label="Lista de Denúncias/Reclamações">
+      <headerText><![CDATA[]]></headerText>
+      <dataFields>
+				<dataField fieldName="NUMERO_EXERCICIO" readOnly="true"/>
+				<dataField fieldName="DATA_ABERTURA" />
+				<dataField fieldName="NOME_GRUPO" />
+				<dataField fieldName="NOME_ASSUNTO" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Processos">
+			<headerText><![CDATA[Esse é o cadastro de Processos]]></headerText>
+			<categories>
+				<category headerText="">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="ID_PESSOA" aliasFieldName="NOME"/>
+						<dataField fieldName="NUMERO" />
+						<dataField fieldName="DATA_ABERTURA" />
+						<dataField fieldName="DATA_ENCERRAMENTO" />
+						<dataField fieldName="VLR" />
+						<dataField fieldName="NRO_PROCESSO_CONSULTA" />
+						<dataField fieldName="EXERCICIO" />
+						<dataField fieldName="ORIGEM_GRAVACAO" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />			
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

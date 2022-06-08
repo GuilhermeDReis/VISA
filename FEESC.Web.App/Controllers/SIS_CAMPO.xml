@@ -1,0 +1,126 @@
+<dataController name="SIS_CAMPO" conflictDetection="overwriteChanges" label="Campos" xmlns="urn:schemas-codeontime-com:data-aquarium" actionHandlerType="FEESC.Framework.BLL.SisCampoBLL, FEESC.Framework.BLL" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_SIS_CAMPO.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ SC.ID_TABELA
+, ST_IT.NOME ST_IT_NOME
+, SC.ORDEM
+, SC.TIPO
+, SC.NOME
+, SC.LEGENDA
+, SC.TAMANHO
+, SC.PERMITE_NULO
+, SC.CHAVE_PRIMARIA
+, SC.ITENS
+, SC.ID_TABELA_LOOKUP
+, ST_ITL.NOME ST_ITL_NOME
+, SC.ID
+from SIS_CAMPO SC
+
+left join SIS_TABELA ST_IT on ST_IT.ID = SC.ID_TABELA
+left join SIS_TABELA ST_ITL on ST_ITL.ID = SC.ID_TABELA_LOOKUP
+order by SC.ORDEM
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ST_IT_NOME" label="Tabela" type="String" readOnly="true" />
+		<field name="ID_TABELA" label="Tabela" type="Int32" allowNulls="false">
+			<items style="Lookup" dataController="SIS_TABELA" newDataView="form" />
+		</field>
+		<field name="ORDEM" label="Ordem" type="Int32" allowNulls="true" />
+		<field name="TIPO" label="Tipo" type="Int32" allowNulls="false">
+			<items style="DropDownList">
+				<item value="0" text="Boolean" />
+				<item value="1" text="String" />
+				<item value="2" text="Integer" />
+				<item value="3" text="Double" />
+				<item value="4" text="DateTime" />
+				<item value="5" text="BLOB" />
+				<item value="6" text="CLOB" />
+			</items>
+		</field>
+		<field name="NOME" label="Nome" type="String" allowNulls="false" />
+		<field name="LEGENDA" label="Legenda" type="String" allowNulls="false" />
+		<field name="TAMANHO" label="Tamanho do campo String" type="Int32" allowNulls="true" />
+		<field name="PERMITE_NULO" label="Permite nulo" type="Boolean" allowNulls="false" />
+		<field name="CHAVE_PRIMARIA" label="É chave primária" type="Boolean" allowNulls="false" />
+		<field name="ITENS" label="Itens: Masculino=0, Feminino=1" type="String" allowNulls="true" />
+		<field name="ST_ITL_NOME" label="Tabela que o campo referencia" type="String" readOnly="true" />
+		<field name="ID_TABELA_LOOKUP" label="Tabela que o campo referencia" type="Int32" allowNulls="true">
+			<items style="Lookup" dataController="SIS_TABELA" newDataView="form" />
+		</field>
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Campos">
+			<headerText><![CDATA[Essa é a lista de registros de Campos]]></headerText>
+			<dataFields>
+				<dataField fieldName="ID_TABELA" aliasFieldName="ST_IT_NOME" />
+				<dataField fieldName="ORDEM" />
+				<dataField fieldName="TIPO" />
+				<dataField fieldName="NOME" />
+				<dataField fieldName="LEGENDA" />
+				<dataField fieldName="TAMANHO" />
+				<dataField fieldName="PERMITE_NULO" />
+				<dataField fieldName="CHAVE_PRIMARIA" />
+				<dataField fieldName="ITENS" />
+				<dataField fieldName="ID_TABELA_LOOKUP" aliasFieldName="ST_ITL_NOME" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Campos">
+			<headerText><![CDATA[Esse é o cadastro de Campos]]></headerText>
+			<categories>
+				<category headerText="Campos">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="ID_TABELA" aliasFieldName="ST_IT_NOME" />
+						<dataField fieldName="TIPO" />
+						<dataField fieldName="NOME" />
+						<dataField fieldName="LEGENDA" />
+						<dataField fieldName="TAMANHO" />
+						<dataField fieldName="ORDEM" />
+						<dataField fieldName="PERMITE_NULO" />
+						<dataField fieldName="CHAVE_PRIMARIA" />
+						<dataField fieldName="ITENS" />
+						<dataField fieldName="ID_TABELA_LOOKUP" aliasFieldName="ST_ITL_NOME" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="ActionBar" headerText="Exportar">
+			<action commandName="ExportRss" headerText="RSS" description="Formato XML para agregar conteúdo" />
+			<action commandName="ExportCsv" headerText="Planilha" description="Exporta para um arquivo no formato CVS" />
+			<action commandName="ExportPdf" headerText="PDF" description="Exporta para PDF"/>
+			<action commandName="ExportXls" headerText="Excell" description="Exporta para Excell"/>
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar/DDL" whenLastCommandName="New" commandArgument="ddl"/>
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

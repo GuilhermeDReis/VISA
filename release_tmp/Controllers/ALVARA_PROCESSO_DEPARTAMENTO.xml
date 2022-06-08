@@ -1,0 +1,52 @@
+<dataController name="ALVARA_PROCESSO_DEPARTAMENTO"
+                conflictDetection="overwriteChanges"
+                label="Departamento Atual" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT id_processo,nome_departamento,codigo_departamento
+  FROM vs_departamento_processo
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PROCESSO" label="" type="String" allowNulls="true" />
+    <field name="NOME_DEPARTAMENTO" label="Departamento" type="String" allowNulls="true" />
+    <field name="CODIGO_DEPARTAMENTO" label="Código" type="Int32" allowNulls="true" isPrimaryKey="true"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Departamento">
+      <headerText><![CDATA[Departamento]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PROCESSO" hidden="true"/>
+        <dataField fieldName="CODIGO_DEPARTAMENTO"/>
+        <dataField fieldName="NOME_DEPARTAMENTO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Departamento">
+      <headerText><![CDATA[Departamento]]></headerText>
+      <categories>
+        <category headerText="Documentos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PROCESSO" hidden="true"/>
+            <dataField fieldName="CODIGO_DEPARTAMENTO"/>
+            <dataField fieldName="NOME_DEPARTAMENTO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

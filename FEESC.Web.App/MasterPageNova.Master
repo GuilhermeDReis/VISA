@@ -1,0 +1,134 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="MasterPageNova.master.cs" Inherits="Visa.MasterPageNova" %>
+
+<%@ Register Assembly="FEESC.Componentes" Namespace="FEESC.Componentes.Generico" TagPrefix="cc2" %>
+<%@ Register Assembly="DevExpress.Web.v15.2, Version=15.2.9.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" Namespace="DevExpress.Web" TagPrefix="dx" %>
+<%@ Register Assembly="FEESC.Componentes" Namespace="FEESC.Componentes" TagPrefix="cc1" %>
+<%@ Register Src="Pages/Generico/UcLogMotivo.ascx" TagName="UcLogMotivo" TagPrefix="uc2" %>
+<%@ Register src="Pages/Generico/UcEnviaEmail.ascx" tagname="UcEnviaEmail" tagprefix="uc3" %>
+
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <link rel="icon" href="Images/logo.png"/>
+    <title>VISA</title>
+    <style type="text/css">
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #divfora {
+            margin: 0 auto;
+        }
+
+        #header {
+            background: #0072C6;
+            padding: 0px 13px 0px 10px;
+            height: 30px;
+            line-height: 30px;
+        }
+
+        .dxrpControl_MetropolisBlue {
+            border-style: none;
+        }
+
+        .dxgvTitlePanel_MetropolisBlue, .dxgvTable_MetropolisBlue caption {
+            background-color: #f0f0f0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .dxmLite_MetropolisBlue .dxm-horizontal .dxm-image-l .dxm-content, .dxmLite_MetropolisBlue .dxm-horizontal .dxm-image-r .dxm-content {
+            margin: 5px 18px 5px 18px;
+            padding: 0px;
+        }
+
+        .dxgvHeader_MetropolisBlue {
+            background-color: #F8F8F8;
+        }
+
+            .dxgvHeader_MetropolisBlue td {
+                font-weight: 800;
+            }
+
+        .menu-item {
+            /*width: 130px;*/
+        }
+        /* max device width */
+        @media screen and (max-device-width: 1080px) {
+            .menu-item {
+                width: auto;
+            }
+        }
+
+        @media screen and (max-device-width: 768px) {
+            .menu-item {
+                width: auto;
+            }
+        }
+    </style>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div id="divfora">
+            <div id="menu" runat="server">
+                <div id="header">
+                    <table cellpadding="0" cellspacing="0" width="100%">
+                        <tr>
+                            <td align="left">
+                                <dx:ASPxHyperLink Font-Underline="False" Theme="MetropolisBlue" ID="ASPxHyperLink1" runat="server" Font-Bold="True" Font-Size="Medium" ForeColor="White" Text="VISA" NavigateUrl="~/Pages/Generico/Dashboard.aspx">
+                                </dx:ASPxHyperLink>
+                            </td>
+                            <td>
+                                <dx:ASPxMenu Width="100%" EnableAdaptivity="true" ID="menuControl" runat="server"
+                                    AppearAfter="100" Height="30px" ItemAutoWidth="False" SeparatorHeight="30px"
+                                    ShowPopOutImages="True" SeparatorColor="#0072C6" BackColor="#0072C6" SeparatorWidth="0px" Theme="MetropolisBlue" VerticalAlign="Middle">
+                                    <AdaptiveMenuImage Height="12px" Url="~/imagens/menu.png">
+                                    </AdaptiveMenuImage>
+                                    <ClientSideEvents ItemClick="function(s, e) {
+                                        var url = e.item.GetNavigateUrl();
+                                        var urlVazia = url.indexOf('#', url.length - 1) !== -1;
+                                        if (url != '' && !urlVazia)
+                                            loadPanel.Show();
+    }" />
+                                    <ItemStyle CssClass="menu-item" Wrap="True" BackColor="#0072C6" ForeColor="White">
+                                        <HoverStyle BackColor="#00508A">
+                                        </HoverStyle>
+                                    </ItemStyle>
+                                    <SubMenuItemStyle>
+                                        <HoverStyle BackColor="#CCCCCC" ForeColor="Black">
+                                        </HoverStyle>
+                                    </SubMenuItemStyle>
+                                    <SubMenuStyle BackColor="#FFFFF9" />
+                                </dx:ASPxMenu>
+                            </td>
+                            <td align="right" style="min-width: 300px">
+                                <asp:LoginName ID="LoginName1" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" ForeColor="#FFFFFF" />
+                                <dx:ASPxLabel ID="ASPxLabel2" Theme="MetropolisBlue" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" ForeColor="#FFFFFF" Text="|">
+                                </dx:ASPxLabel>
+                                <dx:ASPxButton ID="btAbrirPopupAlterarSenha" Theme="MetropolisBlue" AutoPostBack="false" runat="server" Text="Alterar senha" RenderMode="Link" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" Font-Underline="False" ForeColor="White">
+                                    <ClientSideEvents Click="function(s, e) { popupAlterarSenha.Show(); }" />
+                                </dx:ASPxButton>
+                                <dx:ASPxLabel ID="ASPxLabel1" Theme="MetropolisBlue" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" ForeColor="#FFFFFF" Text="|">
+                                </dx:ASPxLabel>
+                                <asp:LoginStatus ID="LoginStatus1" runat="server" Font-Names="'Segoe UI', Helvetica, 'Droid Sans', Tahoma, Geneva, sans-serif;" Font-Size="Small" Font-Underline="False" ForeColor="#FFFFFF" OnLoggedOut="LoginStatus1_LoggedOut" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            <div style="margin: 10px">
+                <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                </asp:ContentPlaceHolder>
+            </div>
+        </div>
+        <cc2:FPopupMensagem ID="FPopupMensagem1" runat="server" />
+        <uc3:UcEnviaEmail ID="UcEnviaEmail1" runat="server" />
+        <cc2:FPopupAvisoBarra ID="FPopupAvisoBarra1" runat="server" />
+        <uc2:UcLogMotivo ID="UcLogMotivo1" runat="server" />
+        <cc2:FLoadingPanel ID="FLoadingPanel1" runat="server" />
+    </form>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<dataController name="COMPARTIMENTO_CARGA" conflictDetection="overwriteChanges" label="Compartimento de Carga" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSCOCA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ CC.ID
+, CC.DESCRICAO
+, CC.ATIVO
+from VS_COMPARTIMENTO_CARGA CC
+
+order by CC.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Compartimento de Carga">
+      <headerText><![CDATA[Essa é a lista de registros de Compartimento de Carga]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Compartimento de Carga">
+      <headerText><![CDATA[Esse é o cadastro de Compartimento de Carga]]></headerText>
+      <categories>
+        <category headerText="Compartimento de Carga">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="ATIVO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>    
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

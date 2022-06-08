@@ -1,0 +1,109 @@
+<dataController name="DOCUMENTO_PROCESSO_UPLOAD"
+                conflictDetection="overwriteChanges"
+                label="Upload Documentos" xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="Visa.DOCUMENTO_PROCESSO_UPLOAD, Visa">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT vdpu.ID,
+       vdpu.id_doc_processo,
+       vdpu.deferido,
+       vdpu.descricao_deferido,
+       data_deferimento,
+       p.nome pessoa_upload,
+       su.nome usuario_upload,
+       NVL(vdpu.id_arquivo, 0) documentid,
+       vdpu.DATA_RECEBIMENTO,
+       a.arquivo as arquivo_blob,
+       a.descricao as arquivo,
+       VDPU.ID_ARQUIVO_CMSDK
+  FROM feesc.vs_doc_processo_upload vdpu
+  left join siatublu.arquivo a
+    on a.id_arquivo = vdpu.id_arquivo
+  LEFT JOIN siatublu.pessoa p
+    ON p.id_pessoa = vdpu.id_pessoa_upload
+  LEFT JOIN feesc.sis_usuario su
+    ON su.id_usuario_siatu = vdpu.id_usuario_upload
+ 
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Upload" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_DOC_PROCESSO" label="ID_DOC_PROCESSO" type="Int32" />
+    <field name="DATA_DEFERIMENTO" label="Data Deferimento" type="Date" allowNulls="true" dataFormatString="{0:dd/MM/yyyy}"/>
+    <field name="DATA_RECEBIMENTO" label="Data Envio" type="Date" dataFormatString="{0:dd/MM/yyyy}"/>
+    <field name="DESCRICAO_DEFERIDO" label="Descrição Deferido" type="String"/>
+    <field name="DEFERIDO" label="Deferido" type="Int32" allowNulls="false">
+      <items style="DropDownList">
+        <item value="0" text="Não" />
+        <item value="1" text="Sim" />
+      </items>
+    </field>
+    <field name="PESSOA_UPLOAD" label="Pessoa Upload" type="String" />
+    <field name="USUARIO_UPLOAD" label="Usuário Upload" type="String" />
+    <field name="DOCUMENTID" label="DOCUMENTID" type="String" />
+    <field name="ARQUIVO_BLOB" type="Byte[]" onDemand="true" readOnly="true"
+        sourceFields="DOCUMENTID"
+        onDemandHandler="ArquivosBlobTodos" onDemandStyle="Link"
+        allowQBE="false" allowSorting="false" label="Arquivo PDF" />
+    <field name="ARQUIVO" label="Descrição Arquivo" type="String" allowNulls="true" />
+    <field name="ID_ARQUIVO_CMSDK" type="Int32" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Documentos">
+      <headerText><![CDATA[Essa é a lista de registros de Documentos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" readOnly="true"/>
+        <dataField fieldName="ID_DOC_PROCESSO"/>
+        <dataField fieldName="DOCUMENTID" hidden="true"/>
+        <dataField fieldName="PESSOA_UPLOAD" readOnly="true"/>
+        <dataField fieldName="USUARIO_UPLOAD" readOnly="true"/>
+        <dataField fieldName="DEFERIDO"/>
+        <dataField fieldName="DESCRICAO_DEFERIDO"/>
+        <dataField fieldName="DATA_DEFERIMENTO"/>
+        <dataField fieldName="DATA_RECEBIMENTO" readOnly="true"/>
+        <dataField fieldName="ARQUIVO_BLOB"/>
+        <dataField fieldName="ARQUIVO" hidden="true"/>
+        <dataField fieldName="ID_ARQUIVO_CMSDK" hidden="true"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Documentos">
+      <headerText><![CDATA[Esse é o cadastro de Documentos]]></headerText>
+      <categories>
+        <category headerText="Documentos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID" hidden="true"/>
+            <dataField fieldName="DEFERIDO"/>
+            <dataField fieldName="DESCRICAO_DEFERIDO"/>
+            <dataField fieldName="ARQUIVO" readOnly="true" />
+            <dataField fieldName="DATA_RECEBIMENTO" readOnly="true" />
+            <dataField fieldName="DATA_DEFERIMENTO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+    
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit"   headerText="Alterar" commandArgument="form"/>
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_documento','Documento ','Blob.ashx?ArquivosBlobERP=o|{ID_ARQUIVO_CMSDK}')" headerText="Visualizar Documento do CMSDK (para processos antigos)"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit"   headerText="Editar" whenLastCommandName="Select" commandArgument="grid" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit"  commandArgument="grid"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" commandArgument="grid"/>
+    </actionGroup>
+  </actions>
+</dataController>

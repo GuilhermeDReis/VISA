@@ -1,0 +1,70 @@
+<dataController name="SIATUBLU.VI_LOGRADOURO_BAIRRO" conflictDetection="overwriteChanges" label="Logradouros e bairros" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>    
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ SLB.ID_LOGRADOURO
+, SLB.DESCRICAO_LOGRADOURO
+, SLB.CEP
+, SLB.ID_BAIRRO
+, SLB.CODIGO_BAIRRO
+, SLB.DESCRICAO_BAIRRO
+, SLB.CODIGO_LOGRADOURO
+, LT.DESCRICAO TIPO
+from SIATUBLU.VI_LOGRADOURO_BAIRRO SLB
+ LEFT JOIN siatublu.Logradouro_Tipo LT ON LT.ID_LOGRADOURO_TIPO = SLB.ID_LOGRADOURO_TIPO
+where SLB.DESCRICAO_LOGRADOURO <> 'INOMINADA'
+order by SLB.DESCRICAO_BAIRRO, SLB.DESCRICAO_LOGRADOURO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_LOGRADOURO" label="ID_LOGRADOURO" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO_LOGRADOURO" label="Logradouro" type="String" allowNulls="false" />
+    <field name="TIPO" label="Tipo" type="String" allowNulls="false" />
+    <field name="CEP" label="CEP" type="Int32" allowNulls="false" />
+    <field name="ID_BAIRRO" label="ID_BAIRRO" type="Int32" allowNulls="false" />
+    <field name="CODIGO_BAIRRO" label="Código do bairro" type="Int32" allowNulls="false" />
+    <field name="DESCRICAO_BAIRRO" label="Bairro" type="String" allowNulls="false" />
+    <field name="CODIGO_LOGRADOURO" label="Código logradouro" type="Int32" allowNulls="false" />    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Logradouros e bairros">
+      <headerText><![CDATA[Essa é a lista de registros de Logradouros e bairros]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO_BAIRRO" />
+        <dataField fieldName="CODIGO_BAIRRO" hidden="true" />
+        <dataField fieldName="TIPO"/>
+        <dataField fieldName="DESCRICAO_LOGRADOURO" />
+        <dataField fieldName="CEP" />      
+        <dataField fieldName="CODIGO_LOGRADOURO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Logradouros e bairros">
+      <headerText><![CDATA[Esse é o cadastro de Logradouros e bairros]]></headerText>
+      <categories>
+        <category headerText="Logradouros e bairros">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="TIPO"/>
+            <dataField fieldName="DESCRICAO_LOGRADOURO" />
+            <dataField fieldName="CEP" />
+            <dataField fieldName="ID_BAIRRO" />
+            <dataField fieldName="CODIGO_BAIRRO" />
+            <dataField fieldName="DESCRICAO_BAIRRO" />
+            <dataField fieldName="CODIGO_LOGRADOURO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>        
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />     
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

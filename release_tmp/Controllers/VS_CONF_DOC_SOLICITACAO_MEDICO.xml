@@ -1,0 +1,67 @@
+<dataController name="VS_CONF_DOC_SOLICITACAO_MEDICO" conflictDetection="overwriteChanges" label="Vs Conf Doc Solicitacao Medico" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_CONF_DOC_SOLICITACAO_MEDICO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ SOOOE.ID
+, SOOOE.ID_DOCUMENTO
+, DOC.DESCRICAO AS DESCRICAO_DOCUMENTO
+from VS_CONF_DOC_SOLICITACAO_MEDICO SOOOE
+
+INNER JOIN VS_DOCUMENTO DOC
+  ON DOC.ID = SOOOE.ID_DOCUMENTO
+
+order by SOOOE.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_DOCUMENTO" label="Documento" type="Int32" allowNulls="false" />
+    <field name="DESCRICAO_DOCUMENTO" type="String" label="Documento" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Documentos">
+      <headerText><![CDATA[Documentos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_DOCUMENTO" aliasFieldName="DESCRICAO_DOCUMENTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Documentos">
+      <headerText><![CDATA[Documentos]]></headerText>
+      <categories>
+        <category headerText="Documentos">
+          <description><![CDATA[Documentos]]></description>
+          <dataFields>
+            <dataField fieldName="ID_DOCUMENTO" aliasFieldName="DESCRICAO_DOCUMENTO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

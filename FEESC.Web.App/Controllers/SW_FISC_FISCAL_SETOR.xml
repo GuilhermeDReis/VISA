@@ -1,0 +1,85 @@
+<dataController name="SW_FISC_FISCAL_SETOR"
+                conflictDetection="overwriteChanges"
+                label="Sw Fisc Fiscal Setor"
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SW_FISC_FISCAL_SETOR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ WIIE.ID
+, WIIE.ID_FISCAL
+, WIIE.ID_SETOR
+, WIIE.ATIVO
+, SU.NOME FISCAL
+, SFF.DESCRICAO SETOR
+from SW_FISC_FISCAL_SETOR WIIE
+     LEFT JOIN VS_FISCAL VF ON VF.ID = WIIE.ID_FISCAL
+       LEFT JOIN SIATUBLU.USUARIO SU ON SU.ID_USUARIO = VF.ID_USUARIO
+     LEFT JOIN SW_FISC_SETOR SFF ON SFF.ID = WIIE.ID_SETOR
+order by WIIE.ID
+
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_FISCAL" label="Fiscal" type="Int32" allowNulls="false">
+      <items dataController="FISCAL" style="Lookup" dataTextField="LOGIN" dataValueField="ID"> </items>
+    </field>
+    <field name="ID_SETOR" label="Setor" type="Int32" allowNulls="false">
+      <items dataController="SW_FISC_SETOR" style="DropDownList"></items>
+    </field>
+    <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="true" />
+    <field name="FISCAL" label="Fiscal" type="String" allowNulls="true" />
+    <field name="SETOR" label="Setor" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sw Fisc Fiscal Setor">
+      <headerText><![CDATA[Fiscais do Setor selecionado]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_FISCAL" aliasFieldName="FISCAL" />
+        <dataField fieldName="ID_SETOR" aliasFieldName="SETOR" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sw Fisc Fiscal Setor">
+      <headerText><![CDATA[Vincula fiscal]]></headerText>
+      <categories>
+        <category headerText="Sw Fisc Fiscal Setor">
+          <description><![CDATA[Vincula fiscal previamente cadastrado ao setor selecionado.]]></description>
+          <dataFields>
+            <dataField fieldName="ID_FISCAL" aliasFieldName="FISCAL" />
+            <dataField fieldName="ID_SETOR" aliasFieldName="SETOR" />
+            <dataField fieldName="ATIVO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

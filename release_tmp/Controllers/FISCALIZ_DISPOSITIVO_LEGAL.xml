@@ -1,0 +1,65 @@
+<dataController name="FISCALIZ_DISPOSITIVO_LEGAL" conflictDetection="overwriteChanges" label="Fiscaliz Dispositivo Legal" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_FISCALIZ_DISPOSITIVO_LEGAL.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ IIE.ID_FISCALIZ_DISPOSITIVO_LEGAL
+, IIE.CODIGO
+, IIE.DESCRICAO
+from SIATUBLU.FISCALIZ_DISPOSITIVO_LEGAL IIE
+
+order by IIE.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_FISCALIZ_DISPOSITIVO_LEGAL" label="Fiscaliz Dispositivo Legal" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="CODIGO" label="Codigo" type="Int32" allowNulls="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Fiscaliz Dispositivo Legal">
+      <headerText><![CDATA[Essa é a lista de registros de Fiscaliz Dispositivo Legal]]></headerText>
+      <dataFields>
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="DESCRICAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Fiscaliz Dispositivo Legal">
+      <headerText><![CDATA[Esse é o cadastro de Fiscaliz Dispositivo Legal]]></headerText>
+      <categories>
+        <category headerText="Fiscaliz Dispositivo Legal">
+          <description><![CDATA[Informe os dados para Fiscaliz Dispositivo Legal]]></description>
+          <dataFields>
+            <dataField fieldName="CODIGO" columns="10" />
+            <dataField fieldName="DESCRICAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

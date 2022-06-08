@@ -1,0 +1,80 @@
+<dataController name="VS_LOTE_RECEITUARIO_SEC_SAUDE" conflictDetection="overwriteChanges" label="Vs Lote Receituario Sec Saude" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_LOTE_RECEIT_SEC_SAUDE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ SOEEA.ID
+, SOEEA.ID_RECEITA_TIPO
+, SOEEA.NUMERACAO_INICIAL
+, SOEEA.NUMERACAO_FINAL
+, SOEEA.ATIVO
+, RT.DESCRICAO
+from VS_LOTE_RECEITUARIO_SEC_SAUDE SOEEA
+
+INNER JOIN VS_RECEITA_TIPO RT
+  ON RT.ID = SOEEA.ID_RECEITA_TIPO
+
+order by SOEEA.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_RECEITA_TIPO" label="Receita Tipo" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="RECEITA_TIPO" newDataView="form" />
+    </field>
+    <field name="DESCRICAO" type ="String" label="Receita" />
+    <field name="NUMERACAO_INICIAL" label="Numeração Inicial" type="Int32" allowNulls="false" />
+    <field name="NUMERACAO_FINAL" label="Numeração Final" type="Int32" allowNulls="false" />
+    <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lotes de Receituário">
+      <headerText><![CDATA[Lotes de Receituário]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_RECEITA_TIPO" aliasFieldName="DESCRICAO" />
+        <dataField fieldName="NUMERACAO_INICIAL" />
+        <dataField fieldName="NUMERACAO_FINAL" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Lotes de Receituário">
+      <headerText><![CDATA[Lotes de Receituário]]></headerText>
+      <categories>
+        <category headerText="Lotes de Receituário">
+          <description><![CDATA[Lotes de Receituário]]></description>
+          <dataFields>
+            <dataField fieldName="ID_RECEITA_TIPO" aliasFieldName="DESCRICAO" />
+            <dataField fieldName="NUMERACAO_INICIAL" columns="10" />
+            <dataField fieldName="NUMERACAO_FINAL" columns="10" />
+            <dataField fieldName="ATIVO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

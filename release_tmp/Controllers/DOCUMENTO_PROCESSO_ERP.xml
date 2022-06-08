@@ -1,0 +1,59 @@
+<dataController name="DOCUMENTO_PROCESSO_ERP"
+                conflictDetection="overwriteChanges"
+                label="Documentos do Processo" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT numero,id_processo,tipo_documento,arquivo
+  FROM feesc.vi_doc_processo_erp
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="NUMERO" label="Nº Documento" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ARQUIVO" label="Descrição Arquivo" type="String" allowNulls="true" />
+    <field name="TIPO_DOCUMENTO" label="Tipo Documento" type="String" allowNulls="true" />
+    <field name="ID_PROCESSO" label="" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Documentos">
+      <headerText><![CDATA[Essa é a lista de registros de Documentos]]></headerText>
+      <dataFields>
+        <dataField fieldName="NUMERO"/>
+        <dataField fieldName="TIPO_DOCUMENTO"/>
+        <dataField fieldName="ARQUIVO" hidden="true"/>
+        <dataField fieldName="ID_PROCESSO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Documentos">
+      <headerText><![CDATA[Esse é o cadastro de Documentos]]></headerText>
+      <categories>
+        <category headerText="Documentos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="NUMERO"/>
+            <dataField fieldName="TIPO_DOCUMENTO"/>
+            <dataField fieldName="ARQUIVO"/>
+            <dataField fieldName="ID_PROCESSO" hidden="true"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="grid" />
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_documento','Documento ','http://172.17.2.60:7777/docs/conteudo{ARQUIVO}')" headerText="Visualizar Documento"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit"   headerText="Editar" whenLastCommandName="Select" commandArgument="grid" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit"  commandArgument="grid"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" commandArgument="grid"/>
+    </actionGroup>
+  </actions>
+</dataController>

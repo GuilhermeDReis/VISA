@@ -1,0 +1,113 @@
+﻿<dataController name="GN_PROCESSO" 
+                conflictDetection="overwriteChanges"
+                label="Gn Processo"
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="FEESC.Web.App.GN_PROCESSO, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_GN_PROCESSO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+            select
+            NR.ID
+          , NR.ID_PESSOA
+          , NR.ID_IMOVEL
+          , NR.ID_TIPO_PROCESSO
+          , NR.ID_PROCESSO
+          , NR.DATA_INCLUSAO
+          , NR.DATA_CONCLUSAO
+          , NR.ID_CONSULTA
+          , NR.NOME_PESSOA
+          , NR.DESCRICAO_IMOVEL 
+          , NR.NUM_PROCESSO
+          , NR.NOME_ASSUNTO
+          , NR.IMOVEL
+          , NR.STATUS
+          , ID_USUARIO_RESPONSAVEL as ID_RESPONSAVEL
+          , NR.ID_STATUS
+          , NR.NOME_TECNICO
+          from VI_GN_PROCESSO_FAEMA NR  
+          order by nr.id desc
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false" readOnly="true"/>
+    <field name="ID_IMOVEL" label="Imovel" type="Int32" allowNulls="false" readOnly="true" />
+    <field name="ID_TIPO_PROCESSO" label="Tipo Processo" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="FM_TIPO_LICENCA" />
+    </field>
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="false" readOnly="true" />
+    <field name="DATA_INCLUSAO" label="Data Inclusão" type="DateTime" allowNulls="false" readOnly="true" />
+    <field name="DATA_CONCLUSAO" label="Data Conclusão" type="DateTime" allowNulls="true" />
+    <field name="ID_CONSULTA" label="Consulta" type="Int32" allowNulls="true" readOnly="true"/>
+    <field name="NOME_PESSOA" label="Pessoa" type="String"/>
+    <field name="NUM_PROCESSO" label="Processo" type="String"/>
+    <field name="NOME_ASSUNTO" label="Assunto" type="String"/>
+    <field name="PROCESSO" label="Processo" type="String" />
+    <field name="IMOVEL" label="Processo" type="String" />
+    <field name="STATUS" label="Status" type="String"/>
+    <field name="ID_RESPONSAVEL" label="Resp. Setor" type="Int32"/>
+    <field name="ID_STATUS" label="Status" type="Int32">
+      <items style="Lookup" dataController="SW_FISC_STATUS_FISCALIZACAO" dataTextField="DESCRICAO"/>
+    </field>
+    <field name="NOME_TECNICO" type="String" label="Analista"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Processos Coordenador Faema">
+      <headerText><![CDATA[Processos do Fiscal]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" hidden="true"/>
+        <dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="NOME_ASSUNTO" />
+        <dataField fieldName="DATA_INCLUSAO" />
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA" />
+        <dataField fieldName="ID_IMOVEL" aliasFieldName="IMOVEL" />
+        <dataField fieldName="STATUS"/>
+        <dataField fieldName="NOME_TECNICO"/>
+        <dataField fieldName="DATA_CONCLUSAO" />        
+        <dataField fieldName="ID_RESPONSAVEL" hidden="true"/>
+      </dataFields>
+    </view>   
+    <view id="form" type="Form" commandId="select" label="Formulário de Gn Processo">
+      <headerText><![CDATA[Esse é o cadastro de Gn Processo]]></headerText>
+      <categories>
+        <category headerText="Gn Processo">
+          <description><![CDATA[Informe os dados para Gn Processo]]></description>
+          <dataFields>
+            <dataField fieldName="ID" hidden="true"/>
+            <dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+            <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="NOME_ASSUNTO" readOnly="true" />
+            <dataField fieldName="DATA_INCLUSAO" />
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_PESSOA" />
+            <dataField fieldName="ID_IMOVEL" aliasFieldName="IMOVEL" />
+            <dataField fieldName="DATA_CONCLUSAO" />
+            <dataField fieldName="ID_STATUS" aliasFieldName="STATUS"/>
+            <dataField fieldName="ID_CONSULTA" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>    
+    <actionGroup scope="Grid" headerText="Ações Grid">      
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />      
+      <action commandName="Custom" headerText="Imprimir licença" commandArgument="Imprimir" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

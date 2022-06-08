@@ -1,0 +1,218 @@
+<dataController name="VS_SOLICITACAO_CADASTRO_MEDICO" conflictDetection="overwriteChanges" label="Vs Solicitacao Cadastro Medico" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.VS_SOLICITACAO_CADASTRO_MEDICO, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_SOLICITACAO_CADASTRO_MEDICO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SOAE.ID
+, SOAE.ID_PESSOA
+, SOAE.CRM_CRO
+, SOAE.UF
+, SOAE.TELEFONE
+, SOAE.ID_PESSOA_POSTO_SAUDE
+, SOAE.OBSERVACAO
+, PESSOA_MEDICO.NOME AS NOME_MEDICO
+, PESSOA_UNIDADE_SAUDE.NOME AS NOME_UNIDADE_SAUDE
+, SOAE.SITUACAO
+from VS_SOLICITACAO_CADASTRO_MEDICO SOAE
+
+INNER JOIN SIATUBLU.PESSOA PESSOA_MEDICO
+  ON PESSOA_MEDICO.ID_PESSOA = SOAE.ID_PESSOA
+  
+INNER JOIN SIATUBLU.PESSOA PESSOA_UNIDADE_SAUDE
+  ON PESSOA_UNIDADE_SAUDE.ID_PESSOA = SOAE.ID_PESSOA_POSTO_SAUDE
+  
+WHERE SOAE.SITUACAO = 0
+
+order by SOAE.CRM_CRO
+]]>
+      </text>
+    </command>
+
+    <command id="selectAprovado" type="Text">
+      <text>
+        <![CDATA[
+select
+ SOAE.ID
+, SOAE.ID_PESSOA
+, SOAE.CRM_CRO
+, SOAE.UF
+, SOAE.TELEFONE
+, SOAE.ID_PESSOA_POSTO_SAUDE
+, SOAE.OBSERVACAO
+, PESSOA_MEDICO.NOME AS NOME_MEDICO
+, PESSOA_UNIDADE_SAUDE.NOME AS NOME_UNIDADE_SAUDE
+, SOAE.SITUACAO
+from VS_SOLICITACAO_CADASTRO_MEDICO SOAE
+
+INNER JOIN SIATUBLU.PESSOA PESSOA_MEDICO
+  ON PESSOA_MEDICO.ID_PESSOA = SOAE.ID_PESSOA
+  
+INNER JOIN SIATUBLU.PESSOA PESSOA_UNIDADE_SAUDE
+  ON PESSOA_UNIDADE_SAUDE.ID_PESSOA = SOAE.ID_PESSOA_POSTO_SAUDE
+  
+WHERE SOAE.SITUACAO = 1
+
+order by SOAE.CRM_CRO
+]]>
+      </text>
+    </command>
+    <command id="selectReprovado" type="Text">
+      <text>
+        <![CDATA[
+select
+ SOAE.ID
+, SOAE.ID_PESSOA
+, SOAE.CRM_CRO
+, SOAE.UF
+, SOAE.TELEFONE
+, SOAE.ID_PESSOA_POSTO_SAUDE
+, SOAE.OBSERVACAO
+, PESSOA_MEDICO.NOME AS NOME_MEDICO
+, PESSOA_UNIDADE_SAUDE.NOME AS NOME_UNIDADE_SAUDE
+, SOAE.SITUACAO
+from VS_SOLICITACAO_CADASTRO_MEDICO SOAE
+
+INNER JOIN SIATUBLU.PESSOA PESSOA_MEDICO
+  ON PESSOA_MEDICO.ID_PESSOA = SOAE.ID_PESSOA
+  
+INNER JOIN SIATUBLU.PESSOA PESSOA_UNIDADE_SAUDE
+  ON PESSOA_UNIDADE_SAUDE.ID_PESSOA = SOAE.ID_PESSOA_POSTO_SAUDE
+  
+WHERE SOAE.SITUACAO = 2
+
+order by SOAE.CRM_CRO
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false" />
+    <field name="NOME_MEDICO" label="Médico/Dentista" type="String" />
+    <field name="CRM_CRO" label="CRM/CRO" type="String" allowNulls="true" />
+    <field name="UF" label="UF" type="String" allowNulls="true" />
+    <field name="TELEFONE" label="Telefone" type="String" allowNulls="true" />
+    <field name="ID_PESSOA_POSTO_SAUDE" label="Unidade de Saude" type="Int32" allowNulls="true" />
+    <field name="NOME_UNIDADE_SAUDE" label="Unidade de Saúde" type="String" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="SITUACAO" label="Situação" type="Int32" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Pendentes">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Solicitacao Cadastro Medico]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+        <dataField fieldName="CRM_CRO" />
+        <dataField fieldName="UF" />
+        <dataField fieldName="TELEFONE" />
+        <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+        <dataField fieldName="OBSERVACAO" />
+        <dataField fieldName="SITUACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Solicitacao Cadastro Medico">
+      <headerText><![CDATA[Esse é o cadastro de Vs Solicitacao Cadastro Medico]]></headerText>
+      <categories>
+        <category headerText="Vs Solicitacao Cadastro Medico">
+          <description><![CDATA[Informe os dados para Vs Solicitacao Cadastro Medico]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+            <dataField fieldName="CRM_CRO" />
+            <dataField fieldName="UF" />
+            <dataField fieldName="TELEFONE" />
+            <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="SITUACAO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+
+    <view id="gridAprovado" type="Grid" commandId="selectAprovado" label="Aprovadas">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Solicitacao Cadastro Medico]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+        <dataField fieldName="CRM_CRO" />
+        <dataField fieldName="UF" />
+        <dataField fieldName="TELEFONE" />
+        <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+        <dataField fieldName="OBSERVACAO" />
+        <dataField fieldName="SITUACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="formAprovado" type="Form" commandId="selectAprovado" label="Formulário de Vs Solicitacao Cadastro Medico">
+      <headerText><![CDATA[Esse é o cadastro de Vs Solicitacao Cadastro Medico]]></headerText>
+      <categories>
+        <category headerText="Vs Solicitacao Cadastro Medico">
+          <description><![CDATA[Informe os dados para Vs Solicitacao Cadastro Medico]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+            <dataField fieldName="CRM_CRO" />
+            <dataField fieldName="UF" />
+            <dataField fieldName="TELEFONE" />
+            <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="SITUACAO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+
+    <view id="gridReprovado" type="Grid" commandId="selectReprovado" label="Reprovadas">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Solicitacao Cadastro Medico]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+        <dataField fieldName="CRM_CRO" />
+        <dataField fieldName="UF" />
+        <dataField fieldName="TELEFONE" />
+        <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+        <dataField fieldName="OBSERVACAO" />
+        <dataField fieldName="SITUACAO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="formReprovado" type="Form" commandId="selectReprovado" label="Reprovadas">
+      <headerText><![CDATA[Esse é o cadastro de Vs Solicitacao Cadastro Medico]]></headerText>
+      <categories>
+        <category headerText="Vs Solicitacao Cadastro Medico">
+          <description><![CDATA[Informe os dados para Vs Solicitacao Cadastro Medico]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME_MEDICO" />
+            <dataField fieldName="CRM_CRO" />
+            <dataField fieldName="UF" />
+            <dataField fieldName="TELEFONE" />
+            <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_UNIDADE_SAUDE" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="SITUACAO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Custom" headerText="Aprovar" commandArgument="Aprovar"/>
+      <action commandName="Custom" headerText="Reprovar" commandArgument="Reprovar"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

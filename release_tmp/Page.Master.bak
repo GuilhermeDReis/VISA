@@ -1,0 +1,65 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<%@ Master Language="C#" AutoEventWireup="true" Inherits="Page" CodeBehind="Page.master.cs" %>
+
+<%@ Register Src="WebUserControls/Console.ascx" TagName="Console" TagPrefix="uc1" %>
+<%@ Register Assembly="Coolite.Ext.Web" Namespace="Coolite.Ext.Web" TagPrefix="ext" %>
+<%@ Register assembly="FEESC.Componentes" namespace="FEESC.Componentes" tagprefix="cc1" %>
+<%@ Register Assembly="FEESC.Componentes" Namespace="FEESC.Componentes.Generico" TagPrefix="cc2" %>
+<%@ Register assembly="DevExpress.Web.v15.1, Version=15.1.6.0, Culture=neutral, PublicKeyToken=b88d1754d700e49a" namespace="DevExpress.Web" tagprefix="dx" %>
+<%@ Register Src="Pages/Generico/UcLogMotivo.ascx" TagName="UcLogMotivo" TagPrefix="uc2" %>
+<%@ Register src="Pages/Generico/UcEnviaEmail.ascx" tagname="UcEnviaEmail" tagprefix="uc3" %>
+
+
+<%@ Register namespace="FEESC.Componentes.Generico" tagprefix="Generico" %>
+
+
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <meta http-equiv="X-UA-Compatible" content="IE=EmulateIE7" />
+    <meta name="verify-v1" content="k+TBkwwOGF+uNNC0me9D1yL68XFtWqnO6pT/hfKZW4I=" />
+    <title>FRAMEWORK</title>
+
+    <script type="text/javascript" src="Scripts/Ext/adapter/ext/ext-base.js"></script>
+
+    <script type="text/javascript" src="Scripts/Ext/ext-all.js"></script>
+
+    <link href="Scripts/Ext/resources/css/panel.css" rel="stylesheet" type="text/css" />
+</head>
+<body style="background-color: White">
+    <form id="form1" style="padding: 8px" runat="server">
+    <asp:ScriptManager ID="sm" EnableScriptGlobalization="true" runat="server" ScriptMode="Release">
+        <Scripts>
+        </Scripts>
+    </asp:ScriptManager>
+    <ext:ScriptManager ID="ScriptManagerCoolite" runat="server">
+    </ext:ScriptManager>
+    <div id="panel-basic" class="container">
+    </div>
+    <asp:ContentPlaceHolder ID="ContentBody" runat="server">
+    </asp:ContentPlaceHolder>
+    <cc1:FPopupAvisoCallback ID="FPopupAvisoCallback1" runat="server" >
+        </cc1:FPopupAvisoCallback>
+    <cc2:FPopupMensagem ID="FPopupMensagem1" runat="server" />
+                <uc3:UcEnviaEmail ID="UcEnviaEmail1" runat="server" />
+        <cc2:FPopupAvisoBarra ID="FPopupAvisoBarra1" runat="server" />
+        <uc2:UcLogMotivo ID="UcLogMotivo1" runat="server" />
+        <cc2:FLoadingPanel ID="FLoadingPanel1" runat="server" />
+    </form>
+
+    <script type="text/javascript">
+        var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+        document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+    </script>
+
+    <script type="text/javascript">
+        try {
+            var pageTracker = _gat._getTracker("UA-10817226-3");
+            pageTracker._trackPageview();
+        } catch (err) { }
+    </script>
+    
+
+</body>
+</html>

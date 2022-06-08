@@ -1,0 +1,88 @@
+<dataController name="LOGRADOURO" conflictDetection="overwriteChanges" label="Logradouros" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ L.CODIGO
+, L.ID_LOGRADOURO
+, L.EXTENSAO
+, L.OFICIAL
+, L.CEP
+, L.ID_LEGISLACAO
+, L.ID_LOGRADOURO_TIPO
+, L.ID_BAIRRO
+, L.NUMERO_LEI
+, L.LEI_DATA
+, L.ATIVO
+, L.DESCRICAO
+, LT.DESCRICAO DESCRICAO_TIPO
+from siatublu.LOGRADOURO L
+ LEFT JOIN siatublu.Logradouro_Tipo LT ON LT.ID_LOGRADOURO_TIPO = L.ID_LOGRADOURO_TIPO
+
+order by L.DESCRICAO
+]]>
+</text>
+</command>
+</commands>
+<fields>
+<field name="CODIGO" label="CODIGO" type="Int32" allowNulls="false" />
+<field name="ID_LOGRADOURO" label="ID_LOGRADOURO" type="Int32" allowNulls="false" isPrimaryKey="true" />
+<field name="EXTENSAO" label="EXTENSAO" type="Int32" allowNulls="true" />
+<field name="OFICIAL" label="OFICIAL" type="String" allowNulls="true" />
+<field name="CEP" label="CEP" type="String" allowNulls="true" />
+<field name="ID_LEGISLACAO" label="ID_LEGISLACAO" type="Int32" allowNulls="true" />
+<field name="ID_LOGRADOURO_TIPO" label="ID_LOGRADOURO_TIPO" type="Int32" allowNulls="true" />
+<field name="ID_BAIRRO" label="ID_BAIRRO" type="Int32" allowNulls="true" />
+<field name="NUMERO_LEI" label="NUMERO_LEI" type="String" allowNulls="true" />
+<field name="LEI_DATA" label="LEI_DATA" type="DateTime" allowNulls="true" />
+<field name="ATIVO" label="ATIVO" type="String" allowNulls="true" />
+<field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+<field name="DESCRICAO_TIPO" label="Tipo" type="String" allowNulls="false" />
+ 
+</fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Logradouros">
+      <headerText><![CDATA[Essa é a lista de registros de Logradouros]]></headerText>
+      <dataFields>        
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="DESCRICAO_TIPO"/>
+        <dataField fieldName="CODIGO" />       
+        <dataField fieldName="EXTENSAO" />
+        <dataField fieldName="OFICIAL" />
+        <dataField fieldName="CEP" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Logradouros">
+      <headerText><![CDATA[Esse é o cadastro de Logradouros]]></headerText>
+      <categories>
+        <category headerText="Logradouros">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="EXTENSAO" />
+            <dataField fieldName="OFICIAL" />
+            <dataField fieldName="CEP" />
+            <dataField fieldName="ID_LEGISLACAO" />
+            <dataField fieldName="ID_LOGRADOURO_TIPO" />
+            <dataField fieldName="ID_BAIRRO" />
+            <dataField fieldName="NUMERO_LEI" />
+            <dataField fieldName="LEI_DATA" />
+            <dataField fieldName="ATIVO" />
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="DESCRICAO_TIPO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">         
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />         
+    </actionGroup>
+  </actions>
+</dataController>

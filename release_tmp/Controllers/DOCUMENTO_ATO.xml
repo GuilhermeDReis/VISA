@@ -1,0 +1,83 @@
+<dataController name="DOCUMENTO_ATO" conflictDetection="overwriteChanges" 
+                label="Documento do ATO" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="FEESC.Web.App.DOCUMENTO_TIPO_PROCESSO, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select sq_vsdoat.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ DA.ID
+, DA.ID_ATO
+, A_IA.CODIGO A_IA_CODIGO
+, DA.ID_DOCUMENTO
+, D_ID.DESCRICAO D_ID_DESCRICAO
+, A_IA.Descricao
+from VS_DOCUMENTO_ATO DA
+
+left join VS_ATO A_IA on A_IA.ID = DA.ID_ATO
+left join VS_DOCUMENTO D_ID on D_ID.ID = DA.ID_DOCUMENTO
+order by DA.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="A_IA_CODIGO" label="Ato" type="String" readOnly="true" />
+    <field name="Descricao" label="Descrição Ato" type="String" readOnly="true" />
+    <field name="ID_ATO" label="Ato" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ATO" newDataView="form" />
+    </field>
+    <field name="D_ID_DESCRICAO" label="Documento" type="String" readOnly="true" />
+    <field name="ID_DOCUMENTO" label="Documento" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="DOCUMENTO" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Documento do ATO">
+      <headerText><![CDATA[Essa é a lista de registros de Documento do ATO]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ATO" aliasFieldName="Descricao" />
+        <dataField fieldName="ID_DOCUMENTO" aliasFieldName="D_ID_DESCRICAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Documento do ATO">
+      <headerText><![CDATA[Esse é o cadastro de Documento do ATO]]></headerText>
+      <categories>
+        <category headerText="Documento do ATO">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATO" aliasFieldName="A_IA_CODIGO" />
+            <dataField fieldName="ID_DOCUMENTO" aliasFieldName="D_ID_DESCRICAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">      
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

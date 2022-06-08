@@ -1,0 +1,85 @@
+<dataController name="CA_ATIVIDADE_VISA_OBSERVACAO" 
+                conflictDetection="overwriteChanges" 
+                label="Atividade Observação" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_CA_ATIVIDADE_OBSERVACAO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="GetSecretaria" type="Text" event="Inserting">
+      <text><![CDATA[select id from gn_secretaria where id = 4]]></text>
+      <output>
+        <fieldOutput fieldName="ID_SECRETARIA" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ ATB.ID
+, ATB.ID_ATIVIDADE
+, ATB.ID_SECRETARIA
+, ATB.ID_OBSERVACAO
+, CA.DESCRICAO
+from CA_ATIVIDADE_OBSERVACAO ATB
+   INNER JOIN CA_OBSERVACAO CA ON CA.ID = ATB.ID_OBSERVACAO
+WHERE ATB.ID_SECRETARIA = 4
+
+order by ATB.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ATIVIDADE" label="Ato" type="Int32" allowNulls="true" />          
+    <field name="ID_SECRETARIA" label="Secretaria" type="Int32" allowNulls="true" default="4" />         
+    <field name="ID_OBSERVACAO" label="Observação" type="Int32" allowNulls="true" >
+      <items dataController="CA_OBSERVACAO" dataTextField="DESCRICAO" dataValueField="ID" style="Lookup" newDataView="form"></items>      
+    </field>
+    <field name="DESCRICAO" label="DESCRICAO" type="String"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Ca Atividade Observação">
+      <headerText><![CDATA[Observações da atividade]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ATIVIDADE" hidden="true" />
+        <dataField fieldName="ID_SECRETARIA" hidden="true" />
+        <dataField fieldName="ID_OBSERVACAO" aliasFieldName="DESCRICAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Ca Atividade Observação">
+      <headerText><![CDATA[Cadastro das observações da atividade]]></headerText>
+      <categories>
+        <category headerText="Ca Atividade Observação">
+          <description><![CDATA[Informe os dados para Ca Atividade Observação]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATIVIDADE"/>
+            <dataField fieldName="ID_SECRETARIA" hidden="true"/>
+            <dataField fieldName="ID_OBSERVACAO" aliasFieldName="DESCRICAO" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

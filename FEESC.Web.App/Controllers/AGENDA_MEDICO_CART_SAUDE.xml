@@ -1,0 +1,84 @@
+<dataController name="AGENDA_MEDICO_CART_SAUDE" conflictDetection="overwriteChanges" label="Agenda do médico da carteira de saúde" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium" 
+				actionHandlerType="Visa.AGENDA_MEDICO_CART_SAUDE, Visa" 
+				dataFilterType = "Visa.AGENDA_MEDICO_CART_SAUDE, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSAMCS.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ AMCS.ID
+, AMCS.ID_MEDICO_CARTEIRA_SAUDE
+, MCS_IMCS.CRM MCS_IMCS_CRM
+, AMCS.DATA_AGENDA
+, AMCS.HORA_INICIO
+, AMCS.NUM_ATENDIMENTOS
+, VP.NOME RAZAO_SOCIAL
+from VS_AGENDA_MEDICO_CART_SAUDE AMCS
+inner join VS_MEDICO_CARTEIRA_SAUDE MCS_IMCS on MCS_IMCS.ID = AMCS.ID_MEDICO_CARTEIRA_SAUDE
+inner join SIATUBLU.VI_PESSOA_TODAS VP on VP.ID_PESSOA = MCS_IMCS.ID_PF_SIATU
+order by AMCS.DATA_AGENDA, AMCS.HORA_INICIO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="MCS_IMCS_CRM" label="Médico" type="String" readOnly="true" />
+    <field name="RAZAO_SOCIAL" label="Médico" type="String" readOnly="true" />
+    <field name="ID_MEDICO_CARTEIRA_SAUDE" label="Médico" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="MEDICO_CARTEIRA_SAUDE" newDataView="form" />
+    </field>
+    <field name="DATA_AGENDA" label="Data" type="DateTime" allowNulls="false"/>    
+    <field name="HORA_INICIO" label="Hora início" type="Time" allowNulls="false" />
+    <field name="NUM_ATENDIMENTOS" label="Num. de atendimentos" type="Int32" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Agenda do médico da carteira de saúde">
+      <headerText><![CDATA[Essa é a lista de agenda do médico da carteira de saúde]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_MEDICO_CARTEIRA_SAUDE" aliasFieldName="RAZAO_SOCIAL" />
+        <dataField fieldName="DATA_AGENDA" dataFormatString="{0:D}" />
+        <dataField fieldName="HORA_INICIO" dataFormatString="{0:t}" />
+        <dataField fieldName="NUM_ATENDIMENTOS" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Agenda do médico da carteira de saúde">
+      <headerText><![CDATA[Esse é o cadastro de agenda do médico da carteira de saúde]]></headerText>
+      <categories>
+        <category headerText="Agenda do médico da carteira de saúde">
+          <description><![CDATA[Ageda do médico da carteira de saúde.]]></description>
+          <dataFields>
+            <dataField fieldName="ID_MEDICO_CARTEIRA_SAUDE" aliasFieldName="RAZAO_SOCIAL" />
+            <dataField fieldName="DATA_AGENDA" dataFormatString="{0:d}"/>
+            <dataField fieldName="HORA_INICIO" dataFormatString="{0:t}" />
+            <dataField fieldName="NUM_ATENDIMENTOS" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />      
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

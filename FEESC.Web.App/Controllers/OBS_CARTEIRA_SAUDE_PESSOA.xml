@@ -1,0 +1,71 @@
+<dataController name="OBS_CARTEIRA_SAUDE_PESSOA" conflictDetection="overwriteChanges" label="Observação da careteira de saúde"
+                xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSOCSP.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ VCS.ID
+, VCS.ID_CARTEIRA_SAUDE_PESSOA
+, VCS.DATA_OBSERVACAO
+, VCS.OBSERVACAO
+from VS_OBS_CARTEIRA_SAUDE_PESSOA VCS
+ORDER BY VCS.DATA_OBSERVACAO DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_CARTEIRA_SAUDE_PESSOA" label="Carteira de saúde" type="Int32" allowNulls="false" />
+    <field name="DATA_OBSERVACAO" label="Data da observação" type="DateTime" allowNulls="false" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Observação da carteira de saúde">
+      <headerText><![CDATA[Essa é a lista de registros de Observação da carteira de saúde]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_CARTEIRA_SAUDE_PESSOA" />
+        <dataField fieldName="DATA_OBSERVACAO" columns="10" dataFormatString="{0:d}" />
+        <dataField fieldName="OBSERVACAO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Observação da carteira de saúde">
+      <headerText><![CDATA[Esse é o cadastro de Observação da carteira de saúde]]></headerText>
+      <categories>
+        <category headerText="Validação da careteira de saúde">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_CARTEIRA_SAUDE_PESSOA" />
+            <dataField fieldName="DATA_OBSERVACAO" dataFormatString="{0:d}" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

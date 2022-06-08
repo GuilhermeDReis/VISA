@@ -1,0 +1,120 @@
+<dataController name="VI_PESSOA_TODAS_PF" conflictDetection="overwriteChanges" label="Pessoa Física" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>        
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+    VP.ID_PESSOA,
+    VP.CMC,
+    VP.CRC,
+    VP.CPF_CNPJ,
+    VP.CPF_CNPJ_FORMATADO,
+    VP.RG,
+    VP.NOME,
+    VP.LOGRADOURO,
+    VP.NUMERO,
+    VP.MUNICIPIO,
+    VP.ESTADO,
+    VP.COMPLEMENTO,
+    VP.CX_POSTAL,
+    VP.BAIRRO,
+    VP.CEP,
+    VP.EMAIL,
+    VP.TELEFONE,
+    VP.FAX,
+    VP.SITUACAO,
+    VP.DATA_INICIO_ATIVIDADES AS DATA_NASCIMENTO,
+    VP.ID_PESSOA_SITUACAO_ALVARA,
+    VP.ID_ENDERECO_FISICO,
+    VP.ID_ENDERECO_CORRESPONDENCIA  
+from SIATUBLU.VI_PESSOA_TODAS VP
+where VP.TIPO IN ('PF','PFC')
+order by VP.NOME
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PESSOA" label="Id Pessoa" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="CMC" label="CMC" type="String" readOnly="true"/>
+    <field name="CRC" label="CRC" type="String" readOnly="true"/>
+    <field name="CPF_CNPJ" label="CPF" type="String" readOnly="true"/>
+    <field name="CPF_CNPJ_FORMATADO" label="CPF" type="String" readOnly="true"/>
+    <field name="RG" label="RG" type="String" readOnly="true"/>
+    <field name="NOME" label="Nome" type="String" readOnly="true"/>
+    <field name="LOGRADOURO" label="Logradouro" type="String" readOnly="true"/>
+    <field name="NUMERO" label="Número" type="String" readOnly="true"/>
+    <field name="MUNICIPIO" label="Município" type="String" readOnly="true"/>
+    <field name="ESTADO" label="UF" type="String" readOnly="true"/>
+    <field name="COMPLEMENTO" label="Complemento" type="String" readOnly="true"/>
+    <field name="CX_POSTAL" label="CP" type="String" readOnly="true"/>
+    <field name="BAIRRO" label="Bairro" type="String" readOnly="true"/>
+    <field name="CEP" label="CEP" type="String" readOnly="true"/>
+    <field name="EMAIL" label="Mail" type="String" readOnly="true"/>
+    <field name="TELEFONE" label="Telefone" type="String" readOnly="true"/>
+    <field name="FAX" label="Fax" type="String" readOnly="true"/>
+    <field name="SITUACAO" label="Situação" type="String" readOnly="true"/>
+    <field name="DATA_NASCIMENTO" label="Data Nascimento" type="Date" readOnly="true" dataFormatString="dd/MM/yyyy"/>
+    <field name="ID_PESSOA_SITUACAO_ALVARA" label="ID_PESSOA_SITUACAO_ALVARA" type="Int32" readOnly="true"/>
+    <field name="ID_ENDERECO_FISICO" label="ID_ENDERECO_FISICO" type="Int32" readOnly="true"/>
+    <field name="ID_ENDERECO_CORRESPONDENCIA" label="ID_ENDERECO_CORRESPONDENCIA" type="Int32" readOnly="true"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Pessoa Física">
+      <headerText><![CDATA[Essa é a lista de registros de Pessoa Física]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" hidden="true" />
+        <dataField fieldName="CPF_CNPJ" columns="40" />
+        <dataField fieldName="RG" />
+        <dataField fieldName="CMC" />
+        <dataField fieldName="NOME" />
+        <dataField fieldName="LOGRADOURO" />
+        <dataField fieldName="NUMERO" />        
+        <dataField fieldName="COMPLEMENTO" />
+        <dataField fieldName="BAIRRO" />
+        <dataField fieldName="MUNICIPIO" />
+        <dataField fieldName="ESTADO" />
+        <dataField fieldName="CEP" />
+        <dataField fieldName="CX_POSTAL" />
+        <dataField fieldName="TELEFONE" />
+        <dataField fieldName="EMAIL" />
+        <dataField fieldName="DATA_NASCIMENTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Pessoa Física">
+      <headerText><![CDATA[Esse é o cadastro de Pessoa Física]]></headerText>
+      <categories>
+        <category headerText="Pessoa Física">
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" hidden="true" />
+            <dataField fieldName="CPF_CNPJ" />
+            <dataField fieldName="RG" />
+            <dataField fieldName="CMC" />
+            <dataField fieldName="NOME" />
+            <dataField fieldName="LOGRADOURO" />
+            <dataField fieldName="NUMERO" />
+            <dataField fieldName="COMPLEMENTO" />
+            <dataField fieldName="BAIRRO" />
+            <dataField fieldName="MUNICIPIO" />
+            <dataField fieldName="ESTADO" />
+            <dataField fieldName="CEP" />
+            <dataField fieldName="CX_POSTAL" />
+            <dataField fieldName="TELEFONE" />
+            <dataField fieldName="EMAIL" />
+            <dataField fieldName="DATA_NASCIMENTO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_cad_pess','Cadastro de pessoa física ','Pages/CadastroPessoa.aspx')" headerText="Cadastrar nova pessoa"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />      
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

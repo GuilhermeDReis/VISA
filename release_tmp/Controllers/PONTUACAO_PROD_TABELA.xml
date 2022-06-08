@@ -1,0 +1,54 @@
+<dataController name="PONTUACAO_PROD_TABELA" conflictDetection="overwriteChanges" label="Tipo de Atividade" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+		  <![CDATA[
+SELECT PPT.ID_PONTUACAO_PROD_TABELA
+, PPT.CODIGO
+, PPT.DESCRICAO_ATIVIDADE
+, PPT.PONTOS
+FROM siatublu.PONTUACAO_PROD_TABELA PPT
+WHERE PPT.ID_FISCAIS = 4
+ORDER BY PPT.DESCRICAO_ATIVIDADE 
+]]>
+	  </text>
+  </command>
+</commands>
+<fields>
+  <field name="ID_PONTUACAO_PROD_TABELA" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+  <field name="CODIGO" label="Código" type="Int32" readOnly="true" />
+  <field name="DESCRICAO_ATIVIDADE" label="Descrição" type="String" readOnly="true" />
+  <field name="PONTOS" label="Pontos" type="Int32" readOnly="true" />
+</fields>
+<views>
+  <view id="grid" type="Grid" commandId="select" label="Lista de Tipo de Atividade">
+	  <headerText><![CDATA[Essa é a lista de registros de Tipo de Atividade]]></headerText>
+	  <dataFields>
+      <dataField fieldName="CODIGO" />
+      <dataField fieldName="DESCRICAO_ATIVIDADE" />
+      <dataField fieldName="PONTOS" />
+	  </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Tipo de Atividade">
+      <headerText><![CDATA[Esse é o cadastro de Tipo de Atividade]]></headerText>
+      <categories>
+        <category headerText="Questionario">
+          <description><![CDATA[Informe os dados para Tipo de Atividade]]></description>
+          <dataFields>
+            <dataField fieldName="CODIGO" columns="20"/>
+            <dataField fieldName="DESCRICAO_ATIVIDADE" />
+            <dataField fieldName="PONTOS" columns="20"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

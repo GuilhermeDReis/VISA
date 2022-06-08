@@ -1,0 +1,76 @@
+<dataController name="SIS_APLICACAO_GRUPO" conflictDetection="overwriteChanges" label="Sis Aplicacao Grupo" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_APLICACAO_GRUPO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ IPR.ID
+, IPR.ID_APLICACAO
+, IP_IA.DESCRICAO IP_IA_DESCRICAO
+, IPR.ID_GRUPO_USUARIO
+, SGU.NOME SGU_NOME
+from SIS_APLICACAO_GRUPO IPR
+
+left join SIS_APLICACAO IP_IA on IP_IA.ID = IPR.ID_APLICACAO
+left join SIS_GRUPO_USUARIO SGU ON SGU.ID = IPR.ID_GRUPO_USUARIO
+order by IPR.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="IP_IA_DESCRICAO" label="Nome da aplicação" type="String" readOnly="true" />
+    <field name="ID_APLICACAO" label="" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="SIS_APLICACAO" newDataView="form" />
+    </field>
+    <field name="SGU_NOME" label="Nome do grupo" type="String" readOnly="true" />
+    <field name="ID_GRUPO_USUARIO" label="" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="SIS_GRUPO_USUARIO" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sis Aplicacao Grupo">
+      <headerText><![CDATA[Essa é a lista de registros de Sis Aplicacao Grupo]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_APLICACAO" aliasFieldName="IP_IA_DESCRICAO" />
+        <dataField fieldName="ID_GRUPO_USUARIO" aliasFieldName="SGU_NOME" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sis Aplicacao Grupo">
+      <headerText><![CDATA[Esse é o cadastro de Sis Aplicacao Grupo]]></headerText>
+      <categories>
+        <category headerText="Sis Aplicacao Grupo">
+          <description><![CDATA[Informe os dados para Sis Aplicacao Grupo]]></description>
+          <dataFields>
+            <dataField fieldName="ID_APLICACAO" aliasFieldName="IP_IA_DESCRICAO" />
+            <dataField fieldName="ID_GRUPO_USUARIO" aliasFieldName="SGU_NOME" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

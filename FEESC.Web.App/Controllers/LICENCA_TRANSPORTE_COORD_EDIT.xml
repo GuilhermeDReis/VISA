@@ -1,0 +1,403 @@
+<dataController name="LICENCA_TRANSPORTE_COORD_EDIT" conflictDetection="overwriteChanges" label="Licença transportes" xmlns="urn:schemas-codeontime-com:data-aquarium"
+         				handler="Visa.LICENCA_TRANSPORTE_COORDENADOR_EDIT, Visa"
+                actionHandlerType="Visa.LICENCA_TRANSPORTE_COORDENADOR_EDIT, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSLITR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+  LT.ID ID_LICENCA_TRANSPORTE
+, VPS_IP.CPF_CNPJ_PESQUISA CPF_CNPJ
+, VPS_IP.NOME
+, LT.EXERCICIO
+, LT.ID_PROCESSO
+, LT.ID_PESSOA
+, VPS_IP.CMC VPS_IP_CMC
+, LT.NOME_PROPRIETARIO
+, LT.DATA_EMISSAO
+, LT.DATA_VALIDADE
+, LT.DATA_PETICAO
+, LT.PLACA
+, LT.RENAVAM
+, LT.MODELO
+, LT.ID_TIPO_PROCESSO
+, TP_ITP.NOME TP_ITP_NOME
+, P.NUMERO
+, TO_CHAR(P.NUMERO ||'/'|| P.EXERCICIO) AS NUM_PROCESSO
+, LT.DOCUMENTACAO_ENTREGUE
+, LT.OBSERVACAO
+, LT.NUMERO_LICENCA,lt.ativo,F.STATUS,vdp.codigo_departamento,VPS_IP.SITUACAO_ALVARA
+, LT.STATUS AS STATUS_LICENCA
+from VS_LICENCA_TRANSPORTE LT
+left join VI_PESSOA_PF_PJ_SIATU VPS_IP on VPS_IP.ID_PESSOA = LT.ID_PESSOA
+LEFT JOIN SIATUBLU.PROCESSO P ON P.ID_PROCESSO = LT.ID_PROCESSO
+left join VS_TIPO_PROCESSO TP_ITP on TP_ITP.ID = LT.ID_TIPO_PROCESSO
+left join feesc.VS_FISCALIZACAO F on f.id_processo=LT.id_processo
+inner join feesc.vs_departamento_processo vdp on vdp.id_processo= LT.id_processo
+order by LT.id DESC
+]]>
+      </text>
+    </command>
+    <command id="LicencaVencida" type="Text">
+      <text>
+        <![CDATA[
+  select
+    LT.ID ID_LICENCA_TRANSPORTE
+  , VPS_IP.CPF_CNPJ_PESQUISA CPF_CNPJ
+  , VPS_IP.NOME
+  , LT.EXERCICIO
+  , LT.ID_PROCESSO
+  , LT.ID_PESSOA
+  , VPS_IP.CMC VPS_IP_CMC
+  , LT.NOME_PROPRIETARIO
+  , LT.DATA_EMISSAO
+  , LT.DATA_VALIDADE
+  , LT.DATA_PETICAO
+  , LT.PLACA
+  , LT.RENAVAM
+  , LT.MODELO
+  , LT.ID_TIPO_PROCESSO
+  , TP_ITP.NOME TP_ITP_NOME
+  , P.NUMERO
+  , TO_CHAR(P.NUMERO ||'/'|| P.EXERCICIO) AS NUM_PROCESSO
+  , LT.DOCUMENTACAO_ENTREGUE
+  , LT.OBSERVACAO
+  , LT.NUMERO_LICENCA,lt.ativo,F.STATUS,vdp.codigo_departamento,VPS_IP.SITUACAO_ALVARA
+  , LT.STATUS AS STATUS_LICENCA
+  from VS_LICENCA_TRANSPORTE LT
+  left join VI_PESSOA_PF_PJ_SIATU VPS_IP on VPS_IP.ID_PESSOA = LT.ID_PESSOA
+  LEFT JOIN SIATUBLU.PROCESSO P ON P.ID_PROCESSO = LT.ID_PROCESSO
+  left join VS_TIPO_PROCESSO TP_ITP on TP_ITP.ID = LT.ID_TIPO_PROCESSO
+  left join feesc.VS_FISCALIZACAO F on f.id_processo=LT.id_processo
+  INNER JOIN feesc.vi_licenca_transporte_pessoa vltp ON vltp.ID = lt.ID
+  inner join feesc.vs_departamento_processo vdp on vdp.id_processo= LT.id_processo
+  WHERE TRUNC(lt.data_validade) < TRUNC(SYSDATE)
+    AND lt.ativo = 'S'
+    AND lt.exercicio >= TO_CHAR(SYSDATE,'yyyy') - 4
+  ORDER BY lt.id DESC
+]]>
+      </text>
+    </command>
+    <command id="LicencaPaga" type="Text">
+      <text>
+        <![CDATA[
+  select 
+      lt.ID_LICENCA_TRANSPORTE
+  , lt.CPF_CNPJ
+  , lt.NOME
+  , lt.EXERCICIO
+  , lt.ID_PROCESSO
+  , lt.ID_PESSOA
+  , lt.VPS_IP_CMC
+  , lt.NOME_PROPRIETARIO
+  , lt.DATA_EMISSAO
+  , lt.DATA_VALIDADE
+  , lt.DATA_PETICAO
+  , lt.PLACA
+  , lt.RENAVAM
+  , lt.MODELO
+  , lt.ID_TIPO_PROCESSO
+  , lt.TP_ITP_NOME
+  , lt.NUMERO
+  , lt.NUM_PROCESSO
+  , lt.DOCUMENTACAO_ENTREGUE
+  , lt.OBSERVACAO
+  , lt.NUMERO_LICENCA,lt.ativo,lt.STATUS,vdp.codigo_departamento,LT.SITUACAO_ALVARA
+  , LT.STATUS AS STATUS_LICENCA
+  from feesc.vs_lancamento_licenca_pago lt
+  inner join feesc.vs_departamento_processo vdp on vdp.id_processo= LT.id_processo
+ORDER BY lt.ID_LICENCA_TRANSPORTE DESC
+
+]]>
+      </text>
+    </command>
+    <command id="LicencaAberta" type="Text">
+      <text>
+        <![CDATA[
+  select  
+     lt.ID_LICENCA_TRANSPORTE
+  , lt.CPF_CNPJ
+  , lt.NOME
+  , lt.EXERCICIO
+  , lt.ID_PROCESSO
+  , lt.ID_PESSOA
+  , lt.VPS_IP_CMC
+  , lt.NOME_PROPRIETARIO
+  , lt.DATA_EMISSAO
+  , lt.DATA_VALIDADE
+  , lt.DATA_PETICAO
+  , lt.PLACA
+  , lt.RENAVAM
+  , lt.MODELO
+  , lt.ID_TIPO_PROCESSO
+  , lt.TP_ITP_NOME
+  , lt.NUMERO
+  , lt.NUM_PROCESSO
+  , lt.DOCUMENTACAO_ENTREGUE
+  , lt.OBSERVACAO
+  , lt.NUMERO_LICENCA,lt.ativo,lt.STATUS,vdp.codigo_departamento,LT.SITUACAO_ALVARA
+  , LT.STATUS AS STATUS_LICENCA
+  from feesc.vs_lancamento_licenca_aberto lt
+  inner join feesc.vs_departamento_processo vdp on vdp.id_processo= LT.id_processo
+  ORDER BY lt.ID_LICENCA_TRANSPORTE DESC
+]]>
+      </text>
+    </command>
+    <command id="LicencaSemAto" type="Text">
+      <text>
+        <![CDATA[
+  select
+     lt.ID_LICENCA_TRANSPORTE
+  , lt.CPF_CNPJ
+  , lt.NOME
+  , lt.EXERCICIO
+  , lt.ID_PROCESSO
+  , lt.ID_PESSOA
+  , lt.VPS_IP_CMC
+  , lt.NOME_PROPRIETARIO
+  , lt.DATA_EMISSAO
+  , lt.DATA_VALIDADE
+  , lt.DATA_PETICAO
+  , lt.PLACA
+  , lt.RENAVAM
+  , lt.MODELO
+  , lt.ID_TIPO_PROCESSO
+  , lt.TP_ITP_NOME
+  , lt.NUMERO
+  , lt.NUM_PROCESSO
+  , lt.DOCUMENTACAO_ENTREGUE
+  , lt.OBSERVACAO
+  , lt.NUMERO_LICENCA,lt.ativo,lt.STATUS,vdp.codigo_departamento,LT.SITUACAO_ALVARA
+  , LT.STATUS AS STATUS_LICENCA
+    FROM feesc.vi_licenca_venc_sem_ato lt
+    inner join feesc.vs_departamento_processo vdp on vdp.id_processo= LT.id_processo
+ORDER BY lt.ID_LICENCA_TRANSPORTE DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_LICENCA_TRANSPORTE" label="Num" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="EXERCICIO" label="Exercício" type="Int32" allowNulls="false" />
+    <field name="NUMERO" label="Num.Proc" type="Int32" />
+    <field name="CPF_CNPJ" label="CPF/CNPJ" type="String" allowNulls="false" />
+    <field name="NOME" label="Nome" type="String" allowNulls="false" />
+    <field name="SITUACAO_ALVARA" label="Situação Pessoa" type="String" readOnly="true" />
+    <field name="VPS_IP_CMC" label="CMC" type="String" readOnly="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU"/>
+    </field>
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+      <items style="Lookup" dataController="PROCESSO"/>
+    </field>
+    <field name="NOME_PROPRIETARIO" label="Nome proprietário" type="String" allowNulls="false" />
+    <field name="DATA_EMISSAO" label="Data Emissão" type="DateTime" allowNulls="true" />
+    <field name="DATA_VALIDADE" label="Data Validade" type="DateTime" allowNulls="true" />
+    <field name="DATA_PETICAO" label="Data petição" type="DateTime" allowNulls="false" dataFormatString="{0:dd/MM/yyyy HH:mm}" />
+    <field name="PLACA" label="Placa" type="String" allowNulls="false" />
+    <field name="MODELO" label="Modelo" type="String" allowNulls="false" />
+    <field name="RENAVAM" label="Renavam" type="String" allowNulls="false" />
+    <field name="CODIGO_DEPARTAMENTO" label="Código Departamento" type="String" allowNulls="false" />
+    <field name="TP_ITP_NOME" label="Tipo Processo" type="String" readOnly="true" />
+    <field name="ID_TIPO_PROCESSO" label="Tipo Processo" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="TIPO_PROCESSO" />
+    </field>
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="NUMERO_LICENCA" label="Licença" type="Int32" allowNulls="true" />
+    <field name="DOCUMENTACAO_ENTREGUE" label="Documentação entregue" type="Boolean" allowNulls="false" />
+    <field name="NUM_PROCESSO" label="Processo" type="String" allowNulls="false" />
+    <field name="ATIVO" label="Ativo" type="String" allowNulls="false">
+      <items style="DropDownList">
+        <item value="N" text="Não" />
+        <item value="S" text="Sim" />
+      </items>
+    </field>
+    <field name="STATUS" label="Status " type="Int32" allowNulls="false" >
+      <items style="DropDownList"  >
+        <item value="1" text="Aguardando pagamento" />
+        <item value="2" text="Pagamento realizado" />
+        <item value="3" text="Em Fiscalização" />
+        <item value="21" text="Fiscalizado (Palm)" />
+        <item value="22" text="Aguardar complementação (Palm)" />
+        <item value="29" text="Enviado para o Servidor (Palm)" />
+        <item value="31" text="Fiscalizado" />
+        <item value="32" text="Aguardando complementação" />
+        <item value="99" text="Fiscalização Encerrada" />
+      </items>
+    </field>
+    <field name="STATUS_LICENCA" label="Status da Fiscalização" type="Int32">
+      <items style="DropDownList">
+        <item text="Não Informado" value="0" />
+        <item text="Pendente" value="1" />
+        <item text="Deferido" value="2"/>
+        <item text="Indeferido" value="3"/>
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Licença transportes">
+      <headerText><![CDATA[Essa é a lista de registros de Licença transportes]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+        <dataField fieldName="NUMERO_LICENCA"/>
+        <dataField fieldName="CPF_CNPJ" />
+        <dataField fieldName="VPS_IP_CMC" hidden="false"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+        <dataField fieldName="NUM_PROCESSO" />
+        <dataField fieldName="PLACA" />
+        <dataField fieldName="RENAVAM"/>
+        <dataField fieldName="NOME_PROPRIETARIO"/>
+        <dataField fieldName="DATA_PETICAO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="STATUS" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" hidden="true" />
+        <dataField fieldName="STATUS_LICENCA" />
+      </dataFields>
+    </view>
+    <view id="grid1" type="Grid" commandId="LicencaVencida" label="Lista de Licença transportes Vencidas">
+      <headerText><![CDATA[Essa é a lista de registros de Licença transportes]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+        <dataField fieldName="NUMERO_LICENCA"/>
+        <dataField fieldName="CPF_CNPJ" />
+        <dataField fieldName="VPS_IP_CMC" hidden="false"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+        <dataField fieldName="NUM_PROCESSO" />
+        <dataField fieldName="PLACA" />
+        <dataField fieldName="RENAVAM"/>
+        <dataField fieldName="NOME_PROPRIETARIO"/>
+        <dataField fieldName="DATA_PETICAO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="STATUS" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" hidden="true" />
+        <dataField fieldName="STATUS_LICENCA" />
+      </dataFields>
+    </view>
+    <view id="grid4" type="Grid" commandId="LicencaSemAto" label="Lista de Licença transportes Vencidas Sem Atos">
+      <headerText><![CDATA[Essa é a lista de registros de Licença transportes]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+        <dataField fieldName="NUMERO_LICENCA"/>
+        <dataField fieldName="CPF_CNPJ" />
+        <dataField fieldName="VPS_IP_CMC" hidden="false"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+        <dataField fieldName="NUM_PROCESSO" />
+        <dataField fieldName="PLACA" />
+        <dataField fieldName="RENAVAM"/>
+        <dataField fieldName="NOME_PROPRIETARIO"/>
+        <dataField fieldName="DATA_PETICAO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="STATUS" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" hidden="true" />
+        <dataField fieldName="STATUS_LICENCA" />
+      </dataFields>
+    </view>
+    <view id="grid2" type="Grid" commandId="LicencaPaga" label="Lista de Licença transportes Lanc. Pagos/Cancelados">
+      <headerText><![CDATA[Essa é a lista de registros de Licença transportes]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+        <dataField fieldName="NUMERO_LICENCA"/>
+        <dataField fieldName="CPF_CNPJ" />
+        <dataField fieldName="VPS_IP_CMC" hidden="false"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+        <dataField fieldName="NUM_PROCESSO" />
+        <dataField fieldName="PLACA" />
+        <dataField fieldName="RENAVAM"/>
+        <dataField fieldName="NOME_PROPRIETARIO"/>
+        <dataField fieldName="DATA_PETICAO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="STATUS" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" hidden="true" />
+        <dataField fieldName="STATUS_LICENCA" />
+      </dataFields>
+    </view>
+    <view id="grid3" type="Grid" commandId="LicencaAberta" label="Lista de Licença transportes Lanc. Abertos">
+      <headerText><![CDATA[Essa é a lista de registros de Licença transportes]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+        <dataField fieldName="NUMERO_LICENCA"/>
+        <dataField fieldName="CPF_CNPJ" />
+        <dataField fieldName="VPS_IP_CMC" hidden="false"/>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+        <dataField fieldName="NUM_PROCESSO" />
+        <dataField fieldName="PLACA" />
+        <dataField fieldName="RENAVAM"/>
+        <dataField fieldName="NOME_PROPRIETARIO"/>
+        <dataField fieldName="DATA_PETICAO"/>
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="STATUS" />
+        <dataField fieldName="CODIGO_DEPARTAMENTO" hidden="true" />
+        <dataField fieldName="STATUS_LICENCA" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Licença transportes">
+      <headerText><![CDATA[Esse é o cadastro de Licença transportes]]></headerText>
+      <categories>
+        <category headerText="Licença transportes">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="NUMERO_LICENCA" readOnly="true"/>
+            <dataField fieldName="CPF_CNPJ" readOnly="true" />
+            <dataField fieldName="VPS_IP_CMC"/>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" readOnly="true" />
+            <dataField fieldName="SITUACAO_ALVARA" readOnly="true" />
+            <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+            <dataField fieldName="NUM_PROCESSO" readOnly="true" />
+            <dataField fieldName="PLACA" />
+            <dataField fieldName="RENAVAM"/>
+            <dataField fieldName="NOME_PROPRIETARIO"/>
+            <dataField fieldName="DATA_PETICAO" readOnly="true"/>
+            <dataField fieldName="DATA_EMISSAO" />
+            <dataField fieldName="DATA_VALIDADE" />
+            <dataField fieldName="DOCUMENTACAO_ENTREGUE" hidden="true"/>
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="ATIVO" />
+            <dataField fieldName="STATUS_LICENCA" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="grid" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="VISA - ADMINISTRADOR,VISA - Administrativo,DESENVOLVEDOR - VISA" />
+      <action commandName="Custom" headerText="Capa do Processo" confirmation="Emitir Capa do Processo?" commandArgument="CapaProcesso"/>
+      <action commandName="Custom" headerText="Encaminha para Fiscal" confirmation="Encaminha Processo para Fiscal?" commandArgument="Encaminhar"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

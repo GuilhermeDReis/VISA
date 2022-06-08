@@ -1,0 +1,104 @@
+<dataController name="ALVARA_SANITARIO_ATO" conflictDetection="overwriteChanges" label="Atos do Alvará Sanitário"
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+				handler="Visa.ALVARA_SANITARIO_ATO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSALSA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ ASA.ID
+, ASA.ID_ALVARA_SANITARIO
+, AS_IAS.ID_PROCESSO 
+, ASA.ID_ATO
+, ASA.STATUS
+, A_IA.CODIGO CODIGO_ATO
+, A_IA.DESCRICAO ATO_DESCRICAO
+, P.NUMERO
+, ASA.QTDE
+from VS_ALVARA_SANITARIO_ATO ASA
+
+left join VS_ALVARA_SANITARIO AS_IAS on AS_IAS.ID = ASA.ID_ALVARA_SANITARIO
+left join VS_ATO A_IA on A_IA.ID = ASA.ID_ATO
+LEFT JOIN SIATUBLU.PROCESSO P ON P.ID_PROCESSO = AS_IAS.ID_PROCESSO 
+
+order by ASA.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ALVARA_SANITARIO" label="Alvará Sanitário" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ALVARA_SANITARIO"/>
+    </field>
+    <field name="CODIGO_ATO" label="Código Ato" type="String" />
+    <field name="ATO_DESCRICAO" label="Ato" type="String" readOnly="true" />
+    <field name="STATUS" label="Status" type="Int32" allowNulls="false">
+      <items style="DropDownList" >
+        <item text="Ativo" value="1"/>
+        <item text="Ativo - Adicionado pelo Fiscal" value="2"/>
+        <item text="Inativo - Removido pelo Fiscal" value="3"/>
+      </items>
+    </field>
+    <field name="ID_ATO" label="Ato" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ATO" dataValueField="ID" />
+    </field>
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+      <items style="Lookup" dataController="PROCESSO"/>
+    </field>
+    <field name="NUMERO" label="Processo" type="Int32" allowNulls="true" />
+    <field name="QTDE" label="Qtde." type="Int32" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Atos do Alvará Sanitário">
+      <headerText><![CDATA[Essa é a lista de registros de Atos do Alvará Sanitário]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ALVARA_SANITARIO" />
+        <dataField fieldName="CODIGO_ATO" readOnly="true" />
+        <dataField fieldName="ID_ATO" aliasFieldName="ATO_DESCRICAO" readOnly="true" />
+        <dataField fieldName="STATUS"/>
+        <dataField fieldName="QTDE"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Atos do Alvará Sanitário">
+      <headerText><![CDATA[Esse é o cadastro de Atos do Alvará Sanitário]]></headerText>
+      <categories>
+        <category headerText="Atos do Alvará Sanitário">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATO" aliasFieldName="ATO_DESCRICAO" />
+            <dataField fieldName="ID_ALVARA_SANITARIO" />
+            <dataField fieldName="STATUS"/>
+            <dataField fieldName="QTDE"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Custom" headerText="Gera Lançamento" confirmation="Gerar Lançamento?" commandArgument="GeraLancamento" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Edit" headerText="Editar" commandArgument="grid" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Update" whenLastCommandName="Edit" headerText="Salvar" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Cancel" whenLastCommandName="Edit" headerText="Cancelar" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+  </actions>
+</dataController>

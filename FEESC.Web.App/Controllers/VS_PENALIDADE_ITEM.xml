@@ -1,0 +1,50 @@
+<dataController name="VS_PENALIDADE_ITEM" conflictDetection="overwriteChanges" label="Vs Penalidade Item" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_PENALIDADE_ITEM.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ vspeit.ID
+, vspeit.ID_PENALIDADE_TIPO
+, vspeit.VALOR
+, vspeit.ID_AUTO_PENALIDADE
+, vspeti.DESCRICAO
+, 
+
+from VS_PENALIDADE_ITEM vspeit inner join vs_penalidade_tipo vspeti 
+    on ( vspeti.id = vspeit.ID_PENALIDADE_TIPO )
+order by vspeti.DESCRICAO
+
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PENALIDADE_TIPO" label="" type="Int32" allowNulls="false" />
+    <field name="VALOR" label="" type="Int32" allowNulls="true" />
+    <field name="ID_PENALIDADE_NIVEL" label="" type="Int32" allowNulls="false" />
+    <field name="ID_AUTO_PENALIDADE" label="" type="Int32" allowNulls="false" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Penalidade Item">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Penalidade Item]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_AUTO_PENALIDADE" hidden="true" />
+        <dataField fieldName="DESCRICAO" />
+      </dataFields>
+    </view>    
+  </views>
+  <actions>    
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" />      
+    </actionGroup>    
+  </actions>
+</dataController>

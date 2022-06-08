@@ -1,0 +1,79 @@
+<dataController name="SW_FISC_SETOR_BAIRRO"
+                conflictDetection="overwriteChanges" 
+                label="Sw Fisc Setor Bairro" 
+                actionHandlerType="FEESC.Web.App.SW_FISC_SETOR_BAIRRO, FEESC.Web.App" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SW_FISC_SETOR_BAIRRO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ WIEA.ID
+, WIEA.ID_BAIRRO
+, WIEA.ID_SETOR
+, B.DESCRICAO BAIRRO
+, S.DESCRICAO SETOR
+from SW_FISC_SETOR_BAIRRO WIEA
+     LEFT JOIN SIATUBLU.BAIRRO B ON B.ID_BAIRRO = WIEA.ID_BAIRRO 
+     LEFT JOIN SW_FISC_SETOR S ON S.ID = WIEA.ID_SETOR
+order by WIEA.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_BAIRRO" label="Id. Bairro" type="Int32" allowNulls="false">
+      <items dataController="BAIRRO" style="DropDownList"></items>
+    </field>    
+    <field name="BAIRRO" label="Bairro" type="String" allowNulls="false" />
+    <field name="SETOR" label="Setor" type="String" allowNulls="false" />
+    <field name="ID_SETOR" label="Id.Setor" type="Int32" allowNulls="false" >
+      <items dataController="SW_FISC_SETOR" style="Lookup"></items>
+    </field>    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sw Fisc Setor Bairro">
+      <headerText><![CDATA[Bairros do Setor]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_BAIRRO" aliasFieldName="BAIRRO" />
+        <dataField fieldName="ID_SETOR" aliasFieldName="SETOR" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sw Fisc Setor Bairro">
+      <headerText><![CDATA[Vincula bairro ao setor.]]></headerText>
+      <categories>
+        <category headerText="Sw Fisc Setor Bairro">
+          <description><![CDATA[Vincula bairro ao setor]]></description>
+          <dataFields>
+            <dataField fieldName="ID_BAIRRO" aliasFieldName="BAIRRO" />
+            <dataField fieldName="ID_SETOR" aliasFieldName="SETOR" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

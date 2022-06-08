@@ -1,0 +1,73 @@
+<dataController name="AUTO_PENALIDADE" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_VSAUPE.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ AP.ID
+, AP.ID_PROCESSO
+, AP.DATA_EMISSAO
+, P.NUMERO NUM_PROCESSO
+from VS_AUTO_PENALIDADE AP
+LEFT JOIN SIATUBLU.PROCESSO P ON P.ID_PROCESSO = AP.ID_PROCESSO
+
+order by AP.ID
+
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="NUM_PROCESSO" label="Processo" type="Int32" allowNulls="false" />
+		<field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+			<items style="Lookup" dataController="PROCESSO" dataTextField="NUM_PROCESSO"/>
+		</field>
+		<field name="DATA_EMISSAO" label="Data Emissão " type="DateTime" allowNulls="true" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Auto de Penalidade">
+			<headerText><![CDATA[Essa é a lista de registros de Auto de Penalidade]]></headerText>
+			<dataFields>
+				<dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+				<dataField fieldName="DATA_EMISSAO" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Auto de Penalidade">
+			<headerText><![CDATA[Esse é o cadastro de Auto de Penalidade]]></headerText>
+			<categories>
+				<category headerText="">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+						<dataField fieldName="DATA_EMISSAO" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

@@ -1,0 +1,72 @@
+<dataController name="VS_LOTE_RECEITUARIO" conflictDetection="overwriteChanges" label="Vs Lote Receituario" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSLORE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ SOE.ID
+, SOE.DESCRICAO
+, SOE.DATA_INICIO
+, SOE.DATA_FIM
+, SOE.ATIVO
+from VS_LOTE_RECEITUARIO SOE
+
+order by SOE.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="true" />
+    <field name="DATA_INICIO" label="Inicial" type="DateTime" allowNulls="true" />
+    <field name="DATA_FIM" label="Final" type="DateTime" allowNulls="true" />
+    <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de lotes do receituario">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Lote Receituario]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="DATA_INICIO" />
+        <dataField fieldName="DATA_FIM" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Lote Receituario">
+      <headerText><![CDATA[Esse é o cadastro de Vs Lote Receituario]]></headerText>
+      <categories>
+        <category headerText="Vs Lote Receituario">
+          <description><![CDATA[Informe os dados para Vs Lote Receituario]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="DATA_INICIO" columns="10" />
+            <dataField fieldName="DATA_FIM" columns="10" />            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

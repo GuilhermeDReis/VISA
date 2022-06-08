@@ -1,0 +1,72 @@
+<dataController name="VS_SALDO_DEVOLUCAO_TAXA" conflictDetection="overwriteChanges" label="Vs Saldo Devolucao Taxa" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.LOG_FEESC, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_SALDO_DEVOLUCAO_TAXA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SAEA.ID
+, SAEA.ID_PESSOA
+, SAEA.SALDO
+, p.nome
+from VS_SALDO_DEVOLUCAO_TAXA SAEA
+
+inner join siatublu.pessoa p
+  on p.id_pessoa = saea.id_pessoa
+
+order by SAEA.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false" />
+    <field name="nome" label="Requerente" type="String" />
+    <field name="SALDO" label="Saldo (R$)" type="Int32" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Saldos de Devolução de Taxa">
+      <headerText><![CDATA[Saldos de Devolução de Taxa]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="nome" />
+        <dataField fieldName="SALDO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Saldos de Devolução de Taxa">
+      <headerText><![CDATA[Saldos de Devolução de Taxa]]></headerText>
+      <categories>
+        <category headerText="Vs Saldo Devolucao Taxa">
+          <description><![CDATA[Saldos de Devolução de Taxa]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="nome" />
+            <dataField fieldName="SALDO" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

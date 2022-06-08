@@ -1,0 +1,74 @@
+<dataController name="RESPONSAVEL_TECNICO_BAIXA" conflictDetection="overwriteChanges" label="Responsavel Tecnico Baixa" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.RESPONSAVEL_TECNICO_BAIXA, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRETB.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT
+eea.ID, 
+eea.id_alvara ID_ALVARA_SANITARIO,
+eea.id_responsavel_tecnico, 
+PESSOA.NOME, 
+alv.numero_alvara
+  FROM VS_responsavel_tecnico_baixa eea 
+  inner join VS_alvara_sanitario alv on alv.id = eea.id_alvara
+  INNER JOIN VS_RESPONSAVEL_TECNICO tecnico on EEA.ID_RESPONSAVEL_TECNICO = tecnico.ID 
+  INNER JOIN siatublu.PESSOA PESSOA  ON PESSOA.ID_PESSOA = TECNICO.ID_PESSOA
+order by EEA.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Nr° certidão" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ALVARA_SANITARIO" label="Alvará Sanitário" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ALVARA_SANITARIO" />
+    </field>
+    <field name="NUMERO_ALVARA" label="Num. Alvara" type="String" allowNulls="true" />
+    <field name="NOME" label="Nome" type="String" allowNulls="true" />
+    <field name="ID_RESPONSAVEL_TECNICO" label="Nome" type="String" allowNulls="true">
+      <items style="Lookup" dataController="RESPONSAVEL_TECNICO"/>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Responsavel Tecnico Baixa">
+      <headerText><![CDATA[Essa é a lista de registros de Responsavel Tecnico Baixa]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_RESPONSAVEL_TECNICO" aliasFieldName="NOME"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Responsavel Tecnico Baixa">
+      <headerText><![CDATA[Esse é o cadastro de Responsavel Tecnico Baixa]]></headerText>
+      <categories>
+        <category headerText="Responsavel Tecnico Baixa">
+          <description><![CDATA[Informe os dados para Responsavel Tecnico Baixa]]></description>
+          <dataFields>
+            <dataField fieldName="ID_RESPONSAVEL_TECNICO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Custom" headerText="Emitir certidão de baixa" commandArgument="CertidaoBaixaResponsavel"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,92 @@
+<dataController name="VS_SOLICIT_CADASTRO_MEDICO_DOC" conflictDetection="overwriteChanges" label="Vs Solicit Cadastro Medico Doc" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.VS_SOLICIT_CADASTRO_MEDICO_DOC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_SOLICIT_CADASTRO_MEDICO_DOC.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SOAEO.ID
+, SOAEO.ID_DOCUMENTO
+, SOAEO.ID_ARQUIVO
+, SOAEO.ID_SOLICITACAO
+, DOC.DESCRICAO AS DESCRICAO_DOCUMENTO
+, A.ARQUIVO AS ARQUIVO
+, A.DATA_INCLUSAO
+from VS_SOLICIT_CADASTRO_MEDICO_DOC SOAEO
+
+INNER JOIN VS_DOCUMENTO DOC
+  ON DOC.ID = SOAEO.ID_DOCUMENTO
+  
+LEFT JOIN SIATUBLU.ARQUIVO A
+  ON A.ID_ARQUIVO = SOAEO.ID_ARQUIVO
+
+order by SOAEO.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_SOLICITACAO" type="Int32" label="Solicitação" />
+    <field name="ID_DOCUMENTO" label="Documento" type="Int32" allowNulls="false" />
+    <field name="DESCRICAO_DOCUMENTO" label="Documento" type="String" />
+    <field name="ID_ARQUIVO" type="Int32" />
+    <field name="DATA_INCLUSAO" label="Data de Envio" type="DateTime" />
+    <field name="ARQUIVO" type="Int32" onDemand="true"
+        sourceFields="ID_ARQUIVO"
+        onDemandHandler="ArquivosBlobTodos" onDemandStyle="Link"
+        allowQBE="false" allowSorting="false" label="Arquivo"
+     />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Arquivos">
+      <headerText><![CDATA[Arquivos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_SOLICITACAO" />
+        <dataField fieldName="ID_DOCUMENTO" aliasFieldName="DESCRICAO_DOCUMENTO" />
+        <dataField fieldName="DATA_INCLUSAO" />
+        <dataField fieldName="ARQUIVO" />
+        <dataField fieldName="ID_ARQUIVO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Arquivos">
+      <headerText><![CDATA[Arquivos]]></headerText>
+      <categories>
+        <category headerText="Arquivos">
+          <description><![CDATA[Arquivos]]></description>
+          <dataFields>
+            <dataField fieldName="ID_SOLICITACAO" />
+            <dataField fieldName="ID_DOCUMENTO" aliasFieldName="DESCRICAO_DOCUMENTO" />
+            <dataField fieldName="DATA_INCLUSAO" />
+            <dataField fieldName="ARQUIVO" />
+            <dataField fieldName="ID_ARQUIVO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Custom" headerText="Visualizar arquivo" commandArgument="download"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

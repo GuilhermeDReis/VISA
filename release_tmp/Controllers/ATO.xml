@@ -1,0 +1,153 @@
+﻿<dataController name="ATO" conflictDetection="overwriteChanges" label="ATOS Vigilância Sanitária" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSATO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+  A.ID
+, A.ID ID_ATO
+, A.ID_GRUPO_ATO
+, GA_IGA.DESCRICAO GA_IGA_DESCRICAO
+, A.ID_RISCO_EPIDEMIOLOGICO
+, RE_IRE.DESCRICAO RE_IRE_DESCRICAO
+, A.CODIGO
+, A.DESCRICAO
+, AEC_IAEC.CODIGO COD_CNAE
+, A.ID_ATIVIDADE_ECONOMICA_CNAE
+, AEC_IAEC.DESCRICAO AEC_IAEC_DESCRICAO
+, A.REQUER_ANALISE
+, A.REQUER_TECNICO
+, A.ATO_PESSOA_FISICA
+, A.VALOR
+, A.OBSERVACAO
+, A.ATIVO
+, A.ID_QUESTIONARIO
+, Q.DESCRICAO DESCR_QUESTIONARIO
+, A.ATO_TRANSPORTE
+, (A.VALOR * RetornaUfirExercicio) VALOR_REAL
+, A.VALIDADE_ALVARA_INICIAL
+, A.REQUER_QTDADE
+, A.EXCLUSIVO
+from VS_ATO A
+left join VS_GRUPO_ATO GA_IGA on GA_IGA.ID = A.ID_GRUPO_ATO
+left join VS_RISCO_EPIDEMIOLOGICO RE_IRE on RE_IRE.ID = A.ID_RISCO_EPIDEMIOLOGICO
+left join VS_QUESTIONARIO Q on Q.ID = A.ID_QUESTIONARIO
+left join siatublu.ATIVIDADE_ECONOMICA_CNAE AEC_IAEC on AEC_IAEC.ID_ATIVIDADE_ECONOMICA_CNAE = A.ID_ATIVIDADE_ECONOMICA_CNAE
+order by A.CODIGO
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ATO" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="GA_IGA_DESCRICAO" label="Grupo Ato" type="String" readOnly="true" />
+    <field name="ID_GRUPO_ATO" label="Grupo Ato" type="Int32" allowNulls="false">
+      <items style="DropDownList" dataController="GRUPO_ATO" newDataView="form" />
+    </field>
+    <field name="RE_IRE_DESCRICAO" label="Risco Epidemiológico" type="String" readOnly="true" />
+    <field name="ID_RISCO_EPIDEMIOLOGICO" label="Risco Epidemiológico" type="Int32" allowNulls="false">
+      <items style="DropDownList" dataController="RISCO_EPIDEMIOLOGICO" newDataView="form" />
+    </field>
+    <field name="CODIGO" label="Código" type="String" allowNulls="false" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="COD_CNAE" label="Código CNAE" type="String" allowNulls="false" />
+    <field name="AEC_IAEC_DESCRICAO" label="Atividade Econômica CNAE" type="String" readOnly="true" />
+    <field name="ID_ATIVIDADE_ECONOMICA_CNAE" label="Atividade Econômica CNAE" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ATIVIDADE_ECONOMICA_CNAE" />
+    </field>
+    <field name="REQUER_ANALISE" label="Requer análise de projetos" type="Boolean" allowNulls="false" />
+    <field name="REQUER_TECNICO" label="Requer técnico" type="Boolean" allowNulls="false" />
+    <field name="REQUER_QTDADE" label="Requer quantidade" type="Boolean" allowNulls="false" default="0" />
+    <field name="ATO_PESSOA_FISICA" label="Ato pessoa física" type="Boolean" allowNulls="false" />
+    <field name="VALOR" label="Valor UFIR" type="Currency" allowNulls="false" dataFormatString="{0:D5}" />
+    <field name="VALOR_REAL" label="Valor R$" type="Currency" allowNulls="false" dataFormatString="C" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="ATIVO" label="Ativo" type="Boolean" allowNulls="false" />
+    <field name="EXCLUSIVO" label="Exclusivo" type="Boolean" allowNulls="false" />
+    <field name="ATO_TRANSPORTE" label="Ato de Transporte" type="Boolean" allowNulls="false" />
+    <field name="DESCR_QUESTIONARIO" label="Questionário" type="String" readOnly="true" />
+    <field name="ID_QUESTIONARIO" label="Questionário" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="QUESTIONARIO" />
+    </field>
+    <field name="VALIDADE_ALVARA_INICIAL" label="Validade Alvará Inicial" type="DateTime" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de ATOS Vigilância Sanitária">
+      <headerText><![CDATA[Essa é a lista de registros de ATOS Vigilância Sanitária]]></headerText>
+      <dataFields>        
+        <dataField fieldName="ID_GRUPO_ATO" aliasFieldName="GA_IGA_DESCRICAO" />
+        <dataField fieldName="ID_RISCO_EPIDEMIOLOGICO" aliasFieldName="RE_IRE_DESCRICAO" hidden="true" />
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="COD_CNAE" />
+        <dataField fieldName="ID_ATIVIDADE_ECONOMICA_CNAE" aliasFieldName="AEC_IAEC_DESCRICAO" />
+        <dataField fieldName="REQUER_ANALISE" />
+        <dataField fieldName="REQUER_TECNICO" />
+        <dataField fieldName="REQUER_QTDADE" />
+        <dataField fieldName="ATO_PESSOA_FISICA" />
+        <dataField fieldName="ATO_TRANSPORTE" />
+        <dataField fieldName="ATIVO" />
+        <dataField fieldName="EXCLUSIVO" />
+        <dataField fieldName="VALOR" />
+        <dataField fieldName="VALOR_REAL" />
+        <dataField fieldName="OBSERVACAO" hidden="true" />
+        <dataField fieldName="ID_QUESTIONARIO" aliasFieldName="DESCR_QUESTIONARIO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de ATOS Vigilância Sanitária">
+      <headerText><![CDATA[Esse é o cadastro de ATOS Vigilância Sanitária]]></headerText>
+      <categories>
+        <category headerText="ATOS Vigilância Sanitária">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>           
+            <dataField fieldName="ID_GRUPO_ATO" aliasFieldName="GA_IGA_DESCRICAO" />
+            <dataField fieldName="ID_RISCO_EPIDEMIOLOGICO" aliasFieldName="RE_IRE_DESCRICAO" />
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="ID_ATIVIDADE_ECONOMICA_CNAE" aliasFieldName="AEC_IAEC_DESCRICAO" />
+            <dataField fieldName="REQUER_ANALISE" />
+            <dataField fieldName="REQUER_TECNICO" />
+            <dataField fieldName="REQUER_QTDADE" />
+            <dataField fieldName="ATO_PESSOA_FISICA" />
+            <dataField fieldName="ATO_TRANSPORTE" />
+            <dataField fieldName="ATIVO" />
+            <dataField fieldName="EXCLUSIVO" />
+            <dataField fieldName="VALOR" />
+            <dataField fieldName="OBSERVACAO" />
+            <dataField fieldName="ID_QUESTIONARIO" aliasFieldName="DESCR_QUESTIONARIO" />
+            <dataField fieldName="VALIDADE_ALVARA_INICIAL"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form"/>
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Pdf" description="Exportar para pdf"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

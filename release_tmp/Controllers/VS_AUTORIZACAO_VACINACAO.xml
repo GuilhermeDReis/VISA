@@ -1,0 +1,115 @@
+<dataController name="VS_AUTORIZACAO_VACINACAO" conflictDetection="overwriteChanges" label="Vs Autorização Vacinação" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.VS_AUTORIZACAO_VACINACAO, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_AUTORIZACAO_VACINACAO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SUA.ID
+, SUA.ID_PESSOA
+, SUA.ID_PROCESSO
+, SUA.ENDERECO
+, SUA.RELACAO_FUNCIONARIOS
+, SUA.DATA_VACINACAO
+, SUA.DATA_EMISSAO
+, SUA.ID_USUARIO_AUTORIZACAO
+, SUA.REQUERENTE_OUTRA_CIDADE
+, SUA.RELACAO_RESPONSAVEIS_ALVARA
+, p.nome
+, (proc.numero || '/' || proc.exercicio) as NUMERO_PROCESSO
+, usu.nome as usuario
+from VS_AUTORIZACAO_VACINACAO SUA
+
+inner join siatublu.pessoa p
+  on p.id_pessoa = sua.id_pessoa
+  
+inner join siatublu.processo proc
+  on proc.id_processo = sua.id_processo
+  
+inner join sis_usuario usu
+  on usu.id = sua.id_usuario_autorizacao
+
+order by SUA.ID desc
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Requerente" type="Int32" allowNulls="false" />
+    <field name="NOME" label="Requerente" type="String" />
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="false" />
+    <field name="NUMERO_PROCESSO" label="Processo ERP" type="String" />
+    <field name="ENDERECO" label="Local da Vacinação" type="String" allowNulls="false" />
+    <field name="RELACAO_FUNCIONARIOS" label="Relacao Funcionários" type="String" allowNulls="true" />
+    <field name="DATA_VACINACAO" label="Data da Vacinação" type="DateTime" allowNulls="true" />
+    <field name="DATA_EMISSAO" label="Data de Emissão" type="DateTime" allowNulls="true" />
+    <field name="ID_USUARIO_AUTORIZACAO" label="Usuario Autorização" type="Int32" allowNulls="false" />
+    <field name="USUARIO" label="Usuário" type="String" />
+    <field name="RELACAO_RESPONSAVEIS_ALVARA" label="Relação de responsáveis técnicos do alvará sanitário" type="String" />
+    <field name="REQUERENTE_OUTRA_CIDADE" label="Requerente é de outra cidade" type="String">
+      <items style="DropDownList">
+        <item text="Sim" value="1" />
+        <item text="Não" value="0" />
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Autorização Vacinação">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Autorização Vacinação]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="REQUERENTE_OUTRA_CIDADE" />
+        <dataField fieldName="ID_PROCESSO" aliasFieldName="NUMERO_PROCESSO" />
+        <dataField fieldName="ENDERECO" />
+        <dataField fieldName="RELACAO_FUNCIONARIOS" hidden="true" />
+        <dataField fieldName="DATA_VACINACAO" dataFormatString="dd/MM/yyyy" hidden="true" />
+        <dataField fieldName="DATA_EMISSAO" dataFormatString="dd/MM/yyyy" />
+        <dataField fieldName="ID_USUARIO_AUTORIZACAO" aliasFieldName="USUARIO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Autorização Vacinação">
+      <headerText><![CDATA[Esse é o cadastro de Vs Autorização Vacinação]]></headerText>
+      <categories>
+        <category headerText="Vs Autorização Vacinação">
+          <description><![CDATA[Informe os dados para Vs Autorização Vacinação]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" readOnly="true" />
+            <dataField fieldName="REQUERENTE_OUTRA_CIDADE" />
+            <dataField fieldName="ID_PROCESSO" aliasFieldName="NUMERO_PROCESSO" readOnly="true" />
+            <dataField fieldName="ENDERECO" />
+            <dataField fieldName="RELACAO_FUNCIONARIOS" rows="10" />
+            <dataField fieldName="RELACAO_RESPONSAVEIS_ALVARA" rows="10" />
+            <dataField fieldName="DATA_VACINACAO" dataFormatString="dd/MM/yyyy" hidden="true" />
+            <dataField fieldName="DATA_EMISSAO" dataFormatString="dd/MM/yyyy" />
+            <dataField fieldName="ID_USUARIO_AUTORIZACAO" aliasFieldName="USUARIO" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+      <action commandName="Custom" headerText="Imprimir autorização" commandArgument="imprimir" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

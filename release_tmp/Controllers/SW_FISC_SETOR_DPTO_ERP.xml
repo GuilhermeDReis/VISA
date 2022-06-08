@@ -1,0 +1,77 @@
+<dataController name="SW_FISC_SETOR_DPTO_ERP" conflictDetection="overwriteChanges" label="Sw Fisc Setor Dpto Erp" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SW_FISC_SETOR_DPTO_ERP.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ WIEPR.ID
+, WIEPR.ID_SETOR
+, WIEPR.COD_DEPTO_ERP
+, D.NOME_DEPARTAMENTO
+, F.DESCRICAO SETOR
+from SW_FISC_SETOR_DPTO_ERP WIEPR
+  INNER JOIN erp.pro$_departamento D ON D.CODIGO_DEPARTAMENTO = WIEPR.COD_DEPTO_ERP
+  INNER JOIN SW_FISC_SETOR F ON F.ID = WIEPR.ID_SETOR  
+
+order by WIEPR.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_SETOR" label="Setor" type="Int32" allowNulls="false" >
+      <items dataController="SW_FISC_SETOR" style="Lookup"></items>
+    </field>
+    <field name="COD_DEPTO_ERP" label="Cod Depto Erp" type="Int32" allowNulls="false" >
+      <items dataController="SW_DEPARTAMENTO_ERP" style="Lookup"></items>
+    </field>
+    <field name="NOME_DEPARTAMENTO" label="Departamento" type="String" allowNulls="false" />
+    <field name="SETOR" label="Setor" type="String" allowNulls="false"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Sw Fisc Setor Dpto Erp">
+      <headerText><![CDATA[Essa é a lista de registros de Sw Fisc Setor Dpto Erp]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_SETOR" aliasFieldName="SETOR" />
+        <dataField fieldName="COD_DEPTO_ERP" aliasFieldName="NOME_DEPARTAMENTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Sw Fisc Setor Dpto Erp">
+      <headerText><![CDATA[Esse é o cadastro de Sw Fisc Setor Dpto Erp]]></headerText>
+      <categories>
+        <category headerText="Sw Fisc Setor Dpto Erp">
+          <description><![CDATA[Informe os dados para Sw Fisc Setor Dpto Erp]]></description>
+          <dataFields>
+            <dataField fieldName="ID_SETOR" />
+            <dataField fieldName="COD_DEPTO_ERP" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

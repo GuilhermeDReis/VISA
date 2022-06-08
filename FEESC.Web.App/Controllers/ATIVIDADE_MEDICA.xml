@@ -1,0 +1,86 @@
+<dataController name="ATIVIDADE_MEDICA" 
+                conflictDetection="overwriteChanges" 
+                label="Atividade Medica" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSATME.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ TE.ID
+, TE.DESCRICAO
+, TE.OBSERVACAO
+, TE.ATIVIDADE_PJ
+, TE.ATIVO
+from VS_ATIVIDADE_MEDICA TE
+
+order by TE.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String" allowNulls="false" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="ATIVIDADE_PJ" label="Atividade pessoa jurídica" type="Int32" allowNulls="false">
+      <items style="RadioButtonList">
+        <item value="0" text="Não" />
+        <item value="1" text="Sim" />
+      </items>
+    </field>
+    <field name="ATIVO" label="Ativo" type="Int32" allowNulls="false">
+      <items style="RadioButtonList"  dataValueField="1"> 
+        <item value="0" text="Não"/>
+        <item value="1" text="Sim"/>
+      </items>
+    </field>    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Atividade Medica">
+      <headerText><![CDATA[Essa é a lista de registros de Atividade Medica]]></headerText>
+      <dataFields>
+        <dataField fieldName="DESCRICAO" />
+        <dataField fieldName="OBSERVACAO" />
+        <dataField fieldName="ATIVIDADE_PJ" hidden="true" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Atividade Medica">
+      <headerText><![CDATA[Esse é o cadastro de Atividade Medica]]></headerText>
+      <categories>
+        <category headerText="Atividade Medica">
+          <description><![CDATA[Informe os dados para Atividade Medica]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="ATIVIDADE_PJ" hidden="true"/>
+            <dataField fieldName="ATIVO"  hidden="true"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,73 @@
+<dataController name="VS_DOC_ATO_ORIENTACAO" conflictDetection="overwriteChanges" label="Vs Doc Ato Orientação" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_DOC_ATO_ORIENTACAO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ SOTR.ID
+, SOTR.ID_ATO
+, SOTR.ID_DOCUMENTO
+, V.DESCRICAO
+from VS_DOC_ATO_ORIENTACAO SOTR
+INNER JOIN VS_DOCUMENTO V ON V.ID = SOTR.ID_DOCUMENTO
+
+order by SOTR.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ATO" label="Ato" type="Int32" allowNulls="false" />
+    <field name="ID_DOCUMENTO" label="Documento" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="DOCUMENTO" dataTextField="DESCRICAO"/>
+    </field>
+    <field name="DESCRICAO" label="Documento" type="String"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Doc Ato Orientação">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Doc Ato Orientação]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ATO" />
+        <dataField fieldName="ID_DOCUMENTO" />
+        <dataField fieldName="DESCRICAO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Doc Ato Orientação">
+      <headerText><![CDATA[Esse é o cadastro de Vs Doc Ato Orientação]]></headerText>
+      <categories>
+        <category headerText="Vs Doc Ato Orientação">
+          <description><![CDATA[Informe os dados para Vs Doc Ato Orientação]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATO" />
+            <dataField fieldName="ID_DOCUMENTO" />
+            
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

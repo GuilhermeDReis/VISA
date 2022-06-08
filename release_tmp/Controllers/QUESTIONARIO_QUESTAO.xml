@@ -1,0 +1,70 @@
+<dataController name="QUESTIONARIO_QUESTAO" conflictDetection="overwriteChanges" label="Questionario Questão" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSQUQU.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ UU.ID
+, UU.ID_QUESTIONARIO
+, UU.ID_QUESTAO
+, U_IQ.TEXTO U_IQ_TEXTO
+from VS_QUESTIONARIO_QUESTAO UU
+
+left join VS_QUESTAO U_IQ on U_IQ.ID = UU.ID_QUESTAO
+order by UU.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_QUESTIONARIO" label="Questionário" type="Double" allowNulls="false" />
+    <field name="U_IQ_TEXTO" label="Questão" type="String" readOnly="true" />
+    <field name="ID_QUESTAO" label="Questão" type="Double" allowNulls="false">
+      <items style="Lookup" dataController="QUESTAO" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Questionario Questão">
+      <headerText><![CDATA[Essa é a lista de registros de Questionario Questão]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_QUESTIONARIO" />
+        <dataField fieldName="ID_QUESTAO" aliasFieldName="U_IQ_TEXTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Questionario Questão">
+      <headerText><![CDATA[Esse é o cadastro de Questionario Questão]]></headerText>
+      <categories>
+        <category headerText="Questionario Questão">
+          <description><![CDATA[Informe os dados para Questionario Questão]]></description>
+          <dataFields>
+            <dataField fieldName="ID_QUESTIONARIO" />
+            <dataField fieldName="ID_QUESTAO" aliasFieldName="U_IQ_TEXTO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

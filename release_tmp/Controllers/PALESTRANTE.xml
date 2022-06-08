@@ -1,0 +1,69 @@
+<dataController name="PALESTRANTE" conflictDetection="overwriteChanges" label="PALESTRANTE" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPALE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ P.ID
+, P.ID_PESSOA_PF_SIATU
+, U.NOME 
+,U.LOGIN
+from VS_PALESTRANTE P
+inner join SIATUBLU.USUARIO U on U.ID_USUARIO = P.ID_PESSOA_PF_SIATU
+order by U.NOME
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="LOGIN" label="Pessoa" type="String" readOnly="true"  />
+    <field name="ID_PESSOA_PF_SIATU" label="Login" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="USUARIO" dataValueField="ID_USUARIO" />
+    </field>
+    <field name="NOME" label="Nome" type="String" readOnly="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de PALESTRANTE">
+      <headerText><![CDATA[Essa é a lista de registros de PALESTRANTE]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA_PF_SIATU" aliasFieldName="LOGIN" hidden="true"/>
+        <dataField fieldName="NOME" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de PALESTRANTE">
+      <headerText><![CDATA[Esse é o cadastro de PALESTRANTE]]></headerText>
+      <categories>
+        <category headerText="PALESTRANTE">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA_PF_SIATU" aliasFieldName="LOGIN"  />
+            <dataField fieldName="NOME" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />     
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

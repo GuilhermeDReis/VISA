@@ -1,0 +1,121 @@
+<dataController name="FISCALIZACAO" conflictDetection="overwriteChanges" label="" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="FEESC.Web.App.FISCALIZACAO, FEESC.Web.App"
+                actionHandlerType="FEESC.Web.App.FISCALIZACAO, FEESC.Web.App">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_VSFISZ.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+SELECT 
+ F.ID
+, F.ID_PROCESSO
+, f.DATA_ABERTURA
+, f.NUM_PROCESSO
+, f.NOME_ASSUNTO
+, F.ID_PESSOA
+, F.ID_IMOVEL_UNIDADE
+, F.ID_ALVARA_SANITARIO
+, F.ID_LICENCA_TRANSPORTE
+, F.STATUS
+, f.NOME
+, f.unidade_avaliacao
+, F.IND_RETORNO,f.ID_FISCAL
+FROM feesc.vi_fiscalizacao f
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID" label="Id" type="Int32" isPrimaryKey="true" />
+    <field name="ID_FISCAL" label="ID_FISCAL" type="Int32"/>
+		<field name="DATA_ABERTURA" label="Data Abertura Processo" type="DateTime" readOnly="true"/>
+		<field name="NOME_ASSUNTO" label="Assunto" type="String" readOnly="true"/>
+		<field name="STATUS" label="Status " type="Int32" allowNulls="false" >
+			<items style="DropDownList"  >
+				<item value="1" text="Aguardando pagamento" />
+				<item value="2" text="Pagamento realizado" />
+				<item value="3" text="Em Fiscalização" /> 
+				<item value="21" text="Fiscalizado (Palm)" />
+				<item value="22" text="Aguardar complementação (Palm)" />
+				<item value="29" text="Enviado para o Servidor (Palm)" />
+				<item value="31" text="Fiscalizado" />
+				<item value="32" text="Aguardando complementação" />
+				<item value="99" text="Fiscalização Encerrada" />
+			</items>
+		</field>
+		<field name="NUM_PROCESSO" label="Processo" type="String" allowNulls="false" readOnly="true"/>
+		<field name="NOME" label="Nome" type="String" allowNulls="false" readOnly="true"/>
+		<field name="unidade_avaliacao" label="Unidade de Avaliação" type="String" />
+		<field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+			<items style="Lookup" dataController="PROCESSO" dataTextField="NUM_PROCESSO"/>
+		</field>
+		<field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="true" >
+			<items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU" dataTextField="NOME"/>
+		</field>
+		<field name="ID_IMOVEL_UNIDADE" label="Unidade avaliação" type="Int32" >
+			<items style="Lookup"  dataController="VI_IMOVEL_UNIDADE"/>
+		</field>
+		<field name="ID_ALVARA_SANITARIO" label="Alvará Sanitário" type="Int32" allowNulls="true">
+			<items style="Lookup" dataController="ALVARA_SANITARIO" dataTextField="EXERCICIO" dataValueField="ID"/>
+		</field>
+		<field name="ID_LICENCA_TRANSPORTE" label="Licença de Transporte" type="Int32" allowNulls="true">
+			<items style="Lookup" dataController="LICENCA_TRANSPORTE" dataTextField="ID" dataValueField="ID"/>
+		</field>		
+		<field name="IND_RETORNO" label="Retorno agendado" type="Boolean" allowNulls="false" />		
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Fiscalização">
+			<headerText><![CDATA[Essa é a lista de registros de Fiscalização]]></headerText>
+			<dataFields>
+				<dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+        <dataField fieldName="ID_FISCAL" hidden="true"/>
+        <dataField fieldName="DATA_ABERTURA" />
+				<dataField fieldName="NOME_ASSUNTO" />
+				<dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+				<dataField fieldName="ID_ALVARA_SANITARIO" />
+				<dataField fieldName="ID_LICENCA_TRANSPORTE" />
+				<dataField fieldName="STATUS" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Fiscalização">
+			<headerText><![CDATA[Esse é o cadastro de Fiscalização]]></headerText>
+			<categories>
+				<category headerText="">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="ID" hidden="true"/>
+            <dataField fieldName="ID_FISCAL" hidden="true"/>
+						<dataField fieldName="ID_PROCESSO" aliasFieldName="NUM_PROCESSO" />
+						<dataField fieldName="DATA_ABERTURA" columns="10"/>
+						<dataField fieldName="NOME_ASSUNTO" />
+						<dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+						<dataField fieldName="ID_ALVARA_SANITARIO" />
+						<dataField fieldName="ID_IMOVEL_UNIDADE" aliasFieldName="unidade_avaliacao"/>
+						<dataField fieldName="ID_LICENCA_TRANSPORTE" />
+						<dataField fieldName="STATUS" />
+						<dataField fieldName="IND_RETORNO" />						
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('{ID_PROCESSO}', 'Detalhes do Processo', '~/Pages/DetalhesFiscalizacao.aspx?id={ID_PROCESSO}')" headerText="Detalhes do Processo"/>
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+    </actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

@@ -1,0 +1,85 @@
+<dataController name="VI_PESSOA_PF_PJ_SIATU" conflictDetection="overwriteChanges" label="Todas as pessoas do SIATU" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>    
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ VPPPS.ID_PESSOA
+, VPPPS.CPF_CNPJ
+, VPPPS.CPF_CNPJ_PESQUISA
+, VPPPS.NOME
+, VPPPS.CMC
+, VPPPS.ENDERECO_FISICO
+, VPPPS.ENDERECO_CORRESPONDENCIA
+, VPPPS.ATIVIDADE
+, VPPPS.SITUACAO_ALVARA
+, VPPPS.TIPO
+, VPPPS.TELEFONE
+from VI_PESSOA_PF_PJ_SIATU VPPPS
+
+order by VPPPS.CPF_CNPJ
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PESSOA" label="ID Pessoa" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="CPF_CNPJ" label="CPF/CNPJ" type="String" allowNulls="false" />
+    <field name="CPF_CNPJ_PESQUISA" label="CPF/CNPJ" type="String" allowNulls="false" />    
+    <field name="NOME" label="Nome" type="String" allowNulls="false" />
+    <field name="CMC" label="CMC" type="String" allowNulls="true" />
+    <field name="ENDERECO_FISICO" label="Endereço físico" type="String" allowNulls="true" />
+    <field name="ENDERECO_CORRESPONDENCIA" label="Endereço de Correspondência" type="String" allowNulls="true" />
+    <field name="ATIVIDADE" label="Atividade CNAE" type="String" allowNulls="true" />
+    <field name="SITUACAO_ALVARA" label="Alvará Localização" type="String" allowNulls="true" />
+    <field name="TIPO" label="TIPO" type="String" allowNulls="true" />
+    <field name="TELEFONE" label="Fone" type="String"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Todas as pessoas do SIATU">
+      <headerText><![CDATA[Essa é a lista de registros de Pessoas Físicas e Jurídicas do SIATU]]></headerText>
+      <dataFields>
+        <dataField fieldName="NOME" />
+        <dataField fieldName="CPF_CNPJ" />       
+        <dataField fieldName="CMC" />
+        <dataField fieldName="ENDERECO_FISICO" />
+        <dataField fieldName="ENDERECO_CORRESPONDENCIA" />
+        <dataField fieldName="ATIVIDADE" />
+        <dataField fieldName="SITUACAO_ALVARA" />
+        <dataField fieldName="TIPO" hidden="true"/>
+        <dataField fieldName="TELEFONE"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Todas as pessoas do SIATU">
+      <headerText><![CDATA[Esse é o cadastro de Todas as pessoas do SIATU DDDD]]></headerText>
+      <categories>
+        <category headerText="Todas as pessoas do SIATU">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro.]]></description>
+          <dataFields>
+            <dataField fieldName="CPF_CNPJ" />
+            <dataField fieldName="NOME" />
+            <dataField fieldName="CMC" />
+            <dataField fieldName="ENDERECO_FISICO" />
+            <dataField fieldName="ENDERECO_CORRESPONDENCIA" />
+            <dataField fieldName="ATIVIDADE" />
+            <dataField fieldName="SITUACAO_ALVARA" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">    
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_cad_pess','Cadastro de pessoa física ','Pages/CadastroPessoa.aspx')" headerText="Cadastrar nova pessoa física"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />      
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />      
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

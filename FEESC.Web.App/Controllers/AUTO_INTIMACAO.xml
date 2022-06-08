@@ -1,0 +1,79 @@
+<dataController name="AUTO_INTIMACAO" conflictDetection="overwriteChanges" label="Auto Intimação" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.AUTO_INTIMACAO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSAUIT.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ UN.ID
+, UN.NUMERO_INTIMACAO
+, UN.ID_FISCALIZACAO_OCORRENCIA
+, UN.DATA_INTIMACAO
+, UN.DATA_RETORNO
+, UN.OBSERVACAO
+from VS_AUTO_INTIMACAO UN
+order by UN.OBSERVACAO
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NUMERO_INTIMACAO" label="Numero Intimação" type="Int32" allowNulls="false" />
+    <field name="ID_FISCALIZACAO_OCORRENCIA" label="Ocorrência de Fiscalização" type="Double" allowNulls="false" />
+    <field name="DATA_INTIMACAO" label="Data Intimação" type="DateTime" allowNulls="false" />
+    <field name="DATA_RETORNO" label="Data Retorno" type="DateTime" allowNulls="true" />
+    <field name="OBSERVACAO" label="Enquadramento Legal" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Auto Intimação">
+      <headerText><![CDATA[Essa é a lista de registros de Auto Intimação]]></headerText>
+      <dataFields>
+        <dataField fieldName="NUMERO_INTIMACAO" />
+        <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" />
+        <dataField fieldName="DATA_INTIMACAO" />
+        <dataField fieldName="DATA_RETORNO" />
+        <dataField fieldName="OBSERVACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Auto Intimação">
+      <headerText><![CDATA[Esse é o cadastro de Auto Intimação]]></headerText>
+      <categories>
+        <category headerText="Auto Intimação">
+          <description><![CDATA[Informe os dados para Auto Intimação]]></description>
+          <dataFields>
+            <dataField fieldName="NUMERO_INTIMACAO" columns="10" />
+            <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" />
+            <dataField fieldName="DATA_INTIMACAO" columns="10" />
+            <dataField fieldName="DATA_RETORNO" columns="10" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('{ID}', 'Auto de Intimação', '~/Pages/Relatorio/Fiscalizacao/AutoIntimacao.aspx?ID={ID}')" headerText="Imprimir"/>
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

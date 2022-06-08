@@ -1,0 +1,82 @@
+<dataController name="FISCALIZACAO_RESPOSTA" conflictDetection="overwriteChanges" label="Fiscalizacao Resposta" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSFIRE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ IE.ID
+, IE.ID_FISCALIZACAO_OCORRENCIA
+, IE.ID_QUESTAO
+, IE.RESPOSTA_INT
+, IE.RESPOSTA_STRING
+, IE.RESPOSTA_DECIMAL
+, IE.RESPOSTA_DATE
+from VS_FISCALIZACAO_RESPOSTA IE
+
+order by IE.RESPOSTA_STRING
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_FISCALIZACAO_OCORRENCIA" label="Ocorrência de Fiscalização" type="Double" allowNulls="false" />
+    <field name="ID_QUESTAO" label="Questão" type="Double" allowNulls="false" />
+    <field name="RESPOSTA_INT" label="Resposta Valor Inteiro" type="Int32" allowNulls="true" />
+    <field name="RESPOSTA_STRING" label="Resposta Texto" type="String" allowNulls="true" />
+    <field name="RESPOSTA_DECIMAL" label="Resposta Valor Decimal" type="Double" allowNulls="true" />
+    <field name="RESPOSTA_DATE" label="Data" type="DateTime" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Fiscalizacao Resposta">
+      <headerText><![CDATA[Essa é a lista de registros de Fiscalizacao Resposta]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" />
+        <dataField fieldName="ID_QUESTAO" />
+        <dataField fieldName="RESPOSTA_INT" />
+        <dataField fieldName="RESPOSTA_STRING" />
+        <dataField fieldName="RESPOSTA_DECIMAL" />
+        <dataField fieldName="RESPOSTA_DATE" dataFormatString="{0:d}" />        
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Fiscalizacao Resposta">
+      <headerText><![CDATA[Esse é o cadastro de Fiscalizacao Resposta]]></headerText>
+      <categories>
+        <category headerText="Fiscalizacao Resposta">
+          <description><![CDATA[Informe os dados para Fiscalizacao Resposta]]></description>
+          <dataFields>
+            <dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" />
+            <dataField fieldName="ID_QUESTAO" />
+            <dataField fieldName="RESPOSTA_INT" columns="10" />
+            <dataField fieldName="RESPOSTA_STRING" />
+            <dataField fieldName="RESPOSTA_DECIMAL" columns="10" />
+            <dataField fieldName="RESPOSTA_DATE" dataFormatString="{0:d}" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

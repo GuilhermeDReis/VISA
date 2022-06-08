@@ -1,0 +1,100 @@
+<dataController name="RECEITA_LIBERACAO_TIPO" conflictDetection="overwriteChanges" label="Receita Liberacao Tipo" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRLIT.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select EII.ID,
+       vi.NOME,
+       EI_IRL.DATA_HORA_LIBERACAO,
+       EI_IRT.DESCRICAO EI_IRT_DESCRICAO,
+       EII.NUM_INICIO,
+       EII.NUM_FINAL,
+       EI_IRL.OBSERVACAO EI_IRL_OBSERVACAO,
+       EII.ID_RECEITA_TIPO,
+       EII.ID_RECEITA_LIBERACAO,      
+       EI_IRL.ID_MEDICO_DENTISTA,
+       SU_IU.NOME USUARIO_SISTEMA       
+
+  FROM VS_RECEITA_LIBERACAO_TIPO EII
+
+ INNER join VS_RECEITA_LIBERACAO EI_IRL on EI_IRL.ID =
+                                        EII.ID_RECEITA_LIBERACAO
+ INNER join VS_RECEITA_TIPO EI_IRT on EI_IRT.ID = EII.ID_RECEITA_TIPO
+ INNER join VS_MEDICO_DENTISTA MD_IMD on MD_IMD.ID = EI_IRL.ID_MEDICO_DENTISTA
+ INNER JOIN VI_PESSOA_PF_PJ_SIATU VI ON VI.ID_PESSOA = MD_IMD.ID_PESSOA
+ INNER join SIS_USUARIO SU_IU on SU_IU.ID = EI_IRL.ID_USUARIO
+ order by EI_IRL.DATA_HORA_LIBERACAO DESC
+
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME" label="Médico" type="String" readOnly="true" />
+    <field name="DATA_HORA_LIBERACAO" label="Data Liberação" type="DateTime" allowNulls="true" />
+    <field name="EI_IRT_DESCRICAO" label="Receita Tipo" type="String" readOnly="true" />
+    <field name="NUM_INICIO" label="Num Inicio" type="Int32" allowNulls="true" />
+    <field name="NUM_FINAL" label="Num Final" type="Int32" allowNulls="true" />
+    <field name="EI_IRL_OBSERVACAO" label="Obsaervação" type="String" readOnly="true" />
+    <field name="USUARIO_SISTEMA" label="Usuário" type="String" readOnly="true" />
+    <field name="ID_RECEITA_TIPO" label="Receita Tipo" type="Double" allowNulls="true">          
+      <items style="Lookup" dataController="RECEITA_TIPO" newDataView="form" />
+    </field>    
+    <field name="ID_RECEITA_LIBERACAO" label="Liberação" type="Double" allowNulls="true">
+      <items style="Lookup" dataController="RECEITA_LIBERACAO" newDataView="form" />
+    </field>
+    <field name="ID_MEDICO_DENTISTA" label="Médico/Dentista" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="MEDICO_DENTISTA" />
+    </field>    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Receita Liberacao Tipo">
+      <headerText><![CDATA[Essa é a lista de registros de Receita Liberacao Tipo]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_RECEITA_LIBERACAO" />
+        <dataField fieldName="ID_RECEITA_TIPO" aliasFieldName="EI_IRT_DESCRICAO" />
+        <dataField fieldName="NOME"/>
+        <dataField fieldName="DATA_HORA_LIBERACAO"/>
+        <dataField fieldName="NUM_INICIO" />
+        <dataField fieldName="NUM_FINAL" />
+        <dataField fieldName="USUARIO_SISTEMA"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Receita Liberacao Tipo">
+      <headerText><![CDATA[Esse é o cadastro de Receita Liberacao Tipo]]></headerText>
+      <categories>
+        <category headerText="Receita Liberacao Tipo">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_RECEITA_LIBERACAO" />
+            <dataField fieldName="ID_RECEITA_TIPO" aliasFieldName="EI_IRT_DESCRICAO" />
+            <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="NOME"/>
+            <dataField fieldName="DATA_HORA_LIBERACAO" readOnly="true"/>
+            <dataField fieldName="NUM_INICIO" />
+            <dataField fieldName="NUM_FINAL" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>    
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />      
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

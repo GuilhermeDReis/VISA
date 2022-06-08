@@ -1,0 +1,88 @@
+<dataController name="PENALIDADE_ITEM" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSPEIT.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ PI.ID
+, PI.ID_PENALIDADE_TIPO
+, PT_IPT.DESCRICAO PT_IPT_DESCRICAO
+, PI.VALOR
+, PI.ID_PENALIDADE_NIVEL
+, PN_IPN.DESCRICAO PN_IPN_DESCRICAO
+, PI.ID_AUTO_PENALIDADE
+, AP_IAP.ID AP_IAP_ID
+from VS_PENALIDADE_ITEM PI
+
+left join VS_PENALIDADE_TIPO PT_IPT on PT_IPT.ID = PI.ID_PENALIDADE_TIPO
+left join VS_PENALIDADE_NIVEL PN_IPN on PN_IPN.ID = PI.ID_PENALIDADE_NIVEL
+left join VS_AUTO_PENALIDADE AP_IAP on AP_IAP.ID = PI.ID_AUTO_PENALIDADE
+order by PI.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="PT_IPT_DESCRICAO" label="Penalidade Tipo " type="String" readOnly="true" />
+    <field name="ID_PENALIDADE_TIPO" label="Penalidade Tipo " type="Double" allowNulls="false">
+      <items style="Lookup" dataController="PENALIDADE_TIPO" newDataView="form" />
+    </field>
+    <field name="VALOR" label="Valor " type="Double" allowNulls="true" />
+    <field name="PN_IPN_DESCRICAO" label="Penalidade Nível " type="String" readOnly="true" />
+    <field name="ID_PENALIDADE_NIVEL" label="Penalidade Nível " type="Double" allowNulls="false">
+      <items style="Lookup" dataController="PENALIDADE_NIVEL" newDataView="form" />
+    </field>
+    <field name="AP_IAP_ID" label="Auto Penalidade " type="String" readOnly="true" />
+    <field name="ID_AUTO_PENALIDADE" label="Auto Penalidade " type="Double" allowNulls="false">
+      <items style="Lookup" dataController="AUTO_PENALIDADE" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Penalidade Item">
+      <headerText><![CDATA[Essa é a lista de registros de Penalidade Item]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PENALIDADE_TIPO" aliasFieldName="PT_IPT_DESCRICAO" />
+        <dataField fieldName="VALOR" />
+        <dataField fieldName="ID_PENALIDADE_NIVEL" aliasFieldName="PN_IPN_DESCRICAO" />
+        <dataField fieldName="ID_AUTO_PENALIDADE" aliasFieldName="AP_IAP_ID" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Penalidade Item">
+      <headerText><![CDATA[Esse é o cadastro de Penalidade Item]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PENALIDADE_TIPO" aliasFieldName="PT_IPT_DESCRICAO" />
+            <dataField fieldName="VALOR" />
+            <dataField fieldName="ID_PENALIDADE_NIVEL" aliasFieldName="PN_IPN_DESCRICAO" />
+            <dataField fieldName="ID_AUTO_PENALIDADE" aliasFieldName="AP_IAP_ID" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,11 @@
+﻿<hibernate-mapping assembly="FEESC.Model" namespace="FEESC.Model.CDL.Visa" xmlns="urn:nhibernate-mapping-2.2">
+<class name="ArmazenaBoletoVisaCDL" table="FEESC.ARMAZENA_BOLETO_VISA" lazy="false">
+  <id name="Id" column="ID" type="System.Int32">
+    <generator class="native">
+      <param name="sequence">SQ_ARMAZENA_BOLETO_VISA</param>
+    </generator>
+  </id>
+  <property name="IdLancamento" column="ID_LANCAMENTO"/>
+  <property name="Boleto" column="BOLETO" type="AnsiString" />
+</class>
+</hibernate-mapping>

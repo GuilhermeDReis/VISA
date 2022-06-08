@@ -1,0 +1,273 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="PivotGridStringId.RowHeadersCustomization">
+    <value>Arraste e Solte os campos da linha aqui</value>
+  </data>
+  <data name="PivotGridStringId.ColumnHeadersCustomization">
+    <value>Arraste e Solte os campos da colunas aqui</value>
+  </data>
+  <data name="PivotGridStringId.FilterHeadersCustomization">
+    <value>Arraste e Solte os campos de filtro aqui</value>
+  </data>
+  <data name="PivotGridStringId.DataHeadersCustomization">
+    <value>Arraste e Solte os campos de dados aqui</value>
+  </data>
+  <data name="PivotGridStringId.RowArea">
+    <value>Area de Linha</value>
+  </data>
+  <data name="PivotGridStringId.ColumnArea">
+    <value>Area de Coluna</value>
+  </data>
+  <data name="PivotGridStringId.FilterArea">
+    <value>Area de Filtros</value>
+  </data>
+  <data name="PivotGridStringId.DataArea">
+    <value>Area de Dados</value>
+  </data>
+  <data name="PivotGridStringId.FilterShowAll">
+    <value>(Mostrar Todos)</value>
+  </data>
+  <data name="PivotGridStringId.FilterOk">
+    <value>OK</value>
+  </data>
+  <data name="PivotGridStringId.FilterCancel">
+    <value>Cancelar</value>
+  </data>
+  <data name="PivotGridStringId.FilterShowBlanks">
+    <value>(Mostrar Nulos)</value>
+  </data>
+  <data name="PivotGridStringId.CustomizationFormCaption">
+    <value>Lista de Campos</value>
+  </data>
+  <data name="PivotGridStringId.CustomizationFormText">
+    <value>Arraste e Solte os campos para o PivotGrid</value>
+  </data>
+  <data name="PivotGridStringId.CustomizationFormAddTo">
+    <value>Adicionar para</value>
+  </data>
+  <data name="PivotGridStringId.Total">
+    <value>Total</value>
+  </data>
+  <data name="PivotGridStringId.GrandTotal">
+    <value>Total Geral</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormat">
+    <value>{0} Total</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatCount">
+    <value>{0} Contagem</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatSum">
+    <value>{0} Soma</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatMin">
+    <value>{0} Mínimo</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatMax">
+    <value>{0} Máximo</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatAverage">
+    <value>{0} Média</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatStdDev">
+    <value>{0} StdDev</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatStdDevp">
+    <value>{0} StdDevp</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatVar">
+    <value>{0} Var</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatVarp">
+    <value>{0} Varp</value>
+  </data>
+  <data name="PivotGridStringId.TotalFormatCustom">
+    <value>{0} Personalizado</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesigner">
+    <value>Imprimir Designer</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerPageOptions">
+    <value>Opções</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerPageBehavior">
+    <value>Comportamento</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerCategoryDefault">
+    <value>Padrão</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerCategoryLines">
+    <value>Linhas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerCategoryHeaders">
+    <value>Cabeçalho</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerCategoryFieldValues">
+    <value>Valor dos Campos</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerHorizontalLines">
+    <value>Linhas Horizontais</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerVerticalLines">
+    <value>Linhas Verticais</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerFilterHeaders">
+    <value>Cabeçalhos dos Filtros</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerDataHeaders">
+    <value>Cabeçalhos dos Dados</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerColumnHeaders">
+    <value>Cabeçalhos das Colunas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerRowHeaders">
+    <value>Cabeçalhos das Linhas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerHeadersOnEveryPage">
+    <value>Cabeçalhos em todas as páginas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerUnusedFilterFields">
+    <value>Filtros não Usados</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerMergeColumnFieldValues">
+    <value>Mesclar Colunas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerMergeRowFieldValues">
+    <value>Mesclar Linhas</value>
+  </data>
+  <data name="PivotGridStringId.PrintDesignerUsePrintAppearance">
+    <value>Usar Aparência de Impressão</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuRefreshData">
+    <value>Atualizar dados</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuHideField">
+    <value>Ocultar</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuShowFieldList">
+    <value>Mostrar Lista de Campos</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuHideFieldList">
+    <value>Ocultar Lista de Campos</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuFieldOrder">
+    <value>Ordenar</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuMovetoBeginning">
+    <value>Mover para o Início</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuMovetoLeft">
+    <value>Mover para a Esquerda</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuMovetoRight">
+    <value>Mover para a Direita</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuMovetoEnd">
+    <value>Mover para o Final</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuCollapse">
+    <value>Contrair</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuExpand">
+    <value>Expandir</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuCollapseAll">
+    <value>Contrair Todos</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuExpandAll">
+    <value>Expandir Todos</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuShowPrefilter">
+    <value>Mostrar Pré-filtro</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuHidePrefilter">
+    <value>Ocultar Pré-filtro</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuSortFieldByColumn">
+    <value>Classificar "{0}" por esta Coluna</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuSortFieldByRow">
+    <value>Classificar "{0}" por esta Linha</value>
+  </data>
+  <data name="PivotGridStringId.PopupMenuRemoveAllSortByColumn">
+    <value>Remover todas classificações</value>
+  </data>
+  <data name="PivotGridStringId.DataFieldCaption">
+    <value>Dados</value>
+  </data>
+  <data name="PivotGridStringId.TopValueOthersRow">
+    <value>Outros</value>
+  </data>
+  <data name="PivotGridStringId.CellError">
+    <value>Erros</value>
+  </data>
+  <data name="PivotGridStringId.CannotCopyMultipleSelections">
+    <value>Este comando não pode ser usado em seleções multiplas.</value>
+  </data>
+  <data name="PivotGridStringId.PrefilterFormCaption">
+    <value>PivotGrid Pré-filtro</value>
+  </data>
+  <data name="PivotGridStringId.EditPrefilter">
+    <value>Editar Pré-filtro</value>
+  </data>
+  <data name="PivotGridStringId.OLAPMeasuresCaption">
+    <value>Medição</value>
+  </data>
+  <data name="PivotGridStringId.OLAPDrillDownFilterException">
+    <value>O comando de mostrar detalhes não pode ser executado quando vários itens são selecionados em um campo de filtro. Selecione um único item para cada campo na área de filtro do relatório antes de executá-lo.</value>
+  </data>
+  <data name="PivotGridStringId.TrendGoingUp">
+    <value>Para Cima</value>
+  </data>
+  <data name="PivotGridStringId.TrendGoingDown">
+    <value>Para Baixo</value>
+  </data>
+  <data name="PivotGridStringId.TrendNoChange">
+    <value>Sem Alteração</value>
+  </data>
+  <data name="PivotGridStringId.StatusBad">
+    <value>Ruim</value>
+  </data>
+  <data name="PivotGridStringId.StatusNeutral">
+    <value>Neutro</value>
+  </data>
+  <data name="PivotGridStringId.StatusGood">
+    <value>Bom</value>
+  </data>
+  <data name="PivotGridStringId.Alt_Expand">
+    <value>[Expandir]</value>
+  </data>
+  <data name="PivotGridStringId.Alt_Collapse">
+    <value>[Contrair]</value>
+  </data>
+  <data name="PivotGridStringId.Alt_SortedAscending">
+    <value>(Ascendente)</value>
+  </data>
+  <data name="PivotGridStringId.Alt_SortedDescending">
+    <value>(Descendente)</value>
+  </data>
+  <data name="PivotGridStringId.Alt_FilterWindowSizeGrip">
+    <value>[Redimensionar]</value>
+  </data>
+  <data name="PivotGridStringId.Alt_FilterButton">
+    <value>[Filtro]</value>
+  </data>
+  <data name="PivotGridStringId.Alt_FilterButtonActive">
+    <value>[Filtrado]</value>
+  </data>
+  <data name="PivotGridStringId.Alt_DragHideField">
+    <value>Ocultar</value>
+  </data>
+</root>

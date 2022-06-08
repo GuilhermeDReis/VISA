@@ -1,0 +1,147 @@
+<dataController name="SIS_ESTRUTURA" conflictDetection="overwriteChanges" label="Estruturas" xmlns="urn:schemas-codeontime-com:data-aquarium"  handler="Visa.LOG_FEESC, Visa">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_SIS_ESTRUTURA.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ SE.ID
+, SE.VER_NO_MENU
+, SE.ID_ESTRUTURA_PAI
+, SE_IEP.TITULO SE_IEP_TITULO
+, SE.TITULO
+, SE.URL
+, SE.CONTROLLER
+, SE.ID_TABELA
+, SE.CTRL_VIEW
+, SE.CTRL_FILTER_FIELDS
+, SE.CTRL_START_CMD_NAME
+, SE.CTRL_START_CMD_ARG
+, SE.CTRL_SELECTION_MODE
+, SE.TIPO
+, SE.AGENDA_CAMPO_FIM
+, SE.AGENDA_CAMPO_INICIO
+, SE.AGENDA_CAMPO_ID
+, SE.AGENDA_CAMPO_TEXTO
+
+from SIS_ESTRUTURA SE
+
+left join SIS_ESTRUTURA SE_IEP on SE_IEP.ID = SE.ID_ESTRUTURA_PAI
+order by se.id_estrutura_pai desc, SE.TITULO
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+    <field name="AGENDA_CAMPO_FIM" label="Campo data fim" type="String" allowNulls="true" />
+    <field name="AGENDA_CAMPO_INICIO" label="Campo data início" type="String" allowNulls="true" />
+    <field name="AGENDA_CAMPO_ID" label="Campo chave primária" type="String" allowNulls="true" />
+    <field name="AGENDA_CAMPO_TEXTO" label="Campo texto para agenda" type="String" allowNulls="true" />
+    <field name="VER_NO_MENU" label="Visualizar no Menu" type="Boolean" allowNulls="false" />
+		<field name="SE_IEP_TITULO" label="Estrutura Pai" type="String" readOnly="true" />
+		<field name="ID_ESTRUTURA_PAI" label="Estrutura Pai" type="Int32" allowNulls="true">
+			<items style="Lookup" dataController="SIS_ESTRUTURA" newDataView="form" />
+		</field>
+		<field name="TITULO" label="Título" type="String" allowNulls="false" />
+		<field name="URL" label="URL" type="String" allowNulls="true" />
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="CTRL_FILTER_FIELDS" label="Campo ligação Pai" type="String" allowNulls="true" />
+		<field name="CTRL_START_CMD_NAME" label="Comando inicial do Controller" type="String" allowNulls="true" />
+		<field name="CTRL_START_CMD_ARG" label="Parâmetro inicial do Controller" type="String" allowNulls="true" />
+		<field name="CTRL_VIEW" label="Visão inicial" type="String" allowNulls="true" />
+		<field name="CTRL_SELECTION_MODE" label="Seleção do grid" type="Int32" allowNulls="true">
+			<items style="RadioButtonList">
+				<item value="0" text="Seleção Única"/>
+				<item value="1" text="Multipla Seleção"/>
+			</items>
+		</field>
+		<field name="CONTROLLER" label="Controller" type="String" allowNulls="true" />
+		<field name="TIPO" label="Tipo" type="Int32" allowNulls="false">
+			<items style="RadioButtonList">
+				<item value="0" text="Pasta" />
+				<item value="1" text="Formulário" />
+				<item value="2" text="Página" />
+        <item value="3" text="Agenda" />
+      </items>
+		</field>
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Estruturas">
+			<headerText><![CDATA[Essa é a lista de registros de Estruturas]]></headerText>
+			<dataFields>
+				<dataField fieldName="TITULO" />
+				<dataField fieldName="ID_ESTRUTURA_PAI" aliasFieldName="SE_IEP_TITULO" />
+				<dataField fieldName="TIPO" />
+				<dataField fieldName="CONTROLLER"/>
+				<dataField fieldName="URL"/>
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Estruturas">
+			<headerText><![CDATA[Esse é o cadastro de Estruturas]]></headerText>
+			<categories>
+				<category headerText="Estruturas">
+					<description><![CDATA[Dados comuns para cadastro da estrutura]]></description>
+					<dataFields>
+						<dataField fieldName="TIPO" columns="4" />
+						<dataField fieldName="ID_ESTRUTURA_PAI" aliasFieldName="SE_IEP_TITULO" />
+						<dataField fieldName="TITULO" />
+						<dataField fieldName="VER_NO_MENU" />
+					</dataFields>
+				</category>
+				<category headerText="Formulário">
+					<description><![CDATA[Quando a estrutura for do tipo formulário]]></description>
+					<dataFields>
+						<dataField fieldName="CONTROLLER"/>
+						<dataField fieldName="CTRL_FILTER_FIELDS" />
+						<dataField fieldName="CTRL_VIEW" />
+						<dataField fieldName="CTRL_START_CMD_NAME" />
+						<dataField fieldName="CTRL_START_CMD_ARG" />
+						<dataField fieldName="CTRL_SELECTION_MODE" columns="3"/>
+					</dataFields>
+				</category>
+				<category headerText="Página">
+					<description><![CDATA[Quando a estrutura for do tipo página]]></description>
+					<dataFields>
+						<dataField fieldName="URL" />
+					</dataFields>
+				</category>
+        <category headerText="Agenda">
+          <description><![CDATA[Quando a estrutura for do tipo página]]></description>
+          <dataFields>
+            <dataField fieldName="AGENDA_CAMPO_ID" />
+            <dataField fieldName="AGENDA_CAMPO_TEXTO" />
+            <dataField fieldName="AGENDA_CAMPO_INICIO" />
+            <dataField fieldName="AGENDA_CAMPO_FIM" />
+          </dataFields>
+        </category>
+      </categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="ActionBar" headerText="Exportar">
+			<action commandName="ExportRss" headerText="RSS" description="Formato XML para agregar conteúdo" />
+			<action commandName="ExportCsv" headerText="Planilha" description="Exporta para um arquivo no formato CVS" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" />
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

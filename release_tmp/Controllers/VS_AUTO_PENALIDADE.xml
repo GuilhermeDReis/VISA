@@ -1,0 +1,117 @@
+<dataController name="VS_AUTO_PENALIDADE" conflictDetection="overwriteChanges" label="Vs Auto Penalidade" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.ControllersCode.VS_AUTO_PENALIDADE,FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_AUTO_PENALIDADE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+
+SELECT
+  vsaupe.ID ID
+, pess.cmc CMC
+, pess.nome NOME
+, vsaupe.descricao DESCr
+, vsaupe.data_emissao EMISSAO
+, siatublu.pk_siatu.to_real(multa.valor,multa.DATA_EMISSAO) VALOR
+, multa.DATA_EMISSAO
+, multa.DATA_ACEITE
+, lasimo.DESCRICAO
+, muni.NIVEL
+, multa.NUMERO_MULTA
+, multa.OBSERVACAO
+, vsauin.NUMERO_INFRACAO
+    FROM vs_auto_penalidade vsaupe LEFT JOIN siatublu.multa multa
+         ON (multa.id_multa = vsaupe.id_multa)
+         INNER JOIN vs_auto_infracao vsauin
+         ON (vsauin.ID = vsaupe.id_auto_infracao)
+         INNER JOIN vs_fiscalizacao_ocorrencia vsfioc
+         ON (vsfioc.ID = vsauin.id_fiscalizacao_ocorrencia)
+         INNER JOIN vs_fiscalizacao vsfisc
+         ON (vsfioc.id_fiscalizacao = vsfisc.ID)
+         INNER JOIN siatublu.vi_pessoa_todas pess
+         ON (pess.id_pessoa = vsfisc.id_pessoa)
+         LEFT JOIN siatublu.multa_nivel muni
+         ON (multa.id_multa_nivel = muni.id_multa_nivel)
+         LEFT JOIN siatublu.lancamento_situacao_motivo lasimo
+         ON (lasimo.id_lancamento_situacao_motivo =
+                                           multa.id_lancamento_situacao_motivo
+            )
+ORDER BY vsaupe.ID DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="CMC" label="CMC" type="Int32" allowNulls="true" />
+    <field name="DESCr" label="Descrição" type="String" allowNulls="true" />
+    <field name="NOME" label="Nome" type="String" allowNulls="true" />
+    <field name="EMISSAO" label="" type="DateTime" allowNulls="true" />
+    <field name="VALOR" label="Valor multa" type="Double" allowNulls="true" />
+    <field name="DATA_EMISSAO" label="Data Emissão" type="DateTime" allowNulls="true" />
+    <field name="DATA_ACEITE" label="Data Aceite" type="DateTime" allowNulls="true" />
+    <field name="DESCRICAO" label="Situação" type="String" allowNulls="true" />
+    <field name="NIVEL" label="Nível" type="Int32" allowNulls="true" />
+    <field name="NUMERO_MULTA" label="Nro. Multa" type="Int32" allowNulls="true" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="NUMERO_INFRACAO" label="Nro. Infração" type="Int32" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Auto Penalidade">
+      <headerText><![CDATA[Essa é a lista de registros de Auto Penalidade]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" />
+        <dataField fieldName="CMC" />
+        <dataField fieldName="DESCr" />
+        <dataField fieldName="NOME" />
+        <dataField fieldName="EMISSAO" />
+        <dataField fieldName="VALOR" />
+
+        <dataField fieldName="NUMERO_INFRACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Dados da penalidade">
+      <headerText><![CDATA[Essa é a lista de registros de Auto Penalidade]]></headerText>
+      <categories>
+        <category headerText="Dados da penalidade">
+          <dataFields>
+            <dataField fieldName="ID" />
+            <dataField fieldName="CMC" />
+            <dataField fieldName="DESCr" />
+            <dataField fieldName="NOME" />
+            <dataField fieldName="EMISSAO" />
+            <dataField fieldName="NUMERO_INFRACAO" />
+          </dataFields>
+        </category>
+
+        <category headerText="Dados da multa">
+          <dataFields>
+            <dataField fieldName="DATA_EMISSAO" />
+            <dataField fieldName="DATA_ACEITE" />
+            <dataField fieldName="DESCRICAO" />
+            <dataField fieldName="NIVEL" />
+            <dataField fieldName="NUMERO_MULTA" />
+            <dataField fieldName="OBSERVACAO" />
+            <dataField fieldName="VALOR" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Custom" commandArgument="ImprimePenalidade" headerText="Emitir Penalidade"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações do Form">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

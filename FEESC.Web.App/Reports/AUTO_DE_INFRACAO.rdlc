@@ -1,0 +1,1185 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Report xmlns="http://schemas.microsoft.com/sqlserver/reporting/2005/01/reportdefinition" xmlns:rd="http://schemas.microsoft.com/SQLServer/reporting/reportdesigner">
+  <DataSources>
+    <DataSource Name="DummyDataSource">
+      <rd:DataSourceID>eb25f803-209f-4f40-ab5b-03c94caf80d9</rd:DataSourceID>
+      <ConnectionProperties>
+        <DataProvider>SQL</DataProvider>
+        <ConnectString />
+      </ConnectionProperties>
+    </DataSource>
+  </DataSources>
+  <InteractiveHeight>29.7cm</InteractiveHeight>
+  <ReportParameters>
+    <ReportParameter Name="UserName">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>Report_Parameter_0</Prompt>
+    </ReportParameter>
+    <ReportParameter Name="RespPro">
+      <DataType>String</DataType>
+      <AllowBlank>true</AllowBlank>
+      <Prompt>Report_Parameter_1</Prompt>
+    </ReportParameter>
+  </ReportParameters>
+  <rd:DrawGrid>true</rd:DrawGrid>
+  <InteractiveWidth>21cm</InteractiveWidth>
+  <rd:GridSpacing>0.25cm</rd:GridSpacing>
+  <rd:SnapToGrid>false</rd:SnapToGrid>
+  <RightMargin>2.5cm</RightMargin>
+  <LeftMargin>2.5cm</LeftMargin>
+  <PageHeader>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Line Name="line1">
+        <Top>2.53968cm</Top>
+        <Width>-15.87302cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>2</ZIndex>
+        <Left>15.87302cm</Left>
+      </Line>
+      <Textbox Name="textbox29">
+        <Top>1.7738cm</Top>
+        <Width>15.4947cm</Width>
+        <Style>
+          <FontSize>16pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.14616cm</Left>
+        <Height>0.7262cm</Height>
+        <Value>AUTO DE INFRAÇÃO</Value>
+      </Textbox>
+      <Textbox Name="textbox28">
+        <Width>15.5119cm</Width>
+        <Style>
+          <FontSize>9pt</FontSize>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Left>0.15675cm</Left>
+        <Height>1.65608cm</Height>
+        <Value>PREFEITURA MUNICIPAL DE BLUMENAU
+SECRETARIA MUNICIPAL DE PROMOÇÃO DA SAÚDE
+DIRETORIA DE VIGILÂNCIA EM SAÚDE
+GERÊNCIA DE VIGILÂNCIA SANITÁRIA, AMBIENTAL E SAÚDE DO TRABALHADOR</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>2.53968cm</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageHeader>
+  <BottomMargin>2.5cm</BottomMargin>
+  <rd:ReportID>e27e71b1-e941-4e4a-bf89-7603ae4c7a9d</rd:ReportID>
+  <PageWidth>21cm</PageWidth>
+  <DataSets>
+    <DataSet Name="AlvaraSanitarioCDL">
+      <Fields>
+        <Field Name="Lancamentos">
+          <DataField>Lancamentos</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.LancamentoCDL]</rd:TypeName>
+        </Field>
+        <Field Name="TipoProcesso">
+          <DataField>TipoProcesso</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Visa.TipoProcessoCDL</rd:TypeName>
+        </Field>
+        <Field Name="ImovelUnidade">
+          <DataField>ImovelUnidade</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Siatu.ViImovelUnidadeCDL</rd:TypeName>
+        </Field>
+        <Field Name="Atos">
+          <DataField>Atos</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Visa.AtoCDL]</rd:TypeName>
+        </Field>
+        <Field Name="Tecnicos">
+          <DataField>Tecnicos</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Visa.ResponsavelTecnicoCDL]</rd:TypeName>
+        </Field>
+        <Field Name="ProjetoAprovado">
+          <DataField>ProjetoAprovado</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+        <Field Name="DataValidade">
+          <DataField>DataValidade</DataField>
+          <rd:TypeName>System.Nullable`1[System.DateTime]</rd:TypeName>
+        </Field>
+        <Field Name="Pessoa">
+          <DataField>Pessoa</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Siatu.ViPessoaTodasCDL</rd:TypeName>
+        </Field>
+        <Field Name="Exercicio">
+          <DataField>Exercicio</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="DataEmissao">
+          <DataField>DataEmissao</DataField>
+          <rd:TypeName>System.Nullable`1[System.DateTime]</rd:TypeName>
+        </Field>
+        <Field Name="DataPeticao">
+          <DataField>DataPeticao</DataField>
+          <rd:TypeName>System.Nullable`1[System.DateTime]</rd:TypeName>
+        </Field>
+        <Field Name="Processo">
+          <DataField>Processo</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Siatu.ProcessoCDL</rd:TypeName>
+        </Field>
+        <Field Name="Obs">
+          <DataField>Obs</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="TecnicosBaixados">
+          <DataField>TecnicosBaixados</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Visa.ResponsavelTecnicoCDL]</rd:TypeName>
+        </Field>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="DocumentacaoEntregue">
+          <DataField>DocumentacaoEntregue</DataField>
+          <rd:TypeName>System.Boolean</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DummyDataSource</DataSourceName>
+        <CommandText />
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:ObjectDataSourceType>FEESC.Model.BLL.Visa.AlvaraSanitarioBLL, FEESC.Model.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:ObjectDataSourceSelectMethod>SelectByProcesso</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.IList`1[FEESC.Model.CDL.Visa.AlvaraSanitarioCDL] SelectByProcesso(FEESC.Model.CDL.Siatu.ProcessoCDL)</rd:ObjectDataSourceSelectMethodSignature>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="ViPessoaTodasCDL">
+      <Fields>
+        <Field Name="Imoveis">
+          <DataField>Imoveis</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.ViImovelCDL]</rd:TypeName>
+        </Field>
+        <Field Name="IdPessoaSituacaoAlvara">
+          <DataField>IdPessoaSituacaoAlvara</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="ChaveErp">
+          <DataField>ChaveErp</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Socios">
+          <DataField>Socios</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.ViPessoaTodasCDL]</rd:TypeName>
+        </Field>
+        <Field Name="Fax">
+          <DataField>Fax</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Crc">
+          <DataField>Crc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="InscricaoEstadual">
+          <DataField>InscricaoEstadual</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="DataInicioAtividades">
+          <DataField>DataInicioAtividades</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="CxPostal">
+          <DataField>CxPostal</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Estado">
+          <DataField>Estado</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Municipio">
+          <DataField>Municipio</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Tipo">
+          <DataField>Tipo</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Logradouro">
+          <DataField>Logradouro</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Numero">
+          <DataField>Numero</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Complemento">
+          <DataField>Complemento</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Bairro">
+          <DataField>Bairro</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Cep">
+          <DataField>Cep</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Email">
+          <DataField>Email</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Telefone">
+          <DataField>Telefone</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Situacao">
+          <DataField>Situacao</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="AtividadesCNAE">
+          <DataField>AtividadesCNAE</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL]</rd:TypeName>
+        </Field>
+        <Field Name="Nome">
+          <DataField>Nome</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CpfCnpj">
+          <DataField>CpfCnpj</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="CpfCnpjFormatado">
+          <DataField>CpfCnpjFormatado</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Cmc">
+          <DataField>Cmc</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="NomeFantasia">
+          <DataField>NomeFantasia</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DummyDataSource</DataSourceName>
+        <CommandText />
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:ObjectDataSourceType>FEESC.Model.BLL.Siatu.PessoaPjContResponsavelBLL, FEESC.Model.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:ObjectDataSourceSelectMethod>SelectResponsaveis</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.ViPessoaTodasCDL] SelectResponsaveis(FEESC.Model.CDL.Siatu.ViPessoaTodasCDL)</rd:ObjectDataSourceSelectMethodSignature>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="AutoInfracaoCDL">
+      <Fields>
+        <Field Name="NumeroInfracao">
+          <DataField>NumeroInfracao</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+        <Field Name="Observacao">
+          <DataField>Observacao</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="FiscalizacaoOcorrencia">
+          <DataField>FiscalizacaoOcorrencia</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Visa.FiscalizacaoOcorrenciaCDL</rd:TypeName>
+        </Field>
+        <Field Name="DataInfracao">
+          <DataField>DataInfracao</DataField>
+          <rd:TypeName>System.DateTime</rd:TypeName>
+        </Field>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DummyDataSource</DataSourceName>
+        <CommandText />
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:ObjectDataSourceType>FEESC.Model.BLL.Visa.AutoInfracaoBLL, FEESC.Model.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:ObjectDataSourceSelectMethod>SelectaAutosInfracaoEmFiscalizacao</rd:ObjectDataSourceSelectMethod>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="AtividadeEconomicaCNAECDL">
+      <Fields>
+        <Field Name="Atos">
+          <DataField>Atos</DataField>
+          <rd:TypeName>System.Collections.Generic.IList`1[FEESC.Model.CDL.Visa.AtoCDL]</rd:TypeName>
+        </Field>
+        <Field Name="Descricao">
+          <DataField>Descricao</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DummyDataSource</DataSourceName>
+        <CommandText />
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:ObjectDataSourceType>FEESC.Model.BLL.Siatu.AtividadeEconomicaBLL, FEESC.Model.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:ObjectDataSourceSelectMethod>GetByCriteria</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>FEESC.Framework.List.IPersistentList`1[FEESC.Model.CDL.Siatu.AtividadeEconomicaCNAECDL] GetByCriteria(System.Collections.Generic.List`1[NHibernate.Expression.ICriterion])</rd:ObjectDataSourceSelectMethodSignature>
+      </rd:DataSetInfo>
+    </DataSet>
+    <DataSet Name="UsuarioCDL">
+      <Fields>
+        <Field Name="Login">
+          <DataField>Login</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Senha">
+          <DataField>Senha</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Nome">
+          <DataField>Nome</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IdFuncionario">
+          <DataField>IdFuncionario</DataField>
+          <rd:TypeName>System.Nullable`1[System.Int32]</rd:TypeName>
+        </Field>
+        <Field Name="UsuarioNivel">
+          <DataField>UsuarioNivel</DataField>
+          <rd:TypeName>FEESC.Model.CDL.Siatu.UsuarioNivelCDL</rd:TypeName>
+        </Field>
+        <Field Name="Email">
+          <DataField>Email</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="IdItbiNivel">
+          <DataField>IdItbiNivel</DataField>
+          <rd:TypeName>System.Nullable`1[System.Int32]</rd:TypeName>
+        </Field>
+        <Field Name="IdItbiPessoa">
+          <DataField>IdItbiPessoa</DataField>
+          <rd:TypeName>System.Nullable`1[System.Int32]</rd:TypeName>
+        </Field>
+        <Field Name="Fone">
+          <DataField>Fone</DataField>
+          <rd:TypeName>System.String</rd:TypeName>
+        </Field>
+        <Field Name="Id">
+          <DataField>Id</DataField>
+          <rd:TypeName>System.Int32</rd:TypeName>
+        </Field>
+      </Fields>
+      <Query>
+        <DataSourceName>DummyDataSource</DataSourceName>
+        <CommandText />
+        <rd:UseGenericDesigner>true</rd:UseGenericDesigner>
+      </Query>
+      <rd:DataSetInfo>
+        <rd:ObjectDataSourceType>FEESC.Model.BLL.Visa.FiscalizacaoFiscalBLL, FEESC.Model.BLL, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null</rd:ObjectDataSourceType>
+        <rd:ObjectDataSourceSelectMethod>SelectFiscaisByOcorrencia</rd:ObjectDataSourceSelectMethod>
+        <rd:ObjectDataSourceSelectMethodSignature>System.Collections.Generic.IList`1[FEESC.Model.CDL.Siatu.UsuarioCDL] SelectFiscaisByOcorrencia(Int32)</rd:ObjectDataSourceSelectMethodSignature>
+      </rd:DataSetInfo>
+    </DataSet>
+  </DataSets>
+  <Code />
+  <Width>15.87434cm</Width>
+  <Body>
+    <ColumnSpacing>1cm</ColumnSpacing>
+    <ReportItems>
+      <Textbox Name="textbox37">
+        <Top>15.53439cm</Top>
+        <Width>6.78704cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>37</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>8.59127cm</Left>
+        <Height>0.49206cm</Height>
+        <Value>ASSINATURA</Value>
+      </Textbox>
+      <Textbox Name="textbox22">
+        <Top>14.47619cm</Top>
+        <Width>6.83995cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>36</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>8.59127cm</Left>
+        <Height>0.49206cm</Height>
+        <Value>ASSINATURA</Value>
+      </Textbox>
+      <Textbox Name="textbox4">
+        <Top>12.83598cm</Top>
+        <Width>6.8135cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>35</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>8.64418cm</Left>
+        <Height>0.49206cm</Height>
+        <Value>ASSINATURA</Value>
+      </Textbox>
+      <Textbox Name="textbox42">
+        <Top>11.04828cm</Top>
+        <Width>14.89418cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>34</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.46825cm</Left>
+        <Height>0.50265cm</Height>
+        <Value>="Recebi a 1° via em  " &amp; Format(First(Fields!DataInfracao.Value, "AutoInfracaoCDL"), "dd/MM/yyyy") &amp; " ÀS " &amp; Format(First(Fields!DataInfracao.Value, "AutoInfracaoCDL"),"HH:mm")</Value>
+      </Textbox>
+      <Table Name="table1">
+        <ZIndex>33</ZIndex>
+        <DataSetName>UsuarioCDL</DataSetName>
+        <Top>17.22222cm</Top>
+        <Width>15.36067cm</Width>
+        <Details>
+          <TableRows>
+            <TableRow>
+              <TableCells>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="textbox41">
+                      <rd:DefaultName>textbox41</rd:DefaultName>
+                      <Style>
+                        <FontFamily>Times New Roman</FontFamily>
+                        <FontSize>8pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                      <CanGrow>true</CanGrow>
+                      <Value>=Fields!Nome.Value</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+              </TableCells>
+              <Height>0.47619cm</Height>
+            </TableRow>
+          </TableRows>
+        </Details>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+        </Style>
+        <Header>
+          <TableRows>
+            <TableRow>
+              <TableCells>
+                <TableCell>
+                  <ReportItems>
+                    <Textbox Name="textbox43">
+                      <rd:DefaultName>textbox43</rd:DefaultName>
+                      <Style>
+                        <FontFamily>Times New Roman</FontFamily>
+                        <FontSize>9pt</FontSize>
+                        <PaddingLeft>2pt</PaddingLeft>
+                        <PaddingRight>2pt</PaddingRight>
+                        <PaddingTop>2pt</PaddingTop>
+                        <PaddingBottom>2pt</PaddingBottom>
+                      </Style>
+                      <ZIndex>1</ZIndex>
+                      <CanGrow>true</CanGrow>
+                      <Value>Fiscais:</Value>
+                    </Textbox>
+                  </ReportItems>
+                </TableCell>
+              </TableCells>
+              <Height>0.47619cm</Height>
+            </TableRow>
+          </TableRows>
+        </Header>
+        <TableColumns>
+          <TableColumn>
+            <Width>15.36067cm</Width>
+          </TableColumn>
+        </TableColumns>
+        <Left>0.26455cm</Left>
+      </Table>
+      <List Name="list4">
+        <ZIndex>32</ZIndex>
+        <Left>0.46165cm</Left>
+        <DataSetName>AutoInfracaoCDL</DataSetName>
+        <ReportItems>
+          <Textbox Name="textbox24">
+            <Style>
+              <FontFamily>Times New Roman</FontFamily>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Height>0.5cm</Height>
+            <Value>=Fields!Observacao.Value</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>8.89682cm</Top>
+        <Width>14.49999cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+        </Style>
+        <Height>0.75cm</Height>
+      </List>
+      <List Name="list2">
+        <ZIndex>31</ZIndex>
+        <Left>0.37831cm</Left>
+        <DataSetName>AlvaraSanitarioCDL</DataSetName>
+        <ReportItems>
+          <Textbox Name="textbox38">
+            <Top>0.02646cm</Top>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>0.15874cm</Left>
+            <Height>0.4762cm</Height>
+            <Value>="ALVARÁ N°  " &amp; Fields!Id.Value &amp;"/"&amp; Fields!Exercicio.Value</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>6.32011cm</Top>
+        <Width>15.46693cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+        </Style>
+        <Height>0.52911cm</Height>
+      </List>
+      <List Name="list1">
+        <ZIndex>30</ZIndex>
+        <Left>0.52381cm</Left>
+        <DataSetName>AtividadeEconomicaCNAECDL</DataSetName>
+        <ReportItems>
+          <Textbox Name="textbox31">
+            <Width>14.38492cm</Width>
+            <Style>
+              <FontSize>8pt</FontSize>
+              <PaddingLeft>2pt</PaddingLeft>
+              <PaddingRight>2pt</PaddingRight>
+              <PaddingTop>2pt</PaddingTop>
+              <PaddingBottom>2pt</PaddingBottom>
+            </Style>
+            <CanGrow>true</CanGrow>
+            <Left>0.58201cm</Left>
+            <Height>0.50265cm</Height>
+            <Value>=Fields!Descricao.Value</Value>
+          </Textbox>
+        </ReportItems>
+        <Top>5.69047cm</Top>
+        <Width>15.20503cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+        </Style>
+        <Height>0.60847cm</Height>
+      </List>
+      <Textbox Name="textbox30">
+        <rd:DefaultName>textbox30</rd:DefaultName>
+        <Top>4.74603cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>29</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.52381cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="RESPONSÁVEL/PROPRIETÁRIO:   " &amp; Parameters!RespPro.Value</Value>
+      </Textbox>
+      <Textbox Name="textbox35">
+        <rd:DefaultName>textbox35</rd:DefaultName>
+        <Top>7.59921cm</Top>
+        <Width>13.17857cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>28</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.53836cm</Left>
+        <Height>0.50264cm</Height>
+        <Value>DISPOSITIVO LEGAL OU REGULAMENTAR INFRINGINDO E/OU QUE AUTORIZE A MEDIDA:</Value>
+      </Textbox>
+      <Textbox Name="textbox23">
+        <Top>8.19709cm</Top>
+        <Width>8.73149cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>27</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.62964cm</Height>
+        <Value>DESCRIÇÃO DAS IRREGULARIDADES:</Value>
+      </Textbox>
+      <Textbox Name="textbox13">
+        <Top>6.96428cm</Top>
+        <Width>6.84524cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>26</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.57937cm</Height>
+        <Value>ENQUADRAMENTO LEGAL:</Value>
+      </Textbox>
+      <Textbox Name="textbox33">
+        <Top>2.82969cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>25</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.5344cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="INSCRIÇÃO ESTADUAL:   " &amp; First(Fields!InscricaoEstadual.Value, "ViPessoaTodasCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox32">
+        <rd:DefaultName>textbox32</rd:DefaultName>
+        <Top>2.35053cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>24</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.53572cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="C.N.P.J./C.P.F. :   " &amp; First(Fields!CpfCnpjFormatado.Value, "ViPessoaTodasCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox25">
+        <Top>4.25cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>23</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.52117cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="ENDEREÇO :   "+First(Fields!Logradouro.Value, "ViPessoaTodasCDL")+" "+First(Fields!Numero.Value, "ViPessoaTodasCDL")+" "+First(Fields!Complemento.Value, "ViPessoaTodasCDL")+", "+First(Fields!Bairro.Value, "ViPessoaTodasCDL")+", "+First(Fields!Municipio.Value, "ViPessoaTodasCDL")+", CEP: "+First(Fields!Cep.Value, "ViPessoaTodasCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox8">
+        <Top>3.78174cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>22</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.52117cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="NOME FANTASIA:   " &amp; First(Fields!NomeFantasia.Value, "ViPessoaTodasCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox7">
+        <rd:DefaultName>textbox7</rd:DefaultName>
+        <Top>3.31349cm</Top>
+        <Width>15.07673cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>21</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.52117cm</Left>
+        <Height>0.4537cm</Height>
+        <Value>="NOME:   " &amp; First(Fields!Nome.Value, "ViPessoaTodasCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox5">
+        <Top>5.21561cm</Top>
+        <Width>3.6217cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>20</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.52712cm</Left>
+        <Height>0.4537cm</Height>
+        <Value> RAMOS DE ATIVIDADE:</Value>
+      </Textbox>
+      <Textbox Name="textbox3">
+        <Top>1.73147cm</Top>
+        <Width>4.67196cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Left</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>19</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.57937cm</Height>
+        <Value>AUTUADO</Value>
+      </Textbox>
+      <Textbox Name="textbox1">
+        <Top>1.20237cm</Top>
+        <Width>15.14947cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>9pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>18</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.51455cm</Left>
+        <Height>0.5cm</Height>
+        <Value>ENDEREÇO COMPLETO:  RUA ALWIN SCHARDER, 92 Centro - Blumenau -SC - CEP 89010-100 - 3326-6807</Value>
+      </Textbox>
+      <Textbox Name="textbox70">
+        <Top>0.64219cm</Top>
+        <Width>11.96561cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>9pt</FontSize>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>17</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.49735cm</Left>
+        <Height>0.50926cm</Height>
+        <Value> DENOMINAÇÃO:  DIVISÃO DE VIGILÂNCIA SANITÁRIA</Value>
+      </Textbox>
+      <Textbox Name="textbox45">
+        <Top>0.02646cm</Top>
+        <Width>5.88889cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>16</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>9.1164cm</Left>
+        <Height>0.5cm</Height>
+        <Value>="N° Seqüencial:  " &amp; Sum(Fields!NumeroInfracao.Value, "AutoInfracaoCDL")</Value>
+      </Textbox>
+      <Textbox Name="textbox57">
+        <Width>4.65873cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>15</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.60582cm</Height>
+        <Value>ÓRGÃO AUTUANTE</Value>
+      </Textbox>
+      <Line Name="line6">
+        <Top>15.46166cm</Top>
+        <Width>7.0635cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>14</ZIndex>
+        <Left>8.48148cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Line Name="line5">
+        <Top>14.40346cm</Top>
+        <Width>7.08995cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>13</ZIndex>
+        <Left>8.48148cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Line Name="line4">
+        <Top>15.46166cm</Top>
+        <Width>6.05821cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>12</ZIndex>
+        <Left>0.49206cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Line Name="line3">
+        <Top>14.40345cm</Top>
+        <Width>6.03175cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>11</ZIndex>
+        <Left>0.43915cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Line Name="line2">
+        <Top>12.7381cm</Top>
+        <Width>7.0635cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>10</ZIndex>
+        <Left>8.55291cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Line Name="line7">
+        <Top>12.71164cm</Top>
+        <Width>6.03175cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>9</ZIndex>
+        <Left>0.5119cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Textbox Name="textbox36">
+        <rd:DefaultName>textbox36</rd:DefaultName>
+        <Top>16.7143cm</Top>
+        <Width>8.78307cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>8</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.27778cm</Left>
+        <Height>0.47621cm</Height>
+        <Value>="BLUMENAU, " &amp; Format(Globals!ExecutionTime, "dd/MM/yyyy")</Value>
+      </Textbox>
+      <Textbox Name="textbox21">
+        <Top>16.09263cm</Top>
+        <Width>6.54894cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>7</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.58202cm</Height>
+        <Value>AUTORIDADE DE SAÚDE</Value>
+      </Textbox>
+      <Textbox Name="textbox9">
+        <Top>13.35846cm</Top>
+        <Width>10.25397cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Left</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>6</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.52911cm</Height>
+        <Value>TESTEMUNHA (em caso de recusa do responsável)</Value>
+      </Textbox>
+      <Textbox Name="textbox20">
+        <Top>15.53308cm</Top>
+        <Width>5.86243cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>5</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.56349cm</Left>
+        <Height>0.49206cm</Height>
+        <Value> NOME LEGÍVEL</Value>
+      </Textbox>
+      <Textbox Name="textbox19">
+        <Top>14.48811cm</Top>
+        <Width>5.88889cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>4</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.53703cm</Left>
+        <Height>0.49206cm</Height>
+        <Value> NOME LEGÍVEL</Value>
+      </Textbox>
+      <Textbox Name="textbox18">
+        <Top>11.67856cm</Top>
+        <Width>4.23413cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Left</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>3</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Height>0.54498cm</Height>
+        <Value>RESPONSÁVEL:</Value>
+      </Textbox>
+      <Textbox Name="textbox17">
+        <Top>12.82275cm</Top>
+        <Width>5.88757cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>8pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <TextAlign>Center</TextAlign>
+          <VerticalAlign>Middle</VerticalAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>2</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.53108cm</Left>
+        <Height>0.49206cm</Height>
+        <Value> NOME LEGÍVEL</Value>
+      </Textbox>
+      <Textbox Name="textbox14">
+        <Top>10.32938cm</Top>
+        <Width>14.94973cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>6pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>0.46297cm</Left>
+        <Height>0.75cm</Height>
+        <Value>Estou ciente de que, em virtude da infração caracterizada neste auto, esarei sujeito às penalidades previstas na Lei Complemetar N°84, de 09 de junho de 1995. Estou ciente ainda de que poderei apresentar defesa por escrito, no prazo de 05(cinco) dias, contados desta notificação, ao superior imediato autuante.</Value>
+      </Textbox>
+      <Textbox Name="textbox39">
+        <Top>9.67726cm</Top>
+        <Width>3.85185cm</Width>
+        <Style>
+          <FontFamily>Times New Roman</FontFamily>
+          <FontSize>11pt</FontSize>
+          <FontWeight>700</FontWeight>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Height>0.60582cm</Height>
+        <Value>CIÊNCIAS:</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>18.1746cm</Height>
+  </Body>
+  <Language>en-US</Language>
+  <PageFooter>
+    <PrintOnFirstPage>true</PrintOnFirstPage>
+    <ReportItems>
+      <Line Name="line8">
+        <Top>0.02646cm</Top>
+        <Width>-15.87302cm</Width>
+        <Style>
+          <BorderStyle>
+            <Default>Solid</Default>
+          </BorderStyle>
+        </Style>
+        <ZIndex>2</ZIndex>
+        <Left>15.87368cm</Left>
+        <Height>0cm</Height>
+      </Line>
+      <Textbox Name="textbox40">
+        <Top>0.09127cm</Top>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <TextAlign>Center</TextAlign>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <ZIndex>1</ZIndex>
+        <CanGrow>true</CanGrow>
+        <Left>12.06746cm</Left>
+        <Value>="Página " &amp; CStr(Globals!PageNumber) &amp; " of " &amp; CStr(Globals!TotalPages)</Value>
+      </Textbox>
+      <Textbox Name="textbox102">
+        <rd:DefaultName>textbox102</rd:DefaultName>
+        <Top>0.09127cm</Top>
+        <Width>9cm</Width>
+        <Style>
+          <FontSize>8pt</FontSize>
+          <PaddingLeft>2pt</PaddingLeft>
+          <PaddingRight>2pt</PaddingRight>
+          <PaddingTop>2pt</PaddingTop>
+          <PaddingBottom>2pt</PaddingBottom>
+        </Style>
+        <CanGrow>true</CanGrow>
+        <Value>= "Usuário: " &amp; Parameters!UserName.Value</Value>
+      </Textbox>
+    </ReportItems>
+    <Height>0.59392cm</Height>
+    <PrintOnLastPage>true</PrintOnLastPage>
+  </PageFooter>
+  <TopMargin>2.5cm</TopMargin>
+  <PageHeight>29.7cm</PageHeight>
+</Report>

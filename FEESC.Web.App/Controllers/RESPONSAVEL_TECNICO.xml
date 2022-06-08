@@ -1,0 +1,90 @@
+<dataController name="RESPONSAVEL_TECNICO" conflictDetection="overwriteChanges" label="Técnicos" xmlns="urn:schemas-codeontime-com:data-aquarium"
+				handler="Visa.RESPONSAVEL_TECNICO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRETE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+  RT.ID
+, RT.ID_PESSOA
+, S_IP.CPF_CNPJ S_IP_CPF_CNPJ
+, S_IP.NOME
+, RT.ID_CONSELHO_TECNICO
+, CT_ICT.NOME CONSELHO_TECNICO
+, RT.NRO_CONSELHO
+, RT.APROVADO
+from VS_RESPONSAVEL_TECNICO RT
+left join SIATUBLU.PESSOA S_IP on S_IP.ID_PESSOA = RT.ID_PESSOA
+left join VS_CONSELHO_TECNICO CT_ICT on CT_ICT.ID = RT.ID_CONSELHO_TECNICO
+order by RT.NRO_CONSELHO
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="S_IP_CPF_CNPJ" label="CPF" type="String" readOnly="true" />
+    <field name="NOME" label="Nome" type="String" readOnly="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="SIATUBLU.PESSOA" newDataView="form" />
+    </field>
+    <field name="CONSELHO_TECNICO" label="Conselho" type="String" readOnly="true" />
+    <field name="ID_CONSELHO_TECNICO" label="Conselho" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="CONSELHO_TECNICO" />
+    </field>
+    <field name="NRO_CONSELHO" label="Num. Conselho" type="String" allowNulls="true" />
+    <field name="APROVADO" label="Aprovado" type="Boolean" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Técnicos">
+      <headerText><![CDATA[Essa é a lista de registros de Técnicos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="S_IP_CPF_CNPJ" />
+        <dataField fieldName="NOME"/>
+        <dataField fieldName="ID_CONSELHO_TECNICO" aliasFieldName="CONSELHO_TECNICO" />
+        <dataField fieldName="NRO_CONSELHO" />
+        <dataField fieldName="APROVADO" />
+        <dataField fieldName="ID"  hidden="true"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Técnicos">
+      <headerText><![CDATA[Esse é o cadastro de Técnicos]]></headerText>
+      <categories>
+        <category headerText="Técnicos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>            
+            <dataField fieldName="ID_PESSOA" aliasFieldName="S_IP_CPF_CNPJ" />
+            <dataField fieldName="ID_CONSELHO_TECNICO" aliasFieldName="CONSELHO_TECNICO" />
+            <dataField fieldName="NRO_CONSELHO" />
+            <dataField fieldName="APROVADO" />
+            <dataField fieldName="ID"  hidden="true"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

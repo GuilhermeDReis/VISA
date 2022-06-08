@@ -1,0 +1,65 @@
+<dataController name="DOCUMENTO_PROCESSO"
+                conflictDetection="overwriteChanges"
+                label="Documentos do Processo" xmlns="urn:schemas-codeontime-com:data-aquarium"
+                handler="Visa.DOCUMENTO_PROCESSO, Visa">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT   vdp.ID, vdp.id_processo,
+         (vd.descricao || '-' || vdp.descricao) AS descricao_arquivo
+    FROM feesc.vs_doc_processo vdp LEFT JOIN feesc.vs_documento vd
+         ON vdp.id_documento = vd.ID
+ORDER BY vd.descricao
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Arquivo" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO_ARQUIVO" label="Descrição Arquivo" type="String" readOnly="true" />
+    <field name="ID_PROCESSO" type="Int32" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Documentos">
+      <headerText><![CDATA[Essa é a lista de registros de Documentos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID"/>
+        <dataField fieldName="ID_PROCESSO" hidden="true"/>
+        <dataField fieldName="DESCRICAO_ARQUIVO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Documentos">
+      <headerText><![CDATA[Esse é o cadastro de Documentos]]></headerText>
+      <categories>
+        <category headerText="Documentos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID" hidden="true"/>
+            <dataField fieldName="ID_PROCESSO" hidden="true"/>
+            <dataField fieldName="DESCRICAO_ARQUIVO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Operações">
+      <action commandName="Custom"  headerText="Enviar e-mail"
+              commandArgument="Email"
+               confirmation="Envio de e-mail com a documentação indeferida e/ou não recebida. Confirma o envio e-mail? "/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit"   headerText="Editar" whenLastCommandName="Select" commandArgument="grid" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit"  commandArgument="grid"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" commandArgument="grid"/>
+    </actionGroup>
+  </actions>
+</dataController>

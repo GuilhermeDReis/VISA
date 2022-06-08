@@ -1,0 +1,84 @@
+<dataController name="MULTA_LANCAMENTO" conflictDetection="overwriteChanges" label="Multa Lançamento" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT
+  vsaupe.ID ID_AUTO_PENALIDADE
+, vl.ID_LANCAMENTO
+, vl.EXERCICIO 
+, VL.DATA_EMISSAO
+, VL.VALOR_LANCADO 
+, VL.VALOR_ATUALIZADO 
+,(VL.SITUACAO_LANCAMENTO || '/' || VL.SITUACAO_MOTIVO) SITUACAO_LANCAMENTO
+    FROM vs_auto_penalidade vsaupe LEFT JOIN siatublu.multa multa
+         ON (multa.id_multa = vsaupe.id_multa)
+         INNER JOIN vs_auto_infracao vsauin
+         ON (vsauin.ID = vsaupe.id_auto_infracao)
+         INNER JOIN vs_fiscalizacao_ocorrencia vsfioc
+         ON (vsfioc.ID = vsauin.id_fiscalizacao_ocorrencia)
+         INNER JOIN vs_fiscalizacao vsfisc
+         ON (vsfioc.id_fiscalizacao = vsfisc.ID)
+         INNER JOIN siatublu.vi_pessoa_todas pess
+         ON (pess.id_pessoa = vsfisc.id_pessoa)
+         LEFT JOIN siatublu.multa_nivel muni
+         ON (multa.id_multa_nivel = muni.id_multa_nivel)
+         LEFT JOIN siatublu.lancamento_situacao_motivo lasimo
+         ON (lasimo.id_lancamento_situacao_motivo =
+                                           multa.id_lancamento_situacao_motivo
+            )
+            INNER JOIN siatublu.VI_LANCAMENTO VL ON VL.ID_multa = multa.id_multa
+ORDER BY vl.id_lancamento DESC
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_LANCAMENTO" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="EXERCICIO" label="Exercício" type="Int32" allowNulls="false" />
+    <field name="VALOR_LANCADO" label="Valor Lançado(R$)" type="Currency" allowNulls="false" />
+    <field name="VALOR_ATUALIZADO" label="Valor Atualizado(R$)" type="Currency" allowNulls="false" />
+    <field name="SITUACAO_LANCAMENTO" label="Situaçao" type="String" allowNulls="false" />
+    <field name="DATA_EMISSAO" label="Data Emissão" type="DateTime" allowNulls="false" />
+    <field name="ID_AUTO_PENALIDADE" label="id multa" type="Int32" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Multa Lançamento">
+      <headerText><![CDATA[Essa é a lista de registros de Multa Lançamento]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_AUTO_PENALIDADE" hidden="true" />
+        <dataField fieldName="ID_LANCAMENTO" />
+        <dataField fieldName="EXERCICIO"/>
+        <dataField fieldName="DATA_EMISSAO"/>
+        <dataField fieldName="VALOR_LANCADO"/>
+        <dataField fieldName="VALOR_ATUALIZADO"/>
+        <dataField fieldName="SITUACAO_LANCAMENTO"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Multa Lançamento">
+      <headerText><![CDATA[Multa Lançamento]]></headerText>
+      <categories>
+        <category headerText="Multa Lançamento">
+          <description><![CDATA[Multa Lançamento]]></description>
+          <dataFields>
+            <dataField fieldName="ID_AUTO_PENALIDADE" hidden="true" />
+            <dataField fieldName="ID_LANCAMENTO" />
+            <dataField fieldName="EXERCICIO"/>
+            <dataField fieldName="DATA_EMISSAO"/>
+            <dataField fieldName="VALOR_LANCADO"/>
+            <dataField fieldName="VALOR_ATUALIZADO"/>
+            <dataField fieldName="SITUACAO_LANCAMENTO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="grid" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+    </actionGroup>
+  </actions>
+</dataController>

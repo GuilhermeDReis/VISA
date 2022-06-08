@@ -1,0 +1,61 @@
+<dataController name="CLASSE_PRODUTO_EMPRESA"
+                conflictDetection="overwriteChanges"
+                label="Classe Produtos Empresa" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_CLASSE_PRODUTO_EMPRESA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select ID, DESCRICAO FROM vs_classe_produto_empresa
+		]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Sequência" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="DESCRICAO" label="Descrição" type="String"/>
+    </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista Classe de Produtos">
+      <headerText><![CDATA[Essa é a lista de registros classe de produtos]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID" hidden="true"/>
+        <dataField fieldName="DESCRICAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário Classe de Produtos">
+      <headerText><![CDATA[Esse é o cadastro classe de produtos]]></headerText>
+      <categories>
+        <category headerText="Classe de Produtos">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="DESCRICAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit"   headerText="Alterar" commandArgument="form" roles="VISA - ADMINISTRADOR,VISA - Administrativo,DESENVOLVEDOR - VISA"/>
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit"   headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

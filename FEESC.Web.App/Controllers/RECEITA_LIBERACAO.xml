@@ -1,0 +1,165 @@
+<dataController name="RECEITA_LIBERACAO" conflictDetection="overwriteChanges" label="Autorização para impressão de receituários" 
+                xmlns="urn:schemas-codeontime-com:data-aquarium" 
+				actionHandlerType="Visa.RECEITA_LIBERACAO, Visa" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSRELI.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT
+  RL.ID
+, RL.NUMERO NUMERO
+, RL.ID_MEDICO_DENTISTA
+, RL.NOME_MEDICO_DENTISTA
+, VI.NOME AS NOME_MEDICO
+, RLT.ID RECEITA_LIBERACAO_TIPO
+, MD_IMD.CRM_CRO
+, (CASE WHEN RL.ID_POSTO_SAUDE IS NULL THEN
+  'N' ELSE 'S' END) REDE
+, PS.NOME NOME_POSTO
+, RL.ID_POSTO_SAUDE
+, RT_IRT.DESCRICAO DESCRICAO_RECEITA
+, RT_IRT.ID ID_RECEITA_TIPO
+, RT_IRT.CODIGO CODIGO_RECEITA_TIPO
+, siatublu.formatacpf_cnpj(VPPPS_IPPS.CPF_CNPJ) CPF_AUTORIZADO
+, VPPPS_IPPS.NOME AUTORIZADO  
+, RL.ID_PESSOA
+, RLT.NUM_INICIO
+, RLT.NUM_FINAL
+, (RLT.NUM_FINAL - RLT.NUM_INICIO + 1) TOTAL
+, RL.OBSERVACAO
+, RL.ID_USUARIO
+, SU_IU.NOME USUARIO_SISTEMA
+, RL.DATA_HORA_LIBERACAO
+, RP.CODIGO_REGIAO 
+, RP.CODIGO_MUNICIPIO
+, LOTE.DESCRICAO DESCLOTE
+
+from VS_RECEITA_LIBERACAO RL
+LEFT JOIN VS_RECEITA_LIBERACAO_TIPO RLT ON RLT.ID_RECEITA_LIBERACAO = RL.ID
+   LEFT join VS_RECEITA_TIPO RT_IRT on RT_IRT.ID = RLT.ID_RECEITA_TIPO
+      LEFT JOIN VS_RECEITA_PARAMETRO RP ON RP.ID = RT_IRT.ID_RECEITA_PARAMETRO
+LEFT join VS_MEDICO_DENTISTA MD_IMD on MD_IMD.ID = RL.ID_MEDICO_DENTISTA
+     LEFT JOIN siatublu.pessoa VI ON VI.ID_PESSOA = MD_IMD.ID_PESSOA
+
+LEFT join siatublu.pessoa VPPPS_IPPS on VPPPS_IPPS.ID_PESSOA = RL.ID_PESSOA
+INNER join SIS_USUARIO SU_IU on SU_IU.ID = RL.ID_USUARIO
+LEFT join VS_POSTOS_SAUDE PS ON PS.ID = RL.ID_POSTO_SAUDE
+LEFT JOIN VS_LOTE_RECEITUARIO LOTE ON RL.ID_LOTE_RECEITUARIO = LOTE.ID
+ORDER BY RL.ID DESC
+
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Número" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NUMERO" label="Número" type="Int32" readOnly="true"/>
+    <field name="ID_MEDICO_DENTISTA" label="Médico/Dentista" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="MEDICO_DENTISTA" />
+    </field>
+    <field name="NOME_MEDICO" label="Médico/Dentista" type="String" readOnly="true" />
+    <field name="NOME_MEDICO_DENTISTA" label="Médico/Dentista" type="String" readOnly="true" />
+    <field name="RECEITA_LIBERACAO_TIPO" label="Num.Liberação" type="Int32" readOnly="true" isPrimaryKey="true" >
+      <items style="Lookup" dataController="RECEITA_LIBERACAO_TIPO"/>
+    </field>
+    <field name="CRM_CRO" label="CRM/CRO" type="String" readOnly="true" />
+    <field name="REDE" label="Rede" type="String" readOnly="true" />
+    <field name="NOME_POSTO" label="Posto" type="String" readOnly="true" />
+    <field name="ID_POSTO_SAUDE" label="Posto de saúde" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="POSTOS_SAUDE" />
+    </field>
+    <field name="DESCRICAO_RECEITA" label="Receita categoria" type="String" readOnly="true" />
+    <field name="ID_RECEITA_TIPO" label="Receita categoria" type="Int32" allowNulls="false"/>     
+    <field name="CPF_AUTORIZADO" label="CPF Autorizada" type="String" readOnly="true" />
+    <field name="AUTORIZADO" label="Pessoa Autorizada" type="String" readOnly="true" />
+    <field name="ID_PESSOA" label="Pessoa Autorizada" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU" />
+    </field>
+    <field name="NUM_INICIO" label="Número Inicial" type="Int32" allowNulls="false" />
+    <field name="NUM_FINAL" label="Número final" type="Int32" allowNulls="false" />
+    <field name="TOTAL" label="Total" type="Int32" allowNulls="false" readOnly="true" />
+    <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+    <field name="USUARIO_SISTEMA" label="Usuário do sistema" type="String" readOnly="true" />
+    <field name="ID_USUARIO" label="Usuário do sistema" type="Int32" allowNulls="false"/>    
+    <field name="DATA_HORA_LIBERACAO" label="Data e hora da liberação" type="Date" readOnly="false" dataFormatString="dd/MM/yyyy HH:mm:ss"/>
+    <field name="CODIGO_REGIAO" label="Código da região" type="String" readOnly="true" />
+    <field name="CODIGO_MUNICIPIO" label="Código do Município" type="String" readOnly="true" />
+    <field name="CODIGO_RECEITA_TIPO" label="Tipo da receita" type="String" readOnly="true" />
+    <!--<field name="DESCLOTE" label="Lote" type="String" readOnly="true" />-->
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Autorização para impressão de receituários">
+      <headerText><![CDATA[Essa é a lista de Autorização/Liberação de receituários entregues para particulares e rede municipal. ]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID"/>        
+        <dataField fieldName="REDE" hidden="true"/>
+        <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="NOME_MEDICO_DENTISTA" />       
+        <dataField fieldName="ID_RECEITA_TIPO" aliasFieldName="DESCRICAO_RECEITA" />
+        <dataField fieldName="NOME_MEDICO" hidden="true"/>
+        <dataField fieldName="NUMERO" hidden="true"/>
+        <dataField fieldName="NUM_INICIO" />
+        <dataField fieldName="NUM_FINAL" />
+        <dataField fieldName="TOTAL"/>
+        <dataField fieldName="ID_POSTO_SAUDE" aliasFieldName="NOME_POSTO" hidden="true"/>
+        <dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO_SISTEMA" />
+        <dataField fieldName="DATA_HORA_LIBERACAO" />
+        <dataField fieldName="CODIGO_REGIAO" hidden="true"/>
+        <dataField fieldName="CODIGO_MUNICIPIO" hidden="true"/>
+        <dataField fieldName="CODIGO_RECEITA_TIPO" hidden="true" />
+        <!--<dataField fieldName="DESCLOTE" />-->
+        <dataField fieldName="ID_PESSOA" aliasFieldName="AUTORIZADO" />
+        <dataField fieldName="CPF_AUTORIZADO" aliasFieldName="CPF_AUTORIZADO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Autorização para impressão de receituários">
+      <headerText><![CDATA[Esse é o cadastro de Autorização para impressão de receituários]]></headerText>
+      <categories>
+        <category headerText="Autorização para impressão de receituários">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID"/>
+            <dataField fieldName="RECEITA_LIBERACAO_TIPO"/>
+            <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="NOME_MEDICO_DENTISTA" />
+            <dataField fieldName="NOME_MEDICO" hidden="true"/>
+            <dataField fieldName="DESCRICAO_RECEITA" />
+            <dataField fieldName="NUM_INICIO" readOnly="true" />
+            <dataField fieldName="NUM_FINAL" readOnly="true" />
+            <dataField fieldName="ID_POSTO_SAUDE" aliasFieldName="NOME_POSTO"/>
+            <dataField fieldName="OBSERVACAO" rows="5" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO_SISTEMA" hidden="true" />
+            <dataField fieldName="DATA_HORA_LIBERACAO" hidden="true"/>
+            <dataField fieldName="ID_PESSOA"  aliasFieldName="AUTORIZADO"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_cad_notif','Liberação de Notificação particular ','Pages/ReceitaLiberacaoParticiular.aspx')" headerText="Liberação de Notificação particular"/>
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_cad_notif1','Liberação de Notificação rede ','Pages/ReceitaLiberacaoMedicoRede.aspx')" headerText="Liberação de Notificação médicos da rede"/>
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportPdf" headerText="Histórico Analítico" description="Agrupado por tipo de receita e Médico."/>
+      <action commandName="ExportPdf" headerText="Histórico Sintético" description="Agrupado por tipo de receita." commandArgument="RECEITA_LIBERACAO_SINTETICO"/>
+      <action commandName="ExportXls" headerText="Planilha de Cálculo" description="Exportar para planilha"/>
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">            
+      <action commandName="Navigate" commandArgument="javascript:window.parent.CreateWindow('win_m_{ID}', 'Editar Liberação - {NOME_MEDICO_DENTISTA}', 'View.aspx?est=1543&amp;ID={ID}')" headerText="Vizualizar/Editar Liberação"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,70 @@
+<dataController name="VS_POSTO_SAUDE" conflictDetection="overwriteChanges" label="Vs Posto Saude" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_POSTO_SAUDE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID_PESSOA" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ P.ID_PESSOA
+, P.nome
+, P.CPF_CNPJ
+, P.CMC
+
+from VI_PESSOA_PF_PJ_SIATU P
+WHERE CPF_CNPJ_PESQUISA = '82640558000104'
+
+order by P.ID_PESSOA
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PESSOA" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME" type="String" label="Unidade de Saúde" />
+    <field name="CPJ_CNPJ" type="String" label="CNPJ" />
+    <field name="CMC" type="String" label="CMC" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Unidades Públicas de Saúde">
+      <headerText><![CDATA[Essa é a lista de registros de Unidades Públicas de Saúde]]></headerText>
+      <dataFields>
+        <dataField fieldName="NOME" readOnly="true" />
+        <dataField fieldName="CPF_CNPJ" readOnly="true" />
+        <dataField fieldName="CMC" readOnly="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Unidade Pública de Saúde">
+      <headerText><![CDATA[Esse é o cadastro de Unidade Pública de Saúde]]></headerText>
+      <categories>
+        <category headerText="Unidade Pública de Saúde">
+          <description><![CDATA[Informe os dados da Unidade Pública de Saúde]]></description>
+          <dataFields>
+            <dataField fieldName="NOME" readOnly="true" />
+            <dataField fieldName="CPF_CNPJ" readOnly="true" />
+            <dataField fieldName="CMC" readOnly="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

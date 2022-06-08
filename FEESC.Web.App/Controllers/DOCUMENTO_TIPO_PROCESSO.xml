@@ -1,0 +1,76 @@
+<dataController name="DOCUMENTO_TIPO_PROCESSO" conflictDetection="overwriteChanges" 
+                label="Documentos do Processo" xmlns="urn:schemas-codeontime-com:data-aquarium"                
+                handler="Visa.DOCUMENTO_TIPO_PROCESSO, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select sq_vsdotp.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ DTP.ID
+, DTP.ID_DOCUMENTO
+, D_ID.DESCRICAO D_ID_DESCRICAO
+, DTP.ID_TIPO_PROCESSO
+, TP_ITP.NOME TP_ITP_NOME
+from VS_DOCUMENTO_TIPO_PROCESSO DTP
+
+left join feesc.VS_DOCUMENTO D_ID on D_ID.ID = DTP.ID_DOCUMENTO
+left join feesc.VS_TIPO_PROCESSO TP_ITP on TP_ITP.ID = DTP.ID_TIPO_PROCESSO
+order by DTP.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="D_ID_DESCRICAO" label="Documento" type="String" readOnly="true" />
+    <field name="ID_DOCUMENTO" label="Documento" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="DOCUMENTO" newDataView="form" />
+    </field>
+    <field name="TP_ITP_NOME" label="Tipo do Processo" type="String" readOnly="true" />
+    <field name="ID_TIPO_PROCESSO" label="Tipo do Processo" type="Int32" allowNulls="false">
+      <items style="DropDownList" dataController="TIPO_PROCESSO" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Documentos do Processo">
+      <headerText><![CDATA[Essa é a lista de registros de Documentos do Processo]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_DOCUMENTO" aliasFieldName="D_ID_DESCRICAO" />
+        <dataField fieldName="ID_TIPO_PROCESSO" aliasFieldName="TP_ITP_NOME" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Documentos do Processo">
+      <headerText><![CDATA[Esse é o cadastro de Documentos do Processo]]></headerText>
+      <categories>
+        <category headerText="Documentos do Processo">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_DOCUMENTO" aliasFieldName="D_ID_DESCRICAO" />
+            <dataField fieldName="ID_TIPO_PROCESSO"  />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">  
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

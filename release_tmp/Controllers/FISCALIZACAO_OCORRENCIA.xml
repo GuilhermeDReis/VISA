@@ -1,0 +1,74 @@
+<dataController name="FISCALIZACAO_OCORRENCIA" conflictDetection="overwriteChanges" label="Fiscalizacao Ocorrencia" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSFIOC.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+		  <![CDATA[
+select
+ IC.ID
+, IC.ID_FISCALIZACAO
+, IC.DATA_CRIACAO
+, IC.DATA_FISCALIZACAO
+, IC.OBSERVACAO
+from VS_FISCALIZACAO_OCORRENCIA IC
+order by IC.OBSERVACAO
+]]>
+	  </text>
+  </command>
+</commands>
+<fields>
+  <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+  <field name="ID_FISCALIZACAO" label="Fiscalização" type="Double" allowNulls="false" />
+  <field name="DATA_CRIACAO" label="Data Criação" type="DateTime" allowNulls="false" />
+  <field name="DATA_FISCALIZACAO" label="Data Fiscalização" type="DateTime" allowNulls="true" />
+  <field name="OBSERVACAO" label="Observação" type="String" allowNulls="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Fiscalizacao Ocorrencia">
+      <headerText><![CDATA[Essa é a lista de registros de Fiscalização Ocorrência]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_FISCALIZACAO" />
+		<dataField fieldName="DATA_CRIACAO" />
+		<dataField fieldName="DATA_FISCALIZACAO" />
+		<dataField fieldName="OBSERVACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Fiscalizacao Ocorrencia">
+      <headerText><![CDATA[Esse é o cadastro de Fiscalização Ocorrência]]></headerText>
+      <categories>
+        <category headerText="Fiscalizacao Ocorrencia">
+          <description><![CDATA[Informe os dados para Fiscalizacao Ocorrencia]]></description>
+          <dataFields>
+            <dataField fieldName="ID_FISCALIZACAO" />
+			<dataField fieldName="DATA_CRIACAO" columns="10" />
+            <dataField fieldName="DATA_FISCALIZACAO" columns="10" />
+            <dataField fieldName="OBSERVACAO" rows="5" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

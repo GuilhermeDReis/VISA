@@ -1,0 +1,48 @@
+<dataController name="SIATUBLU.PESSOA" conflictDetection="overwriteChanges" label="Pessoa Siatu" xmlns="urn:schemas-codeontime-com:data-aquarium">
+	<commands>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ S.NOME
+, S.ID_PESSOA
+, S.CPF_CNPJ
+from SIATUBLU.PESSOA S
+
+order by S.NOME
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="NOME" label="Nome" type="String" allowNulls="false" />
+		<field name="ID_PESSOA" label="Código" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="CPF_CNPJ" label="CPF/CNPJ" type="String" allowNulls="false" />
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Pessoa Siatu">
+			<headerText><![CDATA[Essa é a lista de registros de Pessoa Siatu]]></headerText>
+			<dataFields>
+				<dataField fieldName="CPF_CNPJ" />
+				<dataField fieldName="NOME" />
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Pessoa Siatu">
+			<headerText><![CDATA[Esse é o cadastro de Pessoa Siatu]]></headerText>
+			<categories>
+				<category headerText="Pessoa Siatu">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="CPF_CNPJ" />
+						<dataField fieldName="NOME" />
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="Grid">
+			<action commandName="Select" headerText="Selecionar"/>
+		</actionGroup>
+	</actions>
+</dataController>

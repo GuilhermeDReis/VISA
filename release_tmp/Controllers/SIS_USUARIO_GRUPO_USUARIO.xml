@@ -1,0 +1,84 @@
+<dataController name="SIS_USUARIO_GRUPO_USUARIO" conflictDetection="overwriteChanges" label="Usuário do Grupo" xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_SIS_USUARIO_GRUPO_USUARIO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ SUGU.ID_GRUPO_USUARIO
+, SGU_IGU.NOME SGU_IGU_NOME
+, SUGU.ID_USUARIO
+, SU_IU.LOGIN SU_IU_LOGIN
+, SUGU.ID
+, SU_IU.NOME
+
+from SIS_USUARIO_GRUPO_USUARIO SUGU
+
+left join SIS_GRUPO_USUARIO SGU_IGU on SGU_IGU.ID = SUGU.ID_GRUPO_USUARIO
+left join SIS_USUARIO SU_IU on SU_IU.ID = SUGU.ID_USUARIO
+order by SUGU.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="SGU_IGU_NOME" label="Grupo Usuário" type="String" readOnly="true" />
+    <field name="ID_GRUPO_USUARIO" label="Grupo Usuário" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="SIS_GRUPO_USUARIO" newDataView="form" />
+    </field>
+    <field name="SU_IU_LOGIN" label="Usuário" type="String" readOnly="true" />
+    <field name="ID_USUARIO" label="Usuário" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="SIS_USUARIO" newDataView="form" />
+    </field>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="NOME" label="Nome" type="String" readOnly="true" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Usuário do Grupo">
+      <headerText><![CDATA[Essa é a lista de registros de Usuário do Grupo]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_GRUPO_USUARIO" aliasFieldName="SGU_IGU_NOME" />
+        <dataField fieldName="ID_USUARIO" aliasFieldName="NOME" />
+        <dataField fieldName="SU_IU_LOGIN"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Usuário do Grupo">
+      <headerText><![CDATA[Esse é o cadastro de Usuário do Grupo]]></headerText>
+      <categories>
+        <category headerText="Usuário do Grupo">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_GRUPO_USUARIO" aliasFieldName="SGU_IGU_NOME" />
+            <dataField fieldName="ID_USUARIO" aliasFieldName="SU_IU_LOGIN" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="ActionBar" headerText="Exportar">
+      <action commandName="ExportRss" headerText="RSS" description="Formato XML para agregar conteúdo" />
+      <action commandName="ExportCsv" headerText="Planilha" description="Exporta para um arquivo no formato CVS" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

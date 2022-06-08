@@ -1,0 +1,76 @@
+<dataController name="TIPO_PROCESSO" conflictDetection="overwriteChanges" label="Tipo de Processo" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSTIPR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ TP.ID
+, TP.ID ID_TIPO_PROCESSO
+, TP.NOME
+, TP.ID_GRUPO_ERP
+, TP.ID_ASSUNTO_ERP
+, TP.EMITE_TAXAS_DIVERSAS
+from VS_TIPO_PROCESSO TP
+WHERE TP.NOME NOT LIKE 'COVS%'
+
+order by TP.NOME
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />  
+    <field name="NOME" label="Nome" type="String" allowNulls="false" />
+    <field name="ID_GRUPO_ERP" label="Grupo ERP" type="Int32" allowNulls="true" />
+    <field name="ID_ASSUNTO_ERP" label="Assunto ERP" type="Int32" allowNulls="true" />
+    <field name="EMITE_TAXAS_DIVERSAS" label="Emite taxa de expediente" type="Boolean" allowNulls="true" />    
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Tipo de Processo">
+      <headerText><![CDATA[Essa é a lista de registros de Tipo de Processo]]></headerText>
+      <dataFields>
+        <dataField fieldName="NOME" />
+        <dataField fieldName="ID_GRUPO_ERP" />
+        <dataField fieldName="ID_ASSUNTO_ERP" />
+        <dataField fieldName="EMITE_TAXAS_DIVERSAS"/>
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Tipo de Processo">
+      <headerText><![CDATA[Esse é o cadastro de Tipo de Processo]]></headerText>
+      <categories>
+        <category headerText="Tipo de Processo">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="NOME" />
+            <dataField fieldName="ID_GRUPO_ERP" />
+            <dataField fieldName="ID_ASSUNTO_ERP" />
+            <dataField fieldName="EMITE_TAXAS_DIVERSAS"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

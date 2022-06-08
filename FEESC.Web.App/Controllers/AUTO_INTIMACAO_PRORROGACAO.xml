@@ -1,0 +1,74 @@
+<dataController name="AUTO_INTIMACAO_PRORROGACAO" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSAIPR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ AIP.ID
+, AIP.ID_PROCESSO
+, AIP.ID_AUTO_INTIMACAO
+, AI_IAI.OBSERVACAO AI_IAI_OBSERVACAO
+, AIP.DATA_PRORROGACAO
+from VS_AUTO_INTIMACAO_PRORROGACAO AIP
+
+left join VS_AUTO_INTIMACAO AI_IAI on AI_IAI.ID = AIP.ID_AUTO_INTIMACAO
+order by AIP.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PROCESSO" label="Processo " type="Int32" allowNulls="false" />
+    <field name="AI_IAI_OBSERVACAO" label="Auto Intimação " type="String" readOnly="true" />
+    <field name="ID_AUTO_INTIMACAO" label="Auto Intimação " type="Double" allowNulls="false">
+      <items style="Lookup" dataController="AUTO_INTIMACAO" newDataView="form" />
+    </field>
+    <field name="DATA_PRORROGACAO" label="Data Prorrogação " type="DateTime" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Intimação Prorrogação">
+      <headerText><![CDATA[Essa é a lista de registros de Intimação Prorrogação]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PROCESSO" />
+        <dataField fieldName="ID_AUTO_INTIMACAO" aliasFieldName="AI_IAI_OBSERVACAO" />
+        <dataField fieldName="DATA_PRORROGACAO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Intimação Prorrogação">
+      <headerText><![CDATA[Esse é o cadastro de Intimação Prorrogação]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PROCESSO" />
+            <dataField fieldName="ID_AUTO_INTIMACAO" aliasFieldName="AI_IAI_OBSERVACAO" />
+            <dataField fieldName="DATA_PRORROGACAO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

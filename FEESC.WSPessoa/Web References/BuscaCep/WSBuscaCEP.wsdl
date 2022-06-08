@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="Correios_CEPS" xmlns:wsdlns="Correios_CEPS" name="WSBuscaCEP" targetNamespace="Correios_CEPS" xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:SOAP-ENC="http://schemas.xmlsoap.org/soap/encoding/" elementFormDefault="qualified" targetNamespace="Correios_CEPS">
+      <xsd:element name="WSBuscaCEP.Execute">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="Userconsultanome" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Userconsultasenha" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Parm_cep" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Enderecovarchar" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Ectlogradouronome" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Numero" type="xsd:int" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Ectbairronome" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Ectlocalidadenome" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Ectufsigla" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Ectgrandesnome" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="WSBuscaCEP.ExecuteResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_cep" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_tipologradouro" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_logradouro" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_endereco" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_inicio" type="xsd:long" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_final" type="xsd:long" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_lado" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_bairro" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_cidade" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_estadonome" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_estado" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_pais" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_infoadicional" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_nomelocal" type="xsd:string" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Retorno_codibge_municipio" type="xsd:int" />
+            <xsd:element minOccurs="1" maxOccurs="1" name="Msgvarchar" type="xsd:string" />
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <message name="WSBuscaCEP.ExecuteSoapIn">
+    <part name="parameters" element="wsdlns:WSBuscaCEP.Execute" />
+  </message>
+  <message name="WSBuscaCEP.ExecuteSoapOut">
+    <part name="parameters" element="wsdlns:WSBuscaCEP.ExecuteResponse" />
+  </message>
+  <portType name="WSBuscaCEPSoapPort">
+    <operation name="Execute">
+      <input message="wsdlns:WSBuscaCEP.ExecuteSoapIn" />
+      <output message="wsdlns:WSBuscaCEP.ExecuteSoapOut" />
+    </operation>
+  </portType>
+  <binding name="WSBuscaCEPSoapBinding" type="wsdlns:WSBuscaCEPSoapPort">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <operation name="Execute">
+      <soap:operation soapAction="Correios_CEPSaction/AWSBUSCACEP.Execute" />
+      <input>
+        <soap:body use="literal" />
+      </input>
+      <output>
+        <soap:body use="literal" />
+      </output>
+    </operation>
+  </binding>
+  <service name="WSBuscaCEP">
+    <port name="WSBuscaCEPSoapPort" binding="wsdlns:WSBuscaCEPSoapBinding">
+      <soap:address location="http://www.blumenau.sc.gov.br/ceps/awsbuscacep.aspx" />
+    </port>
+  </service>
+</definitions>

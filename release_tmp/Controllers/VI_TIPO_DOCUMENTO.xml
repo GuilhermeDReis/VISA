@@ -1,0 +1,57 @@
+<dataController name="VI_TIPO_DOCUMENTO" conflictDetection="overwriteChanges" label="Tipo de Documento" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select codigo
+    ,tipo_documento
+    ,destino
+from vi_tipo_documento
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="CODIGO" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />  
+    <field name="TIPO_DOCUMENTO" label="Tipo de Documento" type="String" allowNulls="false" />
+      <field name="DESTINO" label="Destino" type="String" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Tipo de Documento">
+      <headerText><![CDATA[Essa é a lista de registros de Tipo de Documento]]></headerText>
+      <dataFields>
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="TIPO_DOCUMENTO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Tipo de Documento">
+      <headerText><![CDATA[Esse é o cadastro de Tipo de Documento]]></headerText>
+      <categories>
+        <category headerText="Tipo de Documento">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="CODIGO" />
+            <dataField fieldName="TIPO_DOCUMENTO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

@@ -1,0 +1,75 @@
+<dataController name="DISPOSITIVO_LEGAL" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSDILE.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+  <![CDATA[
+select
+ DL.ID
+, DL.SIGLA
+, DL.DESCRICAO
+, DL.ID_GRUPO_DISP_LEGAL
+, GDL.DESCRICAO AS GRUPO_DISPOSITIVO_LEGAL 
+from VS_DISPOSITIVO_LEGAL DL
+inner join VS_GRUPO_DISPOSITIVO_LEGAL GDL
+  on DL.ID_GRUPO_DISP_LEGAL = GDL.ID
+order by DL.DESCRICAO
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="SIGLA" label="Sigla" type="String" allowNulls="false" />
+    <field name="DESCRICAO" label="Descrição " type="String" allowNulls="false" />
+    <field name="GRUPO_DISPOSITIVO_LEGAL" label="Grupo de Dispositivo Legal" type="String" readOnly="true" />
+    <field name="ID_GRUPO_DISP_LEGAL" label="Grupo de Dispositivo Legal" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="GRUPO_DISPOSITIVO_LEGAL" newDataView="form" />
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Dispositivo Legal">
+      <headerText><![CDATA[Essa é a lista de registros de Dispositivo Legal]]></headerText>
+      <dataFields>
+        <dataField fieldName="SIGLA" columns="20"/>
+        <dataField fieldName="DESCRICAO"/>
+        <dataField fieldName="ID_GRUPO_DISP_LEGAL" aliasFieldName="GRUPO_DISPOSITIVO_LEGAL" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Dispositivo Legal">
+      <headerText><![CDATA[Esse é o cadastro de Dispositivo Legal]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="SIGLA" columns="20"/>
+            <dataField fieldName="DESCRICAO" rows="20"/>
+            <dataField fieldName="ID_GRUPO_DISP_LEGAL" aliasFieldName="GRUPO_DISPOSITIVO_LEGAL" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

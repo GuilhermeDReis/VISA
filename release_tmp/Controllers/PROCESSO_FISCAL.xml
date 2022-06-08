@@ -1,0 +1,67 @@
+<dataController name="PROCESSO_FISCAL"
+                conflictDetection="overwriteChanges"
+                label="Fiscal - Processo"
+                xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select v.ID_USUARIO,
+                v.USUARIO_NOME,
+                v.ID_PROCESSO,
+                v.ID_ALVARA_SANITARIO,
+                v.ID_LICENCA_TRANSPORTE
+  from vi_vs_processo_fiscal v
+        ]]>
+
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_PROCESSO" label="Id" type="Int32" isPrimaryKey="true" />
+    <field name="USUARIO_NOME" label="Fiscal" type="String" readOnly="true"/>
+    <field name="ID_USUARIO" label="Código Fiscal" type="Int32" allowNulls="false" />
+    <field name="ID_ALVARA_SANITARIO" label="IdAlavara" type="Int32" allowNulls="false" />
+    <field name="ID_LICENCA_TRANSPORTE" label="IdLicenca" type="Int32" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Fiscal do Processo">
+      <headerText><![CDATA[Essa é a lista de registros de Fiscal do Processo]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_USUARIO" />
+        <dataField fieldName="USUARIO_NOME" />
+        <dataField fieldName="ID_PROCESSO" />
+        <dataField fieldName="ID_ALVARA_SANITARIO" hidden="true" />
+        <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Fiscal do Processo">
+      <headerText><![CDATA[Esse é o cadastro de Fiscal do Processo]]></headerText>
+      <categories>
+        <category headerText="">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_USUARIO" />
+            <dataField fieldName="USUARIO_NOME" />
+            <dataField fieldName="ID_PROCESSO" />
+            <dataField fieldName="ID_ALVARA_SANITARIO" hidden="true" />
+            <dataField fieldName="ID_LICENCA_TRANSPORTE" hidden="true" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="grid" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit"   headerText="Editar" whenLastCommandName="Select" commandArgument="grid" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit"  commandArgument="grid"/>
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" commandArgument="grid"/>
+    </actionGroup>
+  </actions>
+</dataController>

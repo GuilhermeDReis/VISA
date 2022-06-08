@@ -1,0 +1,76 @@
+<dataController name="FISCALIZACAO_FISCAL" conflictDetection="overwriteChanges" label="" xmlns="urn:schemas-codeontime-com:data-aquarium">
+	<commands>
+		<command id="GetSequence" type="Text" event="Inserting">
+			<text><![CDATA[select SQ_VSFIFI.NEXTVAL from dual]]></text>
+			<output>
+				<fieldOutput fieldName="ID" />
+			</output>
+		</command>
+		<command id="select" type="Text">
+			<text>
+				<![CDATA[
+select
+ FF.ID
+, FF.ID_FISCALIZACAO_OCORRENCIA
+, F_IF.ID F_IF_ID
+, FF.ID_USUARIO
+, U.NOME USUARIO_NOME
+from VS_FISCALIZACAO_FISCAL FF, VS_FISCALIZACAO_OCORRENCIA F_IF, SIATUBLU.USUARIO U 
+where F_IF.ID = FF.ID_FISCALIZACAO_OCORRENCIA
+  and U.ID_USUARIO = FF.ID_USUARIO
+order by FF.ID
+]]>
+			</text>
+		</command>
+	</commands>
+	<fields>
+		<field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+		<field name="F_IF_ID" label="Ocorrência de Fiscalização" type="String" readOnly="true" />
+		<field name="USUARIO_NOME" label="Fiscal" type="String" readOnly="true" />
+		<field name="ID_FISCALIZACAO_OCORRENCIA" label="Ocorrência de Fiscalização " type="Int32" allowNulls="false">
+			<items style="Lookup" dataController="FISCALIZACAO_OCORRENCIA" newDataView="form" />
+		</field>
+		<field name="ID_USUARIO" label="Fiscal" type="Int32" allowNulls="false" >
+			<items style="Lookup" dataController="FISCAL" dataTextField="NOME" dataValueField="ID_USUARIO"></items>
+		</field>
+	</fields>
+	<views>
+		<view id="grid" type="Grid" commandId="select" label="Lista de Fiscais da Fiscalização">
+			<headerText><![CDATA[Essa é a lista de registros de Fiscais da Fiscalização]]></headerText>
+			<dataFields>
+				<dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" aliasFieldName="F_IF_ID" />
+				<dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO_NOME"/>
+			</dataFields>
+		</view>
+		<view id="form" type="Form" commandId="select" label="Formulário de Fiscais da Fiscalização">
+			<headerText><![CDATA[Esse é o cadastro de Fiscais da Fiscalização]]></headerText>
+			<categories>
+				<category headerText="">
+					<description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+					<dataFields>
+						<dataField fieldName="ID_FISCALIZACAO_OCORRENCIA" aliasFieldName="F_IF_ID" />
+						<dataField fieldName="ID_USUARIO" aliasFieldName="USUARIO_NOME"/>
+					</dataFields>
+				</category>
+			</categories>
+		</view>
+	</views>
+	<actions>
+		<actionGroup scope="ActionBar" headerText="Novo">
+			<action commandName="New" headerText="Novo" commandArgument="form" />
+		</actionGroup>
+		<actionGroup scope="Grid" headerText="Ações Grid">
+			<action commandName="Select" headerText="Selecionar" commandArgument="form" />
+			<action commandName="Edit" headerText="Alterar" commandArgument="form" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+			<action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" roles="DESENVOLVEDOR - VISA, VISA - ADMINISTRADOR, VISA - Administrativo"/>
+		</actionGroup>
+		<actionGroup scope="Form" headerText="Ações Grid">
+			<action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+			<action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+			<action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+			<action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+			<action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+		</actionGroup>
+	</actions>
+</dataController>

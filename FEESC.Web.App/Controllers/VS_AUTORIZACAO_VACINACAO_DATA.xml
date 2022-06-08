@@ -1,0 +1,65 @@
+<dataController name="VS_AUTORIZACAO_VACINACAO_DATA" conflictDetection="overwriteChanges" label="Vs Autorizacao Vacinacao Data" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="Visa.LOG_FEESC, Visa">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_AUTOR_VACINACAO_DATA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text><![CDATA[
+select
+ SUAA.ID
+, SUAA.ID_AUTORIZACAO
+, SUAA.DATA
+from VS_AUTORIZACAO_VACINACAO_DATA SUAA
+
+order by SUAA.ID
+]]></text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_AUTORIZACAO" label="Autorização" type="Int32" allowNulls="false" />
+    <field name="DATA" label="Data da Vacinação" type="DateTime" allowNulls="false" />
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Autorizacao Vacinacao Data">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Autorizacao Vacinacao Data]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_AUTORIZACAO" />
+        <dataField fieldName="DATA" dataFormatString="dd/MM/yyyy" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Autorizacao Vacinacao Data">
+      <headerText><![CDATA[Esse é o cadastro de Vs Autorizacao Vacinacao Data]]></headerText>
+      <categories>
+        <category headerText="Vs Autorizacao Vacinacao Data">
+          <description><![CDATA[Informe os dados para Vs Autorizacao Vacinacao Data]]></description>
+          <dataFields>
+            <dataField fieldName="ID_AUTORIZACAO" />
+            <dataField fieldName="DATA" columns="10" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

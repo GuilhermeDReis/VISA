@@ -1,0 +1,111 @@
+<dataController name="VALIDACAO_CARTEIRA_SAUDE" conflictDetection="overwriteChanges" label="Validação da careteira de saúde"
+                xmlns="urn:schemas-codeontime-com:data-aquarium" >
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSVCSA.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ VCS.ID
+, VCS.ID_CATEIRA_SAUDE_PESSOA
+, VCS.ID_CONS_MED_COLABORADOR
+, VCS.DATA_EMISSAO
+, VCS.ANO_REFERENCIA
+, VCS.DATA_VALIDADE
+, CSP_ICSP.ID CSP_ICSP_ID
+, CMC.PARECER PARECER_CONSULTA_MED
+, SP.NOME MEDICO_CONSULTA
+, AMCS.DATA_AGENDA DATA_CONSULTA
+, PA.DATA_PALESTRA
+, P.TEMA
+, SP2.NOME PALESTRANTE
+, SP1.NOME COLABORADOR
+from VS_VALIDACAO_CARTEIRA_SAUDE VCS
+INNER join VS_CARTEIRA_SAUDE_PESSOA CSP_ICSP on CSP_ICSP.ID = VCS.ID_CATEIRA_SAUDE_PESSOA
+INNER join VS_CONSULTA_MED_COLABORADOR CMC on CMC.ID = VCS.ID_CONS_MED_COLABORADOR
+INNER JOIN VS_AGENDA_MEDICO_CART_SAUDE AMCS ON AMCS.ID = CMC.ID_AG_MED_CART_SAUDE  
+      LEFT JOIN VS_MEDICO_CARTEIRA_SAUDE MCS ON MCS.ID = AMCS.ID_MEDICO_CARTEIRA_SAUDE
+      LEFT JOIN SIATUBLU.PESSOA SP ON SP.ID_PESSOA = MCS.ID_PF_SIATU
+INNER JOIN VS_PALESTRA_COLABORADOR PC ON PC.ID = CMC.ID_PALESTRA_COLABORADOR       
+      LEFT JOIN VS_PALESTRA_AGENDA PA ON PA.ID = PC.ID_PALESTRA_AGENDA
+      LEFT JOIN VS_PALESTRA P ON P.ID = PA.ID_PALESTRA
+      LEFT JOIN VS_PALESTRANTE PAL ON PAL.ID = P.ID_PALESTRANTE
+      LEFT JOIN SIATUBLU.PESSOA SP2 ON SP2.ID_PESSOA = PAL.ID_PESSOA_PF_SIATU    
+INNER JOIN SIATUBLU.PESSOA SP1 ON SP1.ID_PESSOA = PC.ID_PESSOA_PF
+ORDER BY VCS.DATA_VALIDADE DESC
+
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_CATEIRA_SAUDE_PESSOA" label="Carteira de saúde" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="CARTEIRA_SAUDE_PESSOA" newDataView="form" />
+    </field>
+    <field name="ID_CONS_MED_COLABORADOR" label="Consulta" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="CONSULTA_MED_COLABORADOR" newDataView="form" />
+    </field>
+    <field name="DATA_EMISSAO" label="Data da emissão" type="DateTime" allowNulls="false" />
+    <field name="ANO_REFERENCIA" label="Ano referência" type="Int32" allowNulls="false" />
+    <field name="DATA_VALIDADE" label="Data de validade" type="Date" allowNulls="true" />
+    <field name="CSP_ICSP_ID" label="Carteira de saúde" type="Int32" readOnly="true" />
+    <field name="PARECER_CONSULTA_MED" label="Consulta" type="String" readOnly="true" />
+    <field name="MEDICO_CONSULTA" label="Médico" type="String" readOnly="true"/>
+    <field name="DATA_CONSULTA" label="Data da cons. médica" type="Date" readOnly="true"/>
+    <field name="DATA_PALESTRA" label="Data palestra" type="Date" readOnly="true"/>
+    <field name="TEMA" label="Palestra" type="String" readOnly="true"/>
+    <field name="PALESTRANTE" label="Palestrante" type="String" readOnly="true"/>
+    <field name="COLABORADOR" label="Colaborador" type="String" readOnly="true"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Validação da careteira de saúde">
+      <headerText><![CDATA[Essa é a lista de registros de Validação da carteira de saúde]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_CATEIRA_SAUDE_PESSOA" aliasFieldName="COLABORADOR" />
+        <dataField fieldName="ANO_REFERENCIA" />
+        <dataField fieldName="DATA_EMISSAO" />
+        <dataField fieldName="DATA_VALIDADE" dataFormatString="{0:d}" />
+        <dataField fieldName="ID_CONS_MED_COLABORADOR" aliasFieldName="DATA_CONSULTA" dataFormatString="{0:d}" />
+        <dataField fieldName="MEDICO_CONSULTA" />
+        <dataField fieldName="DATA_PALESTRA" dataFormatString="{0:d}"/>
+        <dataField fieldName="PALESTRANTE"/>
+
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Validação da careteira de saúde">
+      <headerText><![CDATA[Esse é o cadastro de Validação da careteira de saúde]]></headerText>
+      <categories>
+        <category headerText="Validação da careteira de saúde">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_CATEIRA_SAUDE_PESSOA" aliasFieldName="CSP_ICSP_ID" />
+            <dataField fieldName="ANO_REFERENCIA" />
+            <dataField fieldName="ID_CONS_MED_COLABORADOR" aliasFieldName="DATA_CONSULTA" dataFormatString="{0:d}" />
+            <dataField fieldName="DATA_EMISSAO" dataFormatString="{0:d}"/>
+            <dataField fieldName="DATA_VALIDADE" dataFormatString="{0:d}"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

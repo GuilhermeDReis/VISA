@@ -1,0 +1,75 @@
+<dataController name="VS_ATO_SETOR_FISCALIZACAO" conflictDetection="overwriteChanges" label="Vs Ato Setor Fiscalização" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_ATO_SETOR_FISCALIZACAO.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+SELECT   stei.ID, stei.id_ato, stei.id_setor,
+         va.descricao descricao_ato, va.codigo,va.ativo
+    FROM feesc.vs_ato_setor_fiscalizacao stei INNER JOIN feesc.sw_fisc_setor sws
+         ON sws.ID = stei.id_setor
+         INNER JOIN feesc.vs_ato va ON va.ID = stei.id_ato
+ORDER BY va.descricao, va.codigo
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ATO" label="Ato" type="Int32" allowNulls="false" >
+      <items dataController="ATO" style="Lookup"></items>
+    </field>
+    <field name="ID_SETOR" label="Setor" type="Int32" allowNulls="false" >
+      <items dataController="SW_FISC_SETOR" style="Lookup"></items>
+    </field>
+    <field name="DESCRICAO_ATO" label="Descrição do Ato" type="String" allowNulls="false"/>
+    <field name="CODIGO" label="Código Ato" type="String" allowNulls="false"/>
+    <field name="ATIVO" label="Situação" type="Boolean" allowNulls="false"/>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Vs Ato Setor Fiscalização">
+      <headerText><![CDATA[Essa é a lista de registros de Vs Ato Setor Fiscalização]]></headerText>
+      <dataFields>
+        <dataField fieldName="CODIGO" />
+        <dataField fieldName="ID_ATO"  aliasFieldName="DESCRICAO_ATO" readOnly="true" />
+        <dataField fieldName="ID_SETOR" hidden="true"/>
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Vs Ato Setor Fiscalização">
+      <headerText><![CDATA[Esse é o cadastro de Vs Ato Setor Fiscalização]]></headerText>
+      <categories>
+        <category headerText="Vs Ato Setor Fiscalização">
+          <description><![CDATA[Informe os dados para Vs Ato Setor Fiscalização]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ATO" aliasFieldName="DESCRICAO_ATO" />
+            <dataField fieldName="ID_SETOR" hidden="true"/>
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

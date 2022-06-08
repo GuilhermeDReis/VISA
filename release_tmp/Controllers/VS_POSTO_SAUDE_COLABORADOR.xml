@@ -1,0 +1,115 @@
+<dataController name="VS_POSTO_SAUDE_COLABORADOR" conflictDetection="overwriteChanges" label="Vs Posto Saude Colaborador" xmlns="urn:schemas-codeontime-com:data-aquarium" handler="FEESC.Web.App.LOG_FEESC, FEESC.Web.App">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VS_POSTO_SAUDE_COLABORADOR.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ SOAO.ID
+, SOAO.ID_PESSOA
+, SOAO.ID_PESSOA_POSTO_SAUDE
+, SOAO.MATRICULA
+, SOAO.ID_MEDICO_DENTISTA
+, SOAO.DATA_INICIO_ATIVIDADE
+, SOAO.DATA_FIM_ATIVIDADE
+, SOAO.ATIVO
+, p.nome
+, P2.nome as NOME_POSTO_SAUDE
+, p3.nome as nome_medico_dentista
+from VS_POSTO_SAUDE_COLABORADOR SOAO
+inner join siatublu.pessoa p
+  on p.id_pessoa = soao.id_pessoa
+  
+INNER JOIN SIATUBLU.PESSOA P2
+  ON P2.ID_PESSOA = SOAO.id_pessoa_posto_saude
+  
+left join vs_medico_dentista md
+  on md.id = SOAO.id_medico_dentista
+  
+left join siatublu.pessoa p3
+  on p3.id_pessoa = md.id_pessoa
+
+order by SOAO.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_PESSOA" label="Pessoa" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU" />
+    </field>
+    <field name="NOME" label="Pessoa" type="String" />
+    <field name="ID_PESSOA_POSTO_SAUDE" type="Int32" allowNulls="false" >
+      <items style="Lookup" dataController="VI_PESSOA_PF_PJ_SIATU" />
+    </field>
+    <field name="NOME_POSTO_SAUDE" label="Unidade de Saúde" type="String" />
+    <field name="ID_MEDICO_DENTISTA" label="Registro de médico/dentista" type="Int32">
+      <items style="Lookup" dataController="MEDICO_DENTISTA" newDataView="form" />
+    </field>
+    <field name="nome_medico_dentista" label="Registro de médico/dentista" type="String" />
+    <field name="MATRICULA" label="Matrícula" type="String" allowNulls="false" />
+    <field name="DATA_INICIO_ATIVIDADE" label="Início das atividades" type="DateTime" allowNulls="true" />
+    <field name="DATA_FIM_ATIVIDADE" label="Fim das atividades" type="DateTime" allowNulls="true" />
+    <field name="ATIVO" label="Ativo" type="String" allowNulls="false">
+      <items style="DropDownList">
+        <item text="Sim" value="1"/>
+        <item text="Não" value="0"/>
+      </items>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Colaborador">
+      <headerText><![CDATA[Essa é a lista de registros de Colaboradores das Unidades Públicas de Saúde]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+        <dataField fieldName="MATRICULA" />
+        <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_POSTO_SAUDE" />
+        <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="nome_medico_dentista" />
+        <dataField fieldName="DATA_INICIO_ATIVIDADE" />
+        <dataField fieldName="DATA_FIM_ATIVIDADE" />
+        <dataField fieldName="ATIVO" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário Colaborador">
+      <headerText><![CDATA[Esse é o cadastro de Colaboradores das Unidades Públicas de Saúde]]></headerText>
+      <categories>
+        <category headerText="Colaborador">
+          <description><![CDATA[Informe os dados para o Colaborador]]></description>
+          <dataFields>
+            <dataField fieldName="ID_PESSOA" aliasFieldName="NOME" />
+            <dataField fieldName="MATRICULA" />
+            <dataField fieldName="ID_PESSOA_POSTO_SAUDE" aliasFieldName="NOME_POSTO_SAUDE" />
+            <dataField fieldName="ID_MEDICO_DENTISTA" aliasFieldName="nome_medico_dentista" />
+            <dataField fieldName="DATA_INICIO_ATIVIDADE" />
+            <dataField fieldName="DATA_FIM_ATIVIDADE" />
+            <dataField fieldName="ATIVO" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Select" headerText="Selecionar" commandArgument="form" />
+      <action commandName="Edit" headerText="Alterar" commandArgument="form" />
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>

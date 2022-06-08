@@ -1,0 +1,84 @@
+<dataController name="ALVARA_SANITARIO_TECNICO" conflictDetection="overwriteChanges" label="Técnico do Alvará" xmlns="urn:schemas-codeontime-com:data-aquarium">
+  <commands>
+    <command id="GetSequence" type="Text" event="Inserting">
+      <text><![CDATA[select SQ_VSALST.NEXTVAL from dual]]></text>
+      <output>
+        <fieldOutput fieldName="ID_ALVARA_SANITARIO_TECNICO" />
+      </output>
+    </command>
+    <command id="select" type="Text">
+      <text>
+        <![CDATA[
+select
+ AST.ID ID_ALVARA_SANITARIO_TECNICO
+, AST.ID_ALVARA_SANITARIO
+, AS_IAS.ID_PROCESSO
+, AST.ID_RESPONSAVEL_TECNICO
+, RT_IRT.NRO_CONSELHO RT_IRT_NRO_CONSELHO
+, P.NOME PESSOA_NOME
+, PRO.NUMERO
+from VS_ALVARA_SANITARIO_TECNICO AST
+
+left join VS_ALVARA_SANITARIO AS_IAS on AS_IAS.ID = AST.ID_ALVARA_SANITARIO
+left join VS_RESPONSAVEL_TECNICO RT_IRT on RT_IRT.ID = AST.ID_RESPONSAVEL_TECNICO
+left join SIATUBLU.PESSOA P on RT_IRT.ID_PESSOA = P.ID_PESSOA
+LEFT JOIN SIATUBLU.PROCESSO PRO ON PRO.ID_PROCESSO = AS_IAS.ID_PROCESSO 
+order by AST.ID
+]]>
+      </text>
+    </command>
+  </commands>
+  <fields>
+    <field name="ID_ALVARA_SANITARIO_TECNICO" label="Id" type="Int32" allowNulls="false" isPrimaryKey="true" />
+    <field name="ID_ALVARA_SANITARIO" label="Alvará Sanitário" type="Int32" allowNulls="false">
+      <items style="Lookup" dataController="ALVARA_SANITARIO" />
+    </field>
+    <field name="RT_IRT_NRO_CONSELHO" label="Responsável Técnico" type="String" readOnly="true" />
+    <field name="PESSOA_NOME" label="Responsável Técnico" type="String" readOnly="true" />
+    <field name="ID_RESPONSAVEL_TECNICO" label="Responsável Técnico" type="Int32" allowNulls="true">
+      <items style="Lookup" dataController="RESPONSAVEL_TECNICO"/>
+    </field>
+    <field name="NUMERO" label="Processo" type="Int32" allowNulls="true" />
+    <field name="ID_PROCESSO" label="Processo" type="Int32" allowNulls="true" >
+      <items style="Lookup" dataController="PROCESSO"/>
+    </field>
+  </fields>
+  <views>
+    <view id="grid" type="Grid" commandId="select" label="Lista de Técnico do Alvará">
+      <headerText><![CDATA[Essa é a lista de registros de Técnico do Alvará]]></headerText>
+      <dataFields>
+        <dataField fieldName="ID_ALVARA_SANITARIO" />
+        <dataField fieldName="PESSOA_NOME"/>
+        <dataField fieldName="ID_PROCESSO" aliasFieldName="NUMERO" hidden="true" />
+      </dataFields>
+    </view>
+    <view id="form" type="Form" commandId="select" label="Formulário de Técnico do Alvará">
+      <headerText><![CDATA[Esse é o cadastro de Técnico do Alvará]]></headerText>
+      <categories>
+        <category headerText="Técnico do Alvará">
+          <description><![CDATA[Escreva aqui a ajuda para esse cadastro]]></description>
+          <dataFields>
+            <dataField fieldName="ID_ALVARA_SANITARIO" />
+            <dataField fieldName="ID_RESPONSAVEL_TECNICO" aliasFieldName="PESSOA_NOME" />
+          </dataFields>
+        </category>
+      </categories>
+    </view>
+  </views>
+  <actions>
+    <actionGroup scope="ActionBar" headerText="Novo">
+      <action commandName="New" headerText="Novo" commandArgument="form" />
+    </actionGroup>
+    <actionGroup scope="Grid" headerText="Ações Grid">
+      <action commandName="Delete" headerText="Excluir" confirmation="Excluir o registro?" />
+    </actionGroup>
+    <actionGroup scope="Form" headerText="Ações Grid">
+      <action commandName="Insert" headerText="Salvar" whenLastCommandName="New" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="New" />
+      <action commandName="Edit" headerText="Editar" whenLastCommandName="Select" />
+      <action commandName="Cancel" headerText="Voltar" whenLastCommandName="Select" />
+      <action commandName="Update" headerText="Salvar" whenLastCommandName="Edit" />
+      <action commandName="Cancel" headerText="Cancelar" whenLastCommandName="Edit" />
+    </actionGroup>
+  </actions>
+</dataController>
